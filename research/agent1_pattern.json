@@ -1,0 +1,612 @@
+{
+  "pattern": {
+    "exam": "GPSC Combined Competitive (Preliminary) Examination - Gujarat Administrative Service Class-1, Gujarat Civil Services Class-1 & 2, Gujarat Municipal Chief Officer Service Class-2",
+    "current_pattern_in_force_since": "Advt 240/2024-25 (prelim held 20 Apr 2025); repeated for Advt 05/2026-27 (prelim held 7 Jun 2026)",
+    "number_of_papers": 1,
+    "paper_name": "General Studies (single objective paper; syllabus = GPSC common prelims GS syllabus of Jan 2025, 7 units)",
+    "questions": 200,
+    "marks": 200,
+    "marks_per_correct": 1.0,
+    "duration": "3 hours (2025 sitting: 12:00-15:00)",
+    "negative_marking": "0.3 (3/10) of the marks of the question for each wrong answer. Verified arithmetically from official result notices: 1.010/-0.303 (2023), 1.026/-0.308 and 1.020/-0.306 (2024), 1.093/-0.328 (2025), 1.058/-0.317 (2026) after pro-rata redistribution of cancelled questions. Some coaching sites say '1/3' - that is wrong for GPSC.",
+    "blank_answer_rule": "Official result notices state that 'wrong, multiple-encoded OR blank' answers attract the negative mark. GPSC OMR has a 5th option 'E' = 'Not Attempted' (introduced ~2017-18); marking E avoids penalty, leaving a question totally blank is penalised like a wrong answer. Option-E still being in force in 2025/2026 is inferred from the 'blank = negative' wording - VERIFY on the OMR instructions of the next advt.",
+    "options_per_question": "4 answer options + option E (not attempted) on OMR [E inferred, verify]",
+    "mode": "Offline, OMR-based",
+    "medium": "Bilingual question paper - Gujarati and English. [Unverified: which version prevails in case of discrepancy - check advt; important for an English-medium candidate]",
+    "qualifying_or_merit": "Screening only. Prelim marks are NOT counted in final merit; used to shortlist ~15x vacancies (2025: 6,893 qualified; 2026: 6,099) for Mains.",
+    "cancelled_question_handling": "Cancelled questions' marks are redistributed pro-rata over remaining questions (17 cancelled in 2025, 11 in 2026).",
+    "old_pattern_until_jan_2024": "Two papers: GS-1 (CSP-1: History, Cultural Heritage, Polity/Social Justice/IR, General Mental Ability) and GS-2 (CSP-2: Indian Economy & Planning, Geography, Science & Technology, Current Events), 200 Q / 200 marks / 3 h each, total 400, negative 0.3. Last used Advt 47/2023-24 (7 Jan 2024).",
+    "changes_2023_2026": [
+      "26 Nov 2024 (Gujarat Samachar): GPSC began conducting Part-1 (GS) and Part-2 (subject) papers separately for other recruitments, with a common Part-1 for several advts.",
+      "19 Jan 2025: GPSC notified ONE common General Studies syllabus for all preliminary / Class 1-2 direct recruitment / Class-3 GK exams (7 units: History & Heritage; Polity, Constitution, Social Justice & IR; Logical & Analytical Reasoning; Economy of India & Gujarat; Geography; Science & Technology; General Knowledge & Current Events).",
+      "~4 Mar 2025 (Gujarat Samachar): Class 1-2 scheme revised. Prelims became a single 200-mark objective screening paper (earlier 2 x 200 = 400). Mains now 7 papers: Gujarati 300 + English 300 (qualifying, min 25%), Essay 250, GS I-IV 250 each (1,250 merit); interview raised 100 -> 150; total 1,400 (earlier 900).",
+      "Pattern unchanged between Advt 240/2024-25 (Apr 2025) and Advt 05/2026-27 (Jun 2026). No 2027 change announced as of 21 Nov 2026."
+    ],
+    "mains_note_for_context_only": "Mains not in scope; see changes above.",
+    "advt_numbers_note": "Advt 47/2023-24 = Jan 2024 prelim (old 2-paper). Advt 240/2024-25 = Apr 2025 prelim (new single paper). Advt 05/2026-27 = Jun 2026 prelim. (There is no Class 1-2 'Advt 47/2024-25'.)"
+  },
+  "official_syllabus": [
+    {
+      "paper": "Prelims - General Studies (single paper, 200 Q). Source: GPSC 'New Syllabus of General Studies for All Preliminary Examinations 2025' (notice 19 Jan 2025); same 7-unit structure reproduced in GPSC SYP-1-202627 (Advt 01/2026-27) Part-I GS. Sub-points below are close paraphrases of the official PDF (official PDF could not be fetched verbatim - gpsc.gujarat.gov.in blocked from this environment).",
+      "units": [
+        {
+          "name": "1. Indian History and Heritage (History & Culture of India and Gujarat)",
+          "subpoints": [
+            "Early civilisations (Indus Valley incl. Gujarat sites), Vedic age, Jainism and Buddhism, links with Central Asia / foreign invasions",
+            "Ancient, medieval and modern India; major dynasties and rulers of India and Gujarat - their administration, society, religion, economy, art & architecture",
+            "Bhakti and Sufi movements",
+            "Arrival of Europeans, colonial expansion, Revolt of 1857 in India and Gujarat, 19th-century socio-religious reform movements",
+            "Freedom struggle, revolutionaries in India and abroad; national leaders and their contributions (Gandhi, Sardar Patel, Ambedkar etc.)",
+            "Post-independence India and Gujarat (reorganisation of states, Mahagujarat movement)",
+            "Cultural heritage of India and Gujarat: art forms, literature, sculpture, architecture, music, dance",
+            "Saint traditions and their influence on society",
+            "Living traditions: festivals, fairs, food, costumes",
+            "Gujarat's museums, cultural centres, libraries; Gujarati theatre (plays, music, theatre groups)",
+            "Tribal life of Gujarat: festivals, dress, religious diversity",
+            "Gujarati literature: movements, writers, works, institutions; Gujarati language and dialects",
+            "Pilgrimage and tourist places of Gujarat and India"
+          ]
+        },
+        {
+          "name": "2. Indian Polity, Constitution, Social Justice and International Relations",
+          "subpoints": [
+            "Constitution: historical underpinnings, evolution, features, Preamble, FRs, DPSPs, FDs, amendments, basic structure, federalism",
+            "Union and State executive & legislature (implied by 'functions and responsibilities' items; verify wording)",
+            "Constitutional bodies; statutory, regulatory and quasi-judicial bodies - powers and functions",
+            "Local self-government / Panchayati Raj and urban local bodies",
+            "Judiciary: structure, functions, judicial review, PIL, landmark judgments",
+            "Social justice: rights issues and welfare of vulnerable sections (old syllabus explicitly listed SC/ST, women, children, human rights)",
+            "India's foreign policy; international organisations - structure and mandate",
+            "Important policies and schemes of Central and Gujarat governments"
+          ]
+        },
+        {
+          "name": "3. Logical and Analytical Reasoning (General Mental Ability)",
+          "subpoints": [
+            "Critical and analytical thinking",
+            "Decision making and problem solving",
+            "General mental ability / intelligence",
+            "Basic numeracy (numbers and their relations, orders of magnitude - class 10 level arithmetic)",
+            "Interpretation of charts, graphs, tables, codes and data (data interpretation, data sufficiency)",
+            "(Old 2018-24 syllabus detail, still a good checklist: series, coding-decoding, blood relations, Venn diagrams, clocks/calendars, ages, number system, ratio-proportion, averages, percentage, interest, profit-loss, time-work, time-speed-distance, mensuration, basic algebra, probability)"
+          ]
+        },
+        {
+          "name": "4. Economy of India and Gujarat",
+          "subpoints": [
+            "Basic economic concepts and principles",
+            "Pre-independence economy; planning in India; economic reforms; NITI Aayog",
+            "Agriculture: crops, irrigation, land reforms, technology, pricing, finance, marketing, food security, PDS, Green Revolution, organic farming",
+            "Industry: PSUs, privatisation, industrial growth/policy, MSME, SEZs, FDI, competition policy",
+            "Infrastructure: water, energy, rural & urban infrastructure, ports, roads, airports, railways, telecom; social impact",
+            "Demography & development: population, fertility, migration, literacy, regional disparity, poverty, inequality, employment; development indices (HDI etc.)",
+            "Public finance: taxation, expenditure, debt, subsidies, Centre-State finance, fiscal & monetary policy, GST",
+            "Foreign trade since reforms: BoP, composition and direction of trade",
+            "Gujarat economy: education, health, nutrition, growth, agriculture, forests, water, mining, industry, services, infrastructure policy"
+          ]
+        },
+        {
+          "name": "5. Geography (World, India, Gujarat)",
+          "subpoints": [
+            "General geography: solar system, earth's motions, time & seasons, interior of earth, landforms, atmosphere, climate & weather, climate change, oceans and their resources",
+            "Physical geography of World/India/Gujarat: physiographic divisions, natural hazards, drainage, monsoon, natural vegetation, national parks & sanctuaries, soils, rocks, minerals",
+            "Human/social geography: population, density, growth, sex ratio, literacy, occupations, social groups, languages, urbanisation, migration",
+            "Economic geography: agriculture, industries, services, mining, forestry, energy, transport, trade",
+            "Geography in current affairs"
+          ]
+        },
+        {
+          "name": "6. Science and Technology (incl. Environment)",
+          "subpoints": [
+            "Science & technology: fields, everyday applications, S&T/innovation policy, contribution of Indian scientists",
+            "ICT: applications in daily life and governance (e-governance), ICT policy, cyber security",
+            "Space and defence: ISRO, DRDO, satellite missions, defence programmes",
+            "Energy: requirements, sources (conventional & renewable), efficiency, energy policy",
+            "Nuclear policy of India: peaceful use, international cooperation, treaties (NPT, CTBT etc.)",
+            "Environment: conservation laws, biodiversity, climate change, pollution, disaster management, international commitments",
+            "Emerging technologies (biotechnology, nanotechnology, genetic engineering): ethical/legal/social issues, policy, impact",
+            "Major S&T institutions of India and Gujarat and their work"
+          ]
+        },
+        {
+          "name": "7. General Knowledge and Current Events",
+          "subpoints": [
+            "Events of regional (Gujarat), national and international importance and their significance"
+          ]
+        }
+      ]
+    }
+  ],
+  "weightage": [
+    {
+      "subject": "History (Indian ancient/medieval/modern + Gujarat history)",
+      "avg_questions_per_paper": "22-30 (est.)",
+      "paper": "single GS paper (2025+)",
+      "notes": "ESTIMATE. Gujarat history is a large share (Solanki/Vaghela, Sultanate, Mughal-Maratha-Gaekwad, Gujarat in freedom struggle, Mahagujarat)."
+    },
+    {
+      "subject": "Art & Culture / Heritage (India + Gujarat, incl. Gujarati literature, tribes, fairs, pilgrimage)",
+      "avg_questions_per_paper": "15-22 (est.)",
+      "paper": "single GS paper",
+      "notes": "ESTIMATE. Distinctively GPSC; heavy Gujarat content. Under old pattern this was a full section of GS-1."
+    },
+    {
+      "subject": "Polity, Constitution, Social Justice, IR, schemes",
+      "avg_questions_per_paper": "25-30 (est.)",
+      "paper": "single GS paper",
+      "notes": "ESTIMATE."
+    },
+    {
+      "subject": "Logical & Analytical Reasoning / Mental Ability / numeracy / DI",
+      "avg_questions_per_paper": "20-30 (est.)",
+      "paper": "single GS paper",
+      "notes": "ESTIMATE. Under old pattern a full quarter-ish block of GS-1. Key risk area for a maths-weak candidate; do not skip."
+    },
+    {
+      "subject": "Economy of India + Gujarat economy",
+      "avg_questions_per_paper": "22-30 (est.; Gujarat economy ~5-8 of these)",
+      "paper": "single GS paper",
+      "notes": "ESTIMATE. Gujarat Socio-Economic Review & state budget feed questions."
+    },
+    {
+      "subject": "Geography (World/India/Gujarat)",
+      "avg_questions_per_paper": "18-25 (est.; Gujarat ~6-10)",
+      "paper": "single GS paper",
+      "notes": "ESTIMATE."
+    },
+    {
+      "subject": "Science & Technology + Environment",
+      "avg_questions_per_paper": "22-30 (est.)",
+      "paper": "single GS paper",
+      "notes": "ESTIMATE. Syllabus is applied S&T (ISRO, DRDO, ICT, energy, nuclear, biotech, environment) - not pure textbook science, though basic science appears. PCB background helps."
+    },
+    {
+      "subject": "Current Events (Gujarat, national, international)",
+      "avg_questions_per_paper": "20-30 (est.)",
+      "paper": "single GS paper",
+      "notes": "ESTIMATE. Current-affairs flavour also leaks into polity/economy/S&T/geography questions, so effective share is higher."
+    },
+    {
+      "subject": "OLD PATTERN reference (2018 - Jan 2024): GS-1 = History, Cultural Heritage, Polity/SJ/IR, Mental Ability; GS-2 = Economy & Planning, Geography, S&T, Current Events",
+      "avg_questions_per_paper": "~40-60 per section per 200-Q paper (approx. equal quarters; NOT verified by count)",
+      "paper": "GS-1 and GS-2 (400 total)",
+      "notes": "Old papers were roughly block-wise by section. Useful for practice: halve these numbers to map to the new single paper."
+    }
+  ],
+  "weightage_consolidated_avg_per_200_estimate": {
+    "History (India+Gujarat)": 26,
+    "Culture/Heritage/Gujarati literature": 18,
+    "Polity+SJ+IR+schemes": 27,
+    "Reasoning/Mental ability/DI": 25,
+    "Economy (India+Gujarat)": 26,
+    "Geography (World/India/Gujarat)": 22,
+    "Science & Tech + Environment": 26,
+    "Current affairs (pure)": 30,
+    "total": 200,
+    "status": "LOW-CONFIDENCE ESTIMATE built from syllabus structure (7 units of the 2025 common syllabus, old 8-section 2x200 pattern halved) and general coaching guidance. NO published question-by-question count of the 2025 or 2026 papers was found online, and the scanned question-paper PDFs could not be OCR'd from this environment.",
+    "action_for_planner": "In week 1, the candidate should personally tag all 200 questions of the 20-Apr-2025 and 7-Jun-2026 papers (and GS-1+GS-2 of Jan-2024) by subject to get true weightage - ~3 hours of work, high value.",
+    "trends": [
+      "Gujarat-specific content (history, culture, literature, geography, economy, schemes, current affairs) is the single biggest differentiator vs UPSC; plausibly 30-40% of the paper across subjects (estimate).",
+      "Since 2025 the prelim is half as long (200 vs 400 Q), so each question is worth relatively more and topic coverage per subject shrank.",
+      "Cut-offs have been ~45-48% of max marks under the new pattern (89.51/200 in 2025, 95.98/200 in 2026); under the old pattern 42-46% (168.55-184.77/400).",
+      "Questions get cancelled every year (2-17), indicating ambiguous/factual-dispute questions; accuracy over volume matters with 0.3 negative."
+    ]
+  },
+  "subtopic_weightage": [
+    {
+      "subject": "History",
+      "subtopic": "Gujarat history: Solanki/Chaulukya, Vaghela, Gujarat Sultanate (Ahmed Shah, Mahmud Begada), Mughal & Maratha/Gaekwad, princely states (Saurashtra, Kutch)",
+      "frequency": "high",
+      "notes": "Expected GPSC staple; explicitly in old and new syllabus."
+    },
+    {
+      "subject": "History",
+      "subtopic": "Freedom struggle with Gujarat focus: Gandhi's satyagrahas (Kheda, Bardoli, Dandi, Dharasana), Sardar Patel, 1857 in Gujarat, Mahagujarat movement",
+      "frequency": "high",
+      "notes": ""
+    },
+    {
+      "subject": "History",
+      "subtopic": "Ancient India: IVC (Lothal, Dholavira), Maurya-Gupta, Jainism/Buddhism",
+      "frequency": "medium",
+      "notes": ""
+    },
+    {
+      "subject": "History",
+      "subtopic": "Medieval India: Delhi Sultanate, Vijayanagara, Mughals, Bhakti-Sufi",
+      "frequency": "medium",
+      "notes": ""
+    },
+    {
+      "subject": "History",
+      "subtopic": "Modern India: Governor-Generals, reform movements, INC sessions",
+      "frequency": "medium",
+      "notes": ""
+    },
+    {
+      "subject": "Culture",
+      "subtopic": "Gujarati literature: poets/authors, works, awards (Ranjitram, Narmad Suvarna Chandrak), movements/eras, institutions",
+      "frequency": "high",
+      "notes": "Hard for English-medium candidates - start early."
+    },
+    {
+      "subject": "Culture",
+      "subtopic": "Gujarat fairs, festivals, folk dances/music, handicrafts (Patola, Rogan, Bandhani), temples and architecture (Modhera, Rani ki Vav, Champaner), museums",
+      "frequency": "high",
+      "notes": ""
+    },
+    {
+      "subject": "Culture",
+      "subtopic": "Tribes of Gujarat and their festivals/dress; saint traditions of Gujarat",
+      "frequency": "medium",
+      "notes": ""
+    },
+    {
+      "subject": "Culture",
+      "subtopic": "Indian art, dance, music, architecture (pan-India)",
+      "frequency": "medium",
+      "notes": ""
+    },
+    {
+      "subject": "Polity",
+      "subtopic": "Constitution articles, schedules, amendments, FRs/DPSPs, Parliament, President/Governor, judiciary",
+      "frequency": "high",
+      "notes": ""
+    },
+    {
+      "subject": "Polity",
+      "subtopic": "Constitutional/statutory bodies (ECI, CAG, UPSC/GPSC, NHRC, Finance Commission)",
+      "frequency": "high",
+      "notes": ""
+    },
+    {
+      "subject": "Polity",
+      "subtopic": "Panchayati Raj incl. Gujarat Panchayat Act specifics",
+      "frequency": "medium",
+      "notes": ""
+    },
+    {
+      "subject": "Polity",
+      "subtopic": "Social justice (SC/ST/women/child rights laws), central & Gujarat schemes",
+      "frequency": "medium",
+      "notes": ""
+    },
+    {
+      "subject": "Polity",
+      "subtopic": "International relations & international organisations",
+      "frequency": "low",
+      "notes": "Often via current affairs."
+    },
+    {
+      "subject": "Reasoning",
+      "subtopic": "Arithmetic (percentage, ratio, averages, profit-loss, time-work, TSD, interest)",
+      "frequency": "high",
+      "notes": "Weak-maths candidate: daily 30-45 min practice recommended."
+    },
+    {
+      "subject": "Reasoning",
+      "subtopic": "Logical reasoning (series, coding, blood relations, directions, syllogism, Venn, calendar/clock)",
+      "frequency": "high",
+      "notes": "Easier marks than arithmetic."
+    },
+    {
+      "subject": "Reasoning",
+      "subtopic": "Data interpretation (tables, graphs) and data sufficiency",
+      "frequency": "medium",
+      "notes": "Explicitly in new syllabus."
+    },
+    {
+      "subject": "Economy",
+      "subtopic": "Basic concepts, banking/RBI/monetary policy, budget, GST, fiscal terms",
+      "frequency": "high",
+      "notes": ""
+    },
+    {
+      "subject": "Economy",
+      "subtopic": "Gujarat economy: Socio-Economic Review, state budget, industrial/port policy, GIDC, SEZs, agriculture/dairy (Amul), schemes",
+      "frequency": "high",
+      "notes": ""
+    },
+    {
+      "subject": "Economy",
+      "subtopic": "Planning, NITI Aayog, reforms, agriculture & food security, poverty/unemployment, HDI",
+      "frequency": "medium",
+      "notes": ""
+    },
+    {
+      "subject": "Economy",
+      "subtopic": "External sector, BoP, trade",
+      "frequency": "low",
+      "notes": ""
+    },
+    {
+      "subject": "Geography",
+      "subtopic": "Gujarat geography: rivers, dams, coastline/ports, districts, soils, minerals, sanctuaries/national parks, Kutch & Dang regions",
+      "frequency": "high",
+      "notes": ""
+    },
+    {
+      "subject": "Geography",
+      "subtopic": "Indian physical geography: physiography, monsoon, drainage, soils, vegetation, minerals",
+      "frequency": "high",
+      "notes": ""
+    },
+    {
+      "subject": "Geography",
+      "subtopic": "General/world geography: solar system, earth, atmosphere, oceans",
+      "frequency": "medium",
+      "notes": ""
+    },
+    {
+      "subject": "Geography",
+      "subtopic": "Human & economic geography: census data, urbanisation, industries, transport",
+      "frequency": "medium",
+      "notes": ""
+    },
+    {
+      "subject": "Science & Tech",
+      "subtopic": "Space (ISRO missions), defence (DRDO missiles), ICT & cyber security",
+      "frequency": "high",
+      "notes": ""
+    },
+    {
+      "subject": "Science & Tech",
+      "subtopic": "Environment: biodiversity, climate change conventions, pollution, wildlife laws, disaster management",
+      "frequency": "high",
+      "notes": ""
+    },
+    {
+      "subject": "Science & Tech",
+      "subtopic": "Energy (renewables, Gujarat solar/wind parks), nuclear policy & treaties",
+      "frequency": "medium",
+      "notes": ""
+    },
+    {
+      "subject": "Science & Tech",
+      "subtopic": "Biotech/nanotech/health; basic physics-chemistry-biology",
+      "frequency": "medium",
+      "notes": "PCB background is an advantage."
+    },
+    {
+      "subject": "Science & Tech",
+      "subtopic": "S&T institutions (incl. Gujarat: PRL, ISRO-SAC Ahmedabad, GUJCOST)",
+      "frequency": "low",
+      "notes": ""
+    },
+    {
+      "subject": "Current Affairs",
+      "subtopic": "Gujarat current affairs: state schemes, events, appointments, awards, summits (Vibrant Gujarat)",
+      "frequency": "high",
+      "notes": ""
+    },
+    {
+      "subject": "Current Affairs",
+      "subtopic": "National/international: schemes, reports & indices, sports, awards, persons in news (last 12-18 months)",
+      "frequency": "high",
+      "notes": ""
+    }
+  ],
+  "subtopic_weightage_status": "Frequencies are qualitative judgments from the official syllabus emphasis and GPSC's known Gujarat focus - NOT measured counts. Verify by tagging PYQs.",
+  "pyq_sources": [
+    {
+      "name": "GPSC official answer keys page (provisional & final keys by advt no.)",
+      "url": "https://gpsc.gujarat.gov.in/StageDocument?name=answerkey",
+      "notes": "Official. Search by advt no. (240/2024-25, 05/2026-27, 47/2023-24, 20/2022-23). GPSC provisional answer key PDFs are generally published with the master question paper - verify. Site was not reachable from this research environment."
+    },
+    {
+      "name": "Final answer key - Advt 240/2024-25 (prelim 20-04-2025)",
+      "url": "https://gpsc.gujarat.gov.in/Documents/AdvertismentDocument/FAK-240-202425.pdf",
+      "notes": "Official (URL reported by Scroll.in)."
+    },
+    {
+      "name": "Provisional answer key - Advt 240/2024-25 (OJAS mirror)",
+      "url": "https://ojas.gujarat.gov.in/AdvtDetailFiles/1377282_PAK-240-2024-25-3.pdf",
+      "notes": "Official OJAS (URL reported by marugujarat)."
+    },
+    {
+      "name": "Prelim result with cut-offs - Advt 240/2024-25",
+      "url": "https://gpsc.gujarat.gov.in/Documents/AdvertismentDocument/LECM-240-202425.pdf",
+      "notes": "Official; OJAS mirror https://ojas.gujarat.gov.in/AdvtDetailFiles/1393153_LECM-240-202425.pdf"
+    },
+    {
+      "name": "Prelim result with cut-offs - Advt 47/2023-24 (Oliveboard-hosted copy of official PDF)",
+      "url": "https://download.oliveboard.in/pdf/LECME-47-202324.pdf",
+      "notes": "Copy of the official GPSC result notice."
+    },
+    {
+      "name": "Question paper 20-04-2025 (Advt 240/2024-25) - scanned PDF",
+      "url": "https://mgtest1681538424.wordpress.com/wp-content/uploads/2025/04/gpsc-240-class-1-2-pre-20-04-2025.pdf",
+      "notes": "Unofficial mirror via marugujarat; image-only (no text layer)."
+    },
+    {
+      "name": "RIJADEJA GPSC question paper index (2025, 2021 Advt 30/2021-22, 2019 Advt 10/2019-20, 2018 GS-1 & GS-2 on Google Drive)",
+      "url": "https://www.rijadeja.com/question-papers/gpsc",
+      "notes": "Unofficial but long-running Gujarat aspirant site; 2025 paper split into two Drive files."
+    },
+    {
+      "name": "RIJADEJA 2025 prelim paper post",
+      "url": "https://updates.rijadeja.com/2025/04/gpsc-class-1-2-prelim-exam-paper-2025.html",
+      "notes": "Drive links to 2025 paper."
+    },
+    {
+      "name": "Marugujarat old question papers & solutions",
+      "url": "https://www.marugujarat.in/old-question-papers-paper-solutions",
+      "notes": "Unofficial aggregator."
+    },
+    {
+      "name": "GPSC answer key for Advt 05/2026-27 (7 Jun 2026)",
+      "url": "https://gpsc.gujarat.gov.in/StageDocument?name=answerkey",
+      "notes": "Provisional key released ~17 Jun 2026; final key with result 30 Jul 2026 (per taiyarho/examdetail). Exact PDF URL not found."
+    }
+  ],
+  "cutoffs": [
+    {
+      "advt": "05/2026-27",
+      "prelim_date": "2026-06-07",
+      "max_marks": 200,
+      "general_common": 95.98,
+      "general_female": 93.87,
+      "st_common": 80.75,
+      "st_female": 73.03,
+      "ex_servicemen": 67.85,
+      "qualified": 6099,
+      "marking_after_cancellation": "+1.058 / -0.317 (11 Q cancelled, 189 counted)",
+      "source_quality": "Two consistent secondary sources (taiyarho.in, examdetail.in); official PDF not directly viewed",
+      "note": "EWS/SEBC/SC same as General (reserved cut-offs fell to General level)."
+    },
+    {
+      "advt": "240/2024-25",
+      "prelim_date": "2025-04-20",
+      "max_marks": 200,
+      "general_common": 89.51,
+      "general_female": 81.42,
+      "st_common": 82.19,
+      "st_female": 69.73,
+      "ex_servicemen": 64.48,
+      "qualified": 6893,
+      "marking_after_cancellation": "+1.093 / -0.328 (17 Q cancelled, 183 counted)",
+      "source_quality": "Free Press Journal + marugujarat, consistent; official result PDF LECM-240-202425",
+      "note": "~97,000 appeared for 244/245 posts."
+    },
+    {
+      "advt": "47/2023-24",
+      "prelim_date": "2024-01-07",
+      "max_marks": 400,
+      "general_common": 168.55,
+      "general_female": 161.29,
+      "st_common": 160.27,
+      "st_female": 144.66,
+      "qualified": 9951,
+      "marking_after_cancellation": "P1 +1.026/-0.308 (5 cancelled); P2 +1.020/-0.306 (4 cancelled)",
+      "source_quality": "Official result PDF (Oliveboard-hosted copy)",
+      "note": "Old 2-paper pattern. ~42% of max."
+    },
+    {
+      "advt": "20/2022-23",
+      "prelim_date": "2023-01-08",
+      "max_marks": 400,
+      "general_common": 184.77,
+      "general_female": 163.56,
+      "st_common": 169.73,
+      "st_female": 134.12,
+      "qualified": 3806,
+      "marking_after_cancellation": "P1 +1.010/-0.303 (2 cancelled); P2 4 cancelled",
+      "source_quality": "Careers360 news (quoting official result)",
+      "note": "Old pattern. ~46% of max."
+    },
+    {
+      "advt": "likely 30/2021-22 (UNVERIFIED mapping)",
+      "prelim_date": "2022 (unverified)",
+      "max_marks": 400,
+      "general_common": 121.2,
+      "general_female": 100.44,
+      "st_common": 99.32,
+      "st_female": 85.81,
+      "source_quality": "Testbook only - UNVERIFIED",
+      "note": "Treat with caution."
+    }
+  ],
+  "cutoff_planning_note": "Under the new 200-mark paper the General cut-off was ~90-96 net marks. A safe target for 2027 is ~110-120 net (e.g. ~130 attempted with ~85% accuracy => ~110 + 0 for E-marked). Estimate, not official.",
+  "timeline_notes": {
+    "past_cycles": [
+      "Advt 20/2022-23: prelim 8 Jan 2023, result 19 Apr 2023.",
+      "Advt 47/2023-24: prelim 7 Jan 2024; final result of this cycle reportedly only on 6 Nov 2026 (examdetail.in) - cycles run long.",
+      "Advt 240/2024-25: notified 7 Mar 2025, apply 7-23 Mar 2025, prelim 20 Apr 2025, result 7 Jul 2025, mains Aug-Sep 2025.",
+      "Advt 05/2026-27: in GPSC 2026 calendar (released ~19-20 Feb 2026) as April 2026 advt (~100 est. posts); notified 2 Apr 2026 (71 posts, raised to ~213-218 via addendum), apply 2-16/18 Apr 2026, prelim 7 Jun 2026, prov. key ~17 Jun, result 30 Jul 2026; mains tentatively 5-10 Oct 2026 but POSTPONED pending Gujarat High Court petitions on the prelim answer key (GPSC notice 27 Aug 2026)."
+    ],
+    "expected_2027_cycle": "No 2027 Class 1-2 notification or calendar found as of 21 Nov 2026. Based on the last two cycles (Mar 2025 -> Apr 2025 prelim; Apr 2026 -> Jun 2026 prelim) and GPSC's practice of releasing an annual calendar in Jan-Feb, the 2027 advt is most likely Feb-May 2027 with prelims ~6-10 weeks after notification, i.e. roughly Apr-Jul 2027. INFERENCE ONLY. Risks: the pending HC case on the 2026 prelim key could delay the 2026 mains and push the 2027 cycle later; conversely a Mar-Apr 2027 prelim would fall BEFORE the planned 1 Jun 2027 study end - the plan should be exam-ready (full syllabus + 1 revision + mocks) by ~mid-April 2027 with the rest as buffer/revision.",
+    "watch": "GPSC annual exam calendar for 2027 (expected ~Jan-Feb 2027) on gpsc.gujarat.gov.in; advertisements on gpsc-ojas.gujarat.gov.in."
+  },
+  "sources": [
+    {
+      "title": "Gujarat Samachar - GPSC revises exam pattern for Class 1-2, total 1400 (4 Mar 2025)",
+      "url": "https://english.gujaratsamachar.com/news/gujarat/gpsc-revises-gas-exam-pattern-total-marks-increased-to-1400-from-900"
+    },
+    {
+      "title": "Gujarat Samachar - GPSC separate Part-1/Part-2 papers (26 Nov 2024)",
+      "url": "https://english.gujaratsamachar.com/news/gujarat/gpsc-to-conduct-separate-examinations-for-part-1-and-part-2-papers"
+    },
+    {
+      "title": "RIJADEJA - GPSC new common GS syllabus for all prelims (19 Jan 2025)",
+      "url": "https://updates.rijadeja.com/2025/01/gpsc-new-syllabus-of-general-studies-for-all-prelim-exams-2025.html"
+    },
+    {
+      "title": "GPSC SYP-1-202627 (Advt 01/2026-27 GES prelim syllabus; same 7 GS units) - adda247 mirror",
+      "url": "https://www.adda247.com/jobs/wp-content/uploads/sites/12/2026/05/05191544/SYP-1-202627.pdf"
+    },
+    {
+      "title": "Marugujarat - Class 1-2 prelim 20-04-2025 provisional answer key",
+      "url": "https://www.marugujarat.in/2025/04/gpsc-class-1-2-preliminary-exam/"
+    },
+    {
+      "title": "Free Press Journal - GPSC Civil Services Prelims Result 2025 (cut-offs, marking)",
+      "url": "https://www.freepressjournal.in/amp/education/gpsc-civil-services-prelims-result-2025-released-at-gpscgujaratgovin-heres-how-to-check"
+    },
+    {
+      "title": "Free Press Journal - 97,000 aspirants for 245 posts (20 Apr 2025)",
+      "url": "https://www.freepressjournal.in/education/gujarat-public-service-commission-conducts-exams-for-class-1-2-jobs-97000-aspirants-compete-for-245-posts"
+    },
+    {
+      "title": "Scroll.in - GPSC Civil Services prelims result 2025, final answer key",
+      "url": "https://scroll.in/announcements/1084267/scroll_in"
+    },
+    {
+      "title": "Marugujarat - GPSC Class 1-2 result 2025 declared",
+      "url": "https://www.marugujarat.in/2025/07/gpsc-class-1-2-result-2025-declared/"
+    },
+    {
+      "title": "GPSC result notice Advt 47/2023-24 (copy)",
+      "url": "https://download.oliveboard.in/pdf/LECME-47-202324.pdf"
+    },
+    {
+      "title": "Careers360 - GPSC CCE prelims result 2023 (Advt 20/2022-23)",
+      "url": "https://news.careers360.com/gpsc-cce-class-1-2-prelims-result-2023-declared-gpsc-gujarat-gov-in-3806-candidates-qualified"
+    },
+    {
+      "title": "Taiyarho - GPSC Class 1-2 (2026 cut-offs, timeline)",
+      "url": "https://www.taiyarho.in/exams/gpsc-class-1-2/"
+    },
+    {
+      "title": "ExamDetail - GPSC Class 1-2 2026 (cut-offs, HC case, timeline)",
+      "url": "https://www.examdetail.in/exams/gpsc-class-1-2-2026"
+    },
+    {
+      "title": "Notification24 - 2026 prelim result, 6,099 qualified",
+      "url": "https://notification24.in/gpsc-class-1-and-2-main-written-exam-result-2026-27/"
+    },
+    {
+      "title": "Centralstatejobs - GPSC 2026, 213 vacancies, single 200-mark 3-hr paper",
+      "url": "https://centralstatejobs.in/jobs/gpsc-gas-civil-services-other-posts-2026-213-vacancies"
+    },
+    {
+      "title": "Marugujarat - GPSC Exam Calendar 2026",
+      "url": "https://www.marugujarat.in/2026/02/gpsc-exam-calendar-2026/"
+    },
+    {
+      "title": "Achieve GPSC Target - option E rule (2018)",
+      "url": "https://achievegpsctarget.blogspot.com/2018/10/confused-about-option-e-in-gpsc-class.html"
+    },
+    {
+      "title": "Chahal Academy - old 2-paper syllabus detail",
+      "url": "https://chahalacademy.com/gpsc-exam-pattern-and-syllabus"
+    },
+    {
+      "title": "RIJADEJA - GPSC question paper index",
+      "url": "https://www.rijadeja.com/question-papers/gpsc"
+    },
+    {
+      "title": "Testbook - GPSC Class 1-2 cut-off (2022 figures, unverified)",
+      "url": "https://testbook.com/gpsc-class-1-2/cut-off"
+    }
+  ],
+  "confidence_notes": [
+    "HIGH: single 200-Q/200-mark/3-hr GS paper since Apr 2025; screening only; negative 0.3 per wrong (and blank) answer - confirmed via official cut-off notice arithmetic across 4 cycles.",
+    "HIGH: 2025 cut-off 89.51 (Gen) /200; 2024 168.55/400; 2023 184.77/400.",
+    "MEDIUM: 2026 cut-off 95.98/200 (two secondary sources agree; official PDF not viewed).",
+    "MEDIUM: syllabus units and sub-points - close paraphrase of the Jan-2025 common GS syllabus (via RIJADEJA and GPSC SYP-1-202627 summaries). Official gpsc.gujarat.gov.in / ojas / Google Drive PDFs were NOT reachable from this environment, so exact official wording could not be quoted verbatim. Confirm against the syllabus annexed to the next Class 1-2 advt.",
+    "MEDIUM: option E still in use (inferred from 'blank = negative' wording in 2025/2026 notices).",
+    "LOW: all subject/subtopic weightage numbers are estimates - no published subject-wise count for 2025/2026 papers was found, and scanned papers could not be OCR'd here.",
+    "LOW: 2027 dates - pure inference; nothing announced as of 21 Nov 2026.",
+    "Medium of instruction: bilingual paper confirmed by secondary sources; the rule on which language version prevails was not verified."
+  ]
+}

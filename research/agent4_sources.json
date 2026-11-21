@@ -1,0 +1,3231 @@
+{
+ "subjects": [
+  {
+   "id": "gma",
+   "name": "Logical Reasoning & Mental Ability",
+   "chapters": [
+    {
+     "id": "gma-number-system",
+     "unit": "Quantitative Aptitude - Foundations",
+     "title": "Number System, HCF & LCM",
+     "subtopics": [
+      "HCF/LCM (prime-factor & division methods, bells/tiles word problems)",
+      "Types of numbers (natural, whole, integers, rational, irrational)",
+      "Divisibility rules",
+      "Remainders & unit digit",
+      "Prime factorisation",
+      "Even/odd, factors count"
+     ],
+     "est_hours": 8,
+     "priority": "high",
+     "mode": "NCERT+YouTube",
+     "ncert": [
+      {
+       "class": "6",
+       "book": "Ganita Prakash (new NCF)",
+       "chapter": "Number Play / Prime Time (number-sense chapters)",
+       "url": "https://ncert.nic.in/textbook.php"
+      },
+      {
+       "class": "9",
+       "book": "Mathematics (Class 9, rationalised 2023 ed.)",
+       "chapter": "Number Systems",
+       "url": "https://ncert.nic.in/textbook.php"
+      },
+      {
+       "class": "10",
+       "book": "Mathematics (Class 10)",
+       "chapter": "Real Numbers",
+       "url": "https://ncert.nic.in/textbook.php?jemh1=1-14"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "NIOS Secondary Mathematics (211) study material",
+       "url": "https://nios.ac.in/online-course-material/secondary-courses.aspx",
+       "what": "Free self-study lessons incl. Percentage & its Applications, Simple/Compound Interest, Mensuration, Data Handling - written for adult self-learners, very basic"
+      },
+      {
+       "name": "Khan Academy - Arithmetic / Pre-algebra",
+       "url": "https://www.khanacademy.org/math",
+       "what": "Free videos + auto-checked practice for fractions, ratios, percent, basic algebra"
+      },
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "number system basics divisibility rules unit digit remainder for competitive exams in English",
+      "channels": [
+       "Feel Free to Learn",
+       "AKAgarwalAptitude",
+       "CareerRide"
+      ]
+     },
+     "why": "1-3 direct Qs most years (unit digit, divisibility, remainders); also the base for every other quant topic - start here.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-simplification",
+     "unit": "Quantitative Aptitude - Foundations",
+     "title": "Simplification, Fractions, Decimals, Indices & Surds",
+     "subtopics": [
+      "BODMAS",
+      "Fractions & decimals",
+      "Squares, cubes, square roots",
+      "Laws of exponents",
+      "Surds basics",
+      "Approximation"
+     ],
+     "est_hours": 5,
+     "priority": "high",
+     "mode": "NCERT+YouTube",
+     "ncert": [
+      {
+       "class": "8",
+       "book": "Ganita Prakash (new NCF) Part 1",
+       "chapter": "A Square and A Cube / Power Play (exponents)",
+       "url": "https://ncert.nic.in/textbook.php"
+      },
+      {
+       "class": "9",
+       "book": "Mathematics (Class 9, rationalised 2023 ed.)",
+       "chapter": "Number Systems (laws of exponents, surds)",
+       "url": "https://ncert.nic.in/textbook.php"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "NIOS Secondary Mathematics (211) study material",
+       "url": "https://nios.ac.in/online-course-material/secondary-courses.aspx",
+       "what": "Free self-study lessons incl. Percentage & its Applications, Simple/Compound Interest, Mensuration, Data Handling - written for adult self-learners, very basic"
+      },
+      {
+       "name": "Khan Academy - Arithmetic / Pre-algebra",
+       "url": "https://www.khanacademy.org/math",
+       "what": "Free videos + auto-checked practice for fractions, ratios, percent, basic algebra"
+      },
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "simplification BODMAS indices surds tricks for competitive exams English",
+      "channels": [
+       "Feel Free to Learn",
+       "AKAgarwalAptitude",
+       "CareerRide"
+      ]
+     },
+     "why": "Speed-builder; quick 1-2 marks and saves time across DI and arithmetic.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-percentage",
+     "unit": "Quantitative Aptitude - Arithmetic",
+     "title": "Percentage",
+     "subtopics": [
+      "Fraction-percent conversion table",
+      "Percentage change, successive change",
+      "Population growth/depreciation",
+      "Expenditure-consumption",
+      "Elections/marks-based Qs"
+     ],
+     "est_hours": 6,
+     "priority": "high",
+     "mode": "NCERT+YouTube",
+     "ncert": [
+      {
+       "class": "7/8",
+       "book": "Ganita Prakash (new NCF) - percentage / proportional reasoning chapters",
+       "chapter": "Percentage & comparing quantities",
+       "url": "https://ncert.nic.in/textbook.php"
+      },
+      {
+       "class": "NIOS Sec.",
+       "book": "Mathematics 211",
+       "chapter": "Percentage and its Applications",
+       "url": "https://nios.ac.in/online-course-material/secondary-courses.aspx"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "NIOS Secondary Mathematics (211) study material",
+       "url": "https://nios.ac.in/online-course-material/secondary-courses.aspx",
+       "what": "Free self-study lessons incl. Percentage & its Applications, Simple/Compound Interest, Mensuration, Data Handling - written for adult self-learners, very basic"
+      },
+      {
+       "name": "Khan Academy - Arithmetic / Pre-algebra",
+       "url": "https://www.khanacademy.org/math",
+       "what": "Free videos + auto-checked practice for fractions, ratios, percent, basic algebra"
+      },
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "percentage basics to advanced for competitive exams in English",
+      "channels": [
+       "Feel Free to Learn",
+       "AKAgarwalAptitude",
+       "CareerRide"
+      ]
+     },
+     "why": "Backbone of profit-loss, SI/CI and DI; GPSC asks 1-2 direct + many indirect.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-ratio-proportion",
+     "unit": "Quantitative Aptitude - Arithmetic",
+     "title": "Ratio, Proportion & Partnership",
+     "subtopics": [
+      "Ratio basics, compound ratio",
+      "Direct & inverse proportion",
+      "Mean/third/fourth proportional",
+      "Partnership profit sharing",
+      "Coins/salary distribution"
+     ],
+     "est_hours": 5,
+     "priority": "high",
+     "mode": "NCERT+YouTube",
+     "ncert": [
+      {
+       "class": "8",
+       "book": "Ganita Prakash (new NCF) Part 1",
+       "chapter": "Proportional Reasoning",
+       "url": "https://ncert.nic.in/textbook.php"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "NIOS Secondary Mathematics (211) study material",
+       "url": "https://nios.ac.in/online-course-material/secondary-courses.aspx",
+       "what": "Free self-study lessons incl. Percentage & its Applications, Simple/Compound Interest, Mensuration, Data Handling - written for adult self-learners, very basic"
+      },
+      {
+       "name": "Khan Academy - Arithmetic / Pre-algebra",
+       "url": "https://www.khanacademy.org/math",
+       "what": "Free videos + auto-checked practice for fractions, ratios, percent, basic algebra"
+      },
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "ratio and proportion partnership basics English",
+      "channels": [
+       "Feel Free to Learn",
+       "AKAgarwalAptitude",
+       "CareerRide"
+      ]
+     },
+     "why": "Frequent 1-2 Qs; also needed for ages, mixtures, time-work.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-averages",
+     "unit": "Quantitative Aptitude - Arithmetic",
+     "title": "Averages",
+     "subtopics": [
+      "Simple & weighted average",
+      "Replacement/addition of members",
+      "Average speed",
+      "Consecutive numbers"
+     ],
+     "est_hours": 3,
+     "priority": "high",
+     "mode": "NCERT+YouTube",
+     "ncert": [
+      {
+       "class": "9",
+       "book": "Mathematics (Class 9, rationalised 2023 ed.)",
+       "chapter": "Statistics (mean)",
+       "url": "https://ncert.nic.in/textbook.php"
+      },
+      {
+       "class": "10",
+       "book": "Mathematics (Class 10)",
+       "chapter": "Statistics",
+       "url": "https://ncert.nic.in/textbook.php?jemh1=13-14"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "Khan Academy - Arithmetic / Pre-algebra",
+       "url": "https://www.khanacademy.org/math",
+       "what": "Free videos + auto-checked practice for fractions, ratios, percent, basic algebra"
+      },
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "averages tricks competitive exams English basics",
+      "channels": [
+       "Feel Free to Learn",
+       "AKAgarwalAptitude",
+       "CareerRide"
+      ]
+     },
+     "why": "Regular 1 Q; easy marks once deviation method is learned.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-ages",
+     "unit": "Quantitative Aptitude - Arithmetic",
+     "title": "Problems on Ages",
+     "subtopics": [
+      "Ratio-based age problems",
+      "Present/past/future age equations"
+     ],
+     "est_hours": 2,
+     "priority": "medium",
+     "mode": "NCERT+YouTube",
+     "ncert": [
+      {
+       "class": "10",
+       "book": "Mathematics (Class 10)",
+       "chapter": "Pair of Linear Equations in Two Variables",
+       "url": "https://ncert.nic.in/textbook.php?jemh1=3-14"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "problems on ages ratio method English",
+      "channels": [
+       "Feel Free to Learn",
+       "AKAgarwalAptitude",
+       "CareerRide"
+      ]
+     },
+     "why": "Occasional 1 Q; solvable by option checking.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-profit-loss",
+     "unit": "Quantitative Aptitude - Arithmetic",
+     "title": "Profit, Loss & Discount",
+     "subtopics": [
+      "CP, SP, MP",
+      "Profit/loss %",
+      "Successive discounts",
+      "Dishonest dealer",
+      "Equal SP cases"
+     ],
+     "est_hours": 5,
+     "priority": "high",
+     "mode": "NCERT+YouTube",
+     "ncert": [
+      {
+       "class": "7/8",
+       "book": "Ganita Prakash (new NCF) - percentage / commercial maths chapters",
+       "chapter": "Profit & loss, discount",
+       "url": "https://ncert.nic.in/textbook.php"
+      },
+      {
+       "class": "NIOS Sec.",
+       "book": "Mathematics 211",
+       "chapter": "Percentage and its Applications (profit, loss, discount)",
+       "url": "https://nios.ac.in/online-course-material/secondary-courses.aspx"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "NIOS Secondary Mathematics (211) study material",
+       "url": "https://nios.ac.in/online-course-material/secondary-courses.aspx",
+       "what": "Free self-study lessons incl. Percentage & its Applications, Simple/Compound Interest, Mensuration, Data Handling - written for adult self-learners, very basic"
+      },
+      {
+       "name": "Khan Academy - Arithmetic / Pre-algebra",
+       "url": "https://www.khanacademy.org/math",
+       "what": "Free videos + auto-checked practice for fractions, ratios, percent, basic algebra"
+      },
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "profit and loss discount basics to advanced English",
+      "channels": [
+       "Feel Free to Learn",
+       "AKAgarwalAptitude",
+       "CareerRide"
+      ]
+     },
+     "why": "Almost every state PSC paper has 1-2; builds directly on percentage.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-si-ci",
+     "unit": "Quantitative Aptitude - Arithmetic",
+     "title": "Simple & Compound Interest",
+     "subtopics": [
+      "SI formula",
+      "CI annual/half-yearly",
+      "CI-SI difference for 2/3 years",
+      "Instalments basics"
+     ],
+     "est_hours": 5,
+     "priority": "high",
+     "mode": "NCERT+YouTube",
+     "ncert": [
+      {
+       "class": "NIOS Sec.",
+       "book": "Mathematics 211",
+       "chapter": "Simple and Compound Interest / Instalment Buying",
+       "url": "https://nios.ac.in/online-course-material/secondary-courses.aspx"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "NIOS Secondary Mathematics (211) study material",
+       "url": "https://nios.ac.in/online-course-material/secondary-courses.aspx",
+       "what": "Free self-study lessons incl. Percentage & its Applications, Simple/Compound Interest, Mensuration, Data Handling - written for adult self-learners, very basic"
+      },
+      {
+       "name": "Khan Academy - Arithmetic / Pre-algebra",
+       "url": "https://www.khanacademy.org/math",
+       "what": "Free videos + auto-checked practice for fractions, ratios, percent, basic algebra"
+      },
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "simple interest compound interest basics tricks English",
+      "channels": [
+       "Feel Free to Learn",
+       "AKAgarwalAptitude",
+       "CareerRide"
+      ]
+     },
+     "why": "Standard 1 Q; CI-SI difference is a favourite.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-mixture-alligation",
+     "unit": "Quantitative Aptitude - Arithmetic",
+     "title": "Mixture & Alligation",
+     "subtopics": [
+      "Rule of alligation",
+      "Mean price",
+      "Replacement of liquid"
+     ],
+     "est_hours": 3,
+     "priority": "medium",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "mixture and alligation basics English",
+      "channels": [
+       "Feel Free to Learn",
+       "AKAgarwalAptitude",
+       "CareerRide"
+      ]
+     },
+     "why": "Occasional; alligation also speeds up weighted-average Qs.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-time-work",
+     "unit": "Quantitative Aptitude - Arithmetic",
+     "title": "Time & Work, Pipes & Cisterns",
+     "subtopics": [
+      "LCM (total work) method",
+      "Efficiency",
+      "Work & wages",
+      "Pipes & cisterns"
+     ],
+     "est_hours": 5,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "time and work LCM method basics English",
+      "channels": [
+       "Feel Free to Learn",
+       "AKAgarwalAptitude",
+       "CareerRide"
+      ]
+     },
+     "why": "Regular 1 Q; LCM method makes it quick.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-tsd",
+     "unit": "Quantitative Aptitude - Arithmetic",
+     "title": "Time, Speed & Distance (Trains, Boats)",
+     "subtopics": [
+      "Unit conversion km/h-m/s",
+      "Average speed",
+      "Relative speed",
+      "Trains",
+      "Boats & streams",
+      "Circular track basics"
+     ],
+     "est_hours": 6,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "time speed distance trains boats basics English",
+      "channels": [
+       "Feel Free to Learn",
+       "AKAgarwalAptitude",
+       "CareerRide"
+      ]
+     },
+     "why": "1-2 Qs most years; trains & average speed most common.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-mensuration-2d",
+     "unit": "Quantitative Aptitude - Geometry & Mensuration",
+     "title": "Mensuration 2D & Basic Geometry",
+     "subtopics": [
+      "Triangle, quadrilateral, circle area/perimeter",
+      "Heron's formula",
+      "Pythagoras",
+      "Angles, lines, triangle properties"
+     ],
+     "est_hours": 5,
+     "priority": "medium",
+     "mode": "NCERT",
+     "ncert": [
+      {
+       "class": "9",
+       "book": "Mathematics (Class 9, rationalised 2023 ed.)",
+       "chapter": "Heron's Formula; Triangles; Lines and Angles",
+       "url": "https://ncert.nic.in/textbook.php"
+      },
+      {
+       "class": "10",
+       "book": "Mathematics (Class 10)",
+       "chapter": "Areas Related to Circles",
+       "url": "https://ncert.nic.in/textbook.php?jemh1=11-14"
+      },
+      {
+       "class": "10",
+       "book": "Mathematics (Class 10)",
+       "chapter": "Triangles",
+       "url": "https://ncert.nic.in/textbook.php?jemh1=6-14"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "NIOS Secondary Mathematics (211) study material",
+       "url": "https://nios.ac.in/online-course-material/secondary-courses.aspx",
+       "what": "Free self-study lessons incl. Percentage & its Applications, Simple/Compound Interest, Mensuration, Data Handling - written for adult self-learners, very basic"
+      },
+      {
+       "name": "Khan Academy - Arithmetic / Pre-algebra",
+       "url": "https://www.khanacademy.org/math",
+       "what": "Free videos + auto-checked practice for fractions, ratios, percent, basic algebra"
+      }
+     ],
+     "youtube": {
+      "search_query": "mensuration 2D area perimeter basics English",
+      "channels": [
+       "Feel Free to Learn",
+       "AKAgarwalAptitude",
+       "CareerRide"
+      ]
+     },
+     "why": "Class-10 level area/perimeter Qs appear ~1 per paper.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-mensuration-3d",
+     "unit": "Quantitative Aptitude - Geometry & Mensuration",
+     "title": "Mensuration 3D",
+     "subtopics": [
+      "Cube, cuboid, cylinder, cone, sphere, hemisphere",
+      "Surface area & volume",
+      "Melting/recasting"
+     ],
+     "est_hours": 4,
+     "priority": "medium",
+     "mode": "NCERT",
+     "ncert": [
+      {
+       "class": "10",
+       "book": "Mathematics (Class 10)",
+       "chapter": "Surface Areas and Volumes",
+       "url": "https://ncert.nic.in/textbook.php?jemh1=12-14"
+      },
+      {
+       "class": "9",
+       "book": "Mathematics (Class 9, rationalised 2023 ed.)",
+       "chapter": "Surface Areas and Volumes",
+       "url": "https://ncert.nic.in/textbook.php"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "NIOS Secondary Mathematics (211) study material",
+       "url": "https://nios.ac.in/online-course-material/secondary-courses.aspx",
+       "what": "Free self-study lessons incl. Percentage & its Applications, Simple/Compound Interest, Mensuration, Data Handling - written for adult self-learners, very basic"
+      }
+     ],
+     "youtube": {
+      "search_query": "mensuration 3D volume surface area basics English",
+      "channels": [
+       "Feel Free to Learn",
+       "AKAgarwalAptitude",
+       "CareerRide"
+      ]
+     },
+     "why": "Occasional; recasting/melting problems most typical.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-algebra",
+     "unit": "Quantitative Aptitude - Algebra",
+     "title": "Basic Algebra & Progressions",
+     "subtopics": [
+      "Identities",
+      "Linear equations (1 & 2 variables)",
+      "Quadratic equations",
+      "Arithmetic progression",
+      "GP basics"
+     ],
+     "est_hours": 5,
+     "priority": "medium",
+     "mode": "NCERT",
+     "ncert": [
+      {
+       "class": "10",
+       "book": "Mathematics (Class 10)",
+       "chapter": "Pair of Linear Equations in Two Variables",
+       "url": "https://ncert.nic.in/textbook.php?jemh1=3-14"
+      },
+      {
+       "class": "10",
+       "book": "Mathematics (Class 10)",
+       "chapter": "Quadratic Equations",
+       "url": "https://ncert.nic.in/textbook.php?jemh1=4-14"
+      },
+      {
+       "class": "10",
+       "book": "Mathematics (Class 10)",
+       "chapter": "Arithmetic Progressions",
+       "url": "https://ncert.nic.in/textbook.php?jemh1=5-14"
+      },
+      {
+       "class": "11",
+       "book": "Mathematics",
+       "chapter": "Sequences and Series",
+       "url": "https://ncert.nic.in/textbook.php?kemh1=8-14"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "Khan Academy - Arithmetic / Pre-algebra",
+       "url": "https://www.khanacademy.org/math",
+       "what": "Free videos + auto-checked practice for fractions, ratios, percent, basic algebra"
+      },
+      {
+       "name": "NIOS Secondary Mathematics (211) study material",
+       "url": "https://nios.ac.in/online-course-material/secondary-courses.aspx",
+       "what": "Free self-study lessons incl. Percentage & its Applications, Simple/Compound Interest, Mensuration, Data Handling - written for adult self-learners, very basic"
+      }
+     ],
+     "youtube": {
+      "search_query": "basic algebra identities linear equations for competitive exams",
+      "channels": [
+       "Feel Free to Learn",
+       "AKAgarwalAptitude",
+       "CareerRide"
+      ]
+     },
+     "why": "Appears as word problems; equations are a tool for ages/numbers Qs.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-pnc-probability",
+     "unit": "Quantitative Aptitude - Counting",
+     "title": "Permutation, Combination & Probability (basics)",
+     "subtopics": [
+      "Fundamental counting principle",
+      "nPr, nCr",
+      "Arrangements of letters",
+      "Coins, dice, cards probability"
+     ],
+     "est_hours": 5,
+     "priority": "medium",
+     "mode": "NCERT+YouTube",
+     "ncert": [
+      {
+       "class": "10",
+       "book": "Mathematics (Class 10)",
+       "chapter": "Probability",
+       "url": "https://ncert.nic.in/textbook.php?jemh1=14-14"
+      },
+      {
+       "class": "11",
+       "book": "Mathematics",
+       "chapter": "Permutations and Combinations",
+       "url": "https://ncert.nic.in/textbook.php?kemh1=6-14"
+      },
+      {
+       "class": "11",
+       "book": "Mathematics",
+       "chapter": "Probability",
+       "url": "https://ncert.nic.in/textbook.php?kemh1=14-14"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "Khan Academy - Arithmetic / Pre-algebra",
+       "url": "https://www.khanacademy.org/math",
+       "what": "Free videos + auto-checked practice for fractions, ratios, percent, basic algebra"
+      },
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "permutation combination probability basics for beginners English",
+      "channels": [
+       "Feel Free to Learn",
+       "AKAgarwalAptitude",
+       "CareerRide"
+      ]
+     },
+     "why": "Syllabus lists it; 0-1 Q, keep to dice/coin/card level.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-series",
+     "unit": "Reasoning - Verbal",
+     "title": "Number, Letter & Alphanumeric Series",
+     "subtopics": [
+      "Difference/ratio series",
+      "Squares/cubes/primes",
+      "Mixed series",
+      "Letter series",
+      "Missing term"
+     ],
+     "est_hours": 4,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      },
+      {
+       "name": "GPSC official site - previous question papers / answer keys",
+       "url": "https://gpsc.gujarat.gov.in",
+       "what": "Download past Class 1-2 prelim papers & provisional/final keys to see actual question style"
+      }
+     ],
+     "youtube": {
+      "search_query": "number series letter series reasoning tricks English",
+      "channels": [
+       "Feel Free to Learn",
+       "CareerRide",
+       "Reasoning by Arun Kumar (Hindi)",
+       "Rankers Gurukul (Hindi)"
+      ]
+     },
+     "why": "Very frequent 1-3 Qs; pattern-spotting practice pays off.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-analogy-classification",
+     "unit": "Reasoning - Verbal",
+     "title": "Analogy & Classification (Odd One Out)",
+     "subtopics": [
+      "Word, number, letter analogy",
+      "Odd one out (number/word/letter)"
+     ],
+     "est_hours": 3,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "analogy and odd one out classification reasoning English",
+      "channels": [
+       "Feel Free to Learn",
+       "CareerRide",
+       "Reasoning by Arun Kumar (Hindi)",
+       "Rankers Gurukul (Hindi)"
+      ]
+     },
+     "why": "Quick-scoring 1-2 Qs; often GK-flavoured analogies.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-coding-decoding",
+     "unit": "Reasoning - Verbal",
+     "title": "Coding-Decoding & Alphabet Test",
+     "subtopics": [
+      "Letter shift coding",
+      "Number coding",
+      "Substitution",
+      "Word/sentence coding",
+      "Alphabet position (EJOTY)"
+     ],
+     "est_hours": 3,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "coding decoding reasoning tricks English",
+      "channels": [
+       "Feel Free to Learn",
+       "CareerRide",
+       "Reasoning by Arun Kumar (Hindi)",
+       "Rankers Gurukul (Hindi)"
+      ]
+     },
+     "why": "Regular 1-2 Qs; learn alphabet positions first.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-blood-relations",
+     "unit": "Reasoning - Verbal",
+     "title": "Blood Relations",
+     "subtopics": [
+      "Family-tree method",
+      "Coded relations (A+B)",
+      "Pointing-to-photo puzzles"
+     ],
+     "est_hours": 3,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "blood relation reasoning family tree English",
+      "channels": [
+       "Feel Free to Learn",
+       "CareerRide",
+       "Reasoning by Arun Kumar (Hindi)",
+       "Rankers Gurukul (Hindi)"
+      ]
+     },
+     "why": "Frequent 1 Q; family-tree diagram always works.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-direction",
+     "unit": "Reasoning - Verbal",
+     "title": "Direction Sense",
+     "subtopics": [
+      "Cardinal directions",
+      "Turns left/right",
+      "Shortest distance (Pythagoras)",
+      "Shadow-based directions"
+     ],
+     "est_hours": 2,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "direction sense test reasoning English",
+      "channels": [
+       "Feel Free to Learn",
+       "CareerRide",
+       "Reasoning by Arun Kumar (Hindi)",
+       "Rankers Gurukul (Hindi)"
+      ]
+     },
+     "why": "Easy 1 Q almost every paper.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-ranking-order",
+     "unit": "Reasoning - Analytical",
+     "title": "Ranking, Order & Comparison",
+     "subtopics": [
+      "Position from left/right/top",
+      "Total persons",
+      "Comparison of heights/marks"
+     ],
+     "est_hours": 2,
+     "priority": "medium",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "ranking and order reasoning tricks English",
+      "channels": [
+       "Feel Free to Learn",
+       "CareerRide",
+       "Reasoning by Arun Kumar (Hindi)",
+       "Rankers Gurukul (Hindi)"
+      ]
+     },
+     "why": "Short Qs; formula-based.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-seating",
+     "unit": "Reasoning - Analytical",
+     "title": "Seating Arrangement",
+     "subtopics": [
+      "Linear (one/two rows)",
+      "Circular facing centre/outside",
+      "Square/rectangular"
+     ],
+     "est_hours": 5,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      },
+      {
+       "name": "GPSC official site - previous question papers / answer keys",
+       "url": "https://gpsc.gujarat.gov.in",
+       "what": "Download past Class 1-2 prelim papers & provisional/final keys to see actual question style"
+      }
+     ],
+     "youtube": {
+      "search_query": "seating arrangement linear circular reasoning English",
+      "channels": [
+       "Feel Free to Learn",
+       "CareerRide",
+       "Reasoning by Arun Kumar (Hindi)",
+       "Rankers Gurukul (Hindi)"
+      ]
+     },
+     "why": "Often a set of 2-5 Qs from one arrangement - high value.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-puzzles",
+     "unit": "Reasoning - Analytical",
+     "title": "Puzzles (Scheduling, Floor, Box, Classification)",
+     "subtopics": [
+      "Grid/table method",
+      "Floor & box puzzles",
+      "Day/month scheduling",
+      "Matching attributes"
+     ],
+     "est_hours": 5,
+     "priority": "medium",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "reasoning puzzles for beginners table method English",
+      "channels": [
+       "Feel Free to Learn",
+       "CareerRide",
+       "Reasoning by Arun Kumar (Hindi)",
+       "Rankers Gurukul (Hindi)"
+      ]
+     },
+     "why": "Analytical-ability Qs in state PSCs; practise the table method.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-syllogism",
+     "unit": "Reasoning - Logical",
+     "title": "Syllogism",
+     "subtopics": [
+      "All/Some/No statements",
+      "Venn-diagram method",
+      "Possibility cases",
+      "Either-or"
+     ],
+     "est_hours": 4,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      },
+      {
+       "name": "GPSC official site - previous question papers / answer keys",
+       "url": "https://gpsc.gujarat.gov.in",
+       "what": "Download past Class 1-2 prelim papers & provisional/final keys to see actual question style"
+      }
+     ],
+     "youtube": {
+      "search_query": "syllogism Venn diagram method basics English",
+      "channels": [
+       "Feel Free to Learn",
+       "CareerRide",
+       "Reasoning by Arun Kumar (Hindi)",
+       "Rankers Gurukul (Hindi)",
+       "Vision IAS (CSAT)",
+       "Feel Free to Learn"
+      ]
+     },
+     "why": "Standard 1-2 Qs; Venn method gives near-100% accuracy.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-statements",
+     "unit": "Reasoning - Critical Thinking",
+     "title": "Statement & Conclusions / Assumptions / Arguments / Course of Action",
+     "subtopics": [
+      "Conclusions",
+      "Assumptions",
+      "Strong vs weak arguments",
+      "Course of action",
+      "Cause & effect",
+      "Inferences"
+     ],
+     "est_hours": 4,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      },
+      {
+       "name": "GPSC official site - previous question papers / answer keys",
+       "url": "https://gpsc.gujarat.gov.in",
+       "what": "Download past Class 1-2 prelim papers & provisional/final keys to see actual question style"
+      }
+     ],
+     "youtube": {
+      "search_query": "statement and conclusion assumption course of action reasoning CSAT English",
+      "channels": [
+       "Vision IAS (CSAT)",
+       "Feel Free to Learn"
+      ]
+     },
+     "why": "Directly matches syllabus 'critical thinking' - expect several Qs; logic-based, no maths.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-decision-making",
+     "unit": "Reasoning - Critical Thinking",
+     "title": "Decision Making & Problem Solving",
+     "subtopics": [
+      "Administrative situations",
+      "Ethical-choice MCQs",
+      "Best course in a scenario",
+      "Logical problem solving"
+     ],
+     "est_hours": 3,
+     "priority": "medium",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "GPSC official site - previous question papers / answer keys",
+       "url": "https://gpsc.gujarat.gov.in",
+       "what": "Download past Class 1-2 prelim papers & provisional/final keys to see actual question style"
+      }
+     ],
+     "youtube": {
+      "search_query": "decision making problem solving questions CSAT English",
+      "channels": [
+       "Vision IAS (CSAT)",
+       "Feel Free to Learn"
+      ]
+     },
+     "why": "Syllabus explicitly lists decision making; UPSC CSAT-style situational Qs.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-venn",
+     "unit": "Reasoning - Logical",
+     "title": "Logical Venn Diagrams",
+     "subtopics": [
+      "Relationship between classes",
+      "Region counting from Venn figure"
+     ],
+     "est_hours": 2,
+     "priority": "medium",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "logical Venn diagram reasoning English",
+      "channels": [
+       "Feel Free to Learn",
+       "CareerRide",
+       "Reasoning by Arun Kumar (Hindi)",
+       "Rankers Gurukul (Hindi)"
+      ]
+     },
+     "why": "1 easy Q in many papers.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-math-operations-inequality",
+     "unit": "Reasoning - Logical",
+     "title": "Mathematical Operations & Inequalities",
+     "subtopics": [
+      "Symbol substitution",
+      "Coded inequalities",
+      "Balancing equations"
+     ],
+     "est_hours": 2,
+     "priority": "low",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "mathematical operations coded inequality reasoning English",
+      "channels": [
+       "Feel Free to Learn",
+       "CareerRide",
+       "Reasoning by Arun Kumar (Hindi)",
+       "Rankers Gurukul (Hindi)"
+      ]
+     },
+     "why": "Occasional; quick once rules are clear.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-clocks",
+     "unit": "Reasoning - Arithmetic Reasoning",
+     "title": "Clocks",
+     "subtopics": [
+      "Angle between hands",
+      "Hands coinciding/opposite",
+      "Mirror image of clock",
+      "Gain/loss of time"
+     ],
+     "est_hours": 3,
+     "priority": "medium",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "clock reasoning angle between hands tricks English",
+      "channels": [
+       "Feel Free to Learn",
+       "CareerRide",
+       "Reasoning by Arun Kumar (Hindi)",
+       "Rankers Gurukul (Hindi)"
+      ]
+     },
+     "why": "Classic state-PSC favourite; formula-based 1 Q.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-calendars",
+     "unit": "Reasoning - Arithmetic Reasoning",
+     "title": "Calendars",
+     "subtopics": [
+      "Odd days",
+      "Leap year rules",
+      "Day of week of a date",
+      "Repeating calendars"
+     ],
+     "est_hours": 3,
+     "priority": "medium",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "calendar reasoning odd days method English",
+      "channels": [
+       "Feel Free to Learn",
+       "CareerRide",
+       "Reasoning by Arun Kumar (Hindi)",
+       "Rankers Gurukul (Hindi)"
+      ]
+     },
+     "why": "Classic 1 Q; odd-day concept is enough.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-cubes-dice",
+     "unit": "Reasoning - Non-verbal",
+     "title": "Cubes & Dice",
+     "subtopics": [
+      "Painted cube cutting",
+      "Opposite faces of dice",
+      "Open/closed dice nets"
+     ],
+     "est_hours": 3,
+     "priority": "medium",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "cube and dice reasoning tricks English",
+      "channels": [
+       "Feel Free to Learn",
+       "CareerRide",
+       "Reasoning by Arun Kumar (Hindi)",
+       "Rankers Gurukul (Hindi)"
+      ]
+     },
+     "why": "Regular 1 Q; visual, formula for painted cubes.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-nonverbal",
+     "unit": "Reasoning - Non-verbal",
+     "title": "Non-verbal Reasoning (Mirror/Water Image, Paper Folding, Figure Counting, Series)",
+     "subtopics": [
+      "Mirror & water images",
+      "Paper folding & cutting",
+      "Counting triangles/squares",
+      "Embedded figures",
+      "Figure series & analogy"
+     ],
+     "est_hours": 4,
+     "priority": "medium",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "non verbal reasoning mirror image paper folding figure counting English",
+      "channels": [
+       "Feel Free to Learn",
+       "CareerRide",
+       "Reasoning by Arun Kumar (Hindi)",
+       "Rankers Gurukul (Hindi)"
+      ]
+     },
+     "why": "1-2 Qs; figure counting (triangles) is common.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-data-interpretation",
+     "unit": "Data Interpretation",
+     "title": "Data Interpretation (Tables, Bar, Line, Pie)",
+     "subtopics": [
+      "Reading tables",
+      "Bar & line graphs",
+      "Pie charts (degree/percent)",
+      "Percentage change, ratio, average from data",
+      "Approximation speed"
+     ],
+     "est_hours": 7,
+     "priority": "high",
+     "mode": "NCERT+YouTube",
+     "ncert": [
+      {
+       "class": "10",
+       "book": "Mathematics (Class 10)",
+       "chapter": "Statistics",
+       "url": "https://ncert.nic.in/textbook.php?jemh1=13-14"
+      },
+      {
+       "class": "8",
+       "book": "Ganita Prakash (new NCF)",
+       "chapter": "Data handling / graphs chapters",
+       "url": "https://ncert.nic.in/textbook.php"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      },
+      {
+       "name": "Khan Academy - Arithmetic / Pre-algebra",
+       "url": "https://www.khanacademy.org/math",
+       "what": "Free videos + auto-checked practice for fractions, ratios, percent, basic algebra"
+      },
+      {
+       "name": "GPSC official site - previous question papers / answer keys",
+       "url": "https://gpsc.gujarat.gov.in",
+       "what": "Download past Class 1-2 prelim papers & provisional/final keys to see actual question style"
+      }
+     ],
+     "youtube": {
+      "search_query": "data interpretation basics bar graph pie chart table English",
+      "channels": [
+       "Feel Free to Learn",
+       "AKAgarwalAptitude",
+       "CareerRide",
+       "Vision IAS (CSAT)"
+      ]
+     },
+     "why": "Sets of 3-5 Qs on one chart are common - high marks per hour once percentage is solid.",
+     "subject": "gma"
+    },
+    {
+     "id": "gma-data-sufficiency",
+     "unit": "Data Interpretation",
+     "title": "Data Sufficiency",
+     "subtopics": [
+      "Statement I/II alone or together",
+      "Applied to arithmetic, ages, directions, ranking"
+     ],
+     "est_hours": 3,
+     "priority": "medium",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "IndiaBIX (free practice sets)",
+       "url": "https://www.indiabix.com",
+       "what": "Topic-wise free MCQs with solutions for aptitude & logical reasoning"
+      }
+     ],
+     "youtube": {
+      "search_query": "data sufficiency reasoning basics English",
+      "channels": [
+       "Feel Free to Learn",
+       "CareerRide",
+       "Reasoning by Arun Kumar (Hindi)",
+       "Rankers Gurukul (Hindi)"
+      ]
+     },
+     "why": "Explicitly in syllabus; tests logic more than calculation.",
+     "subject": "gma"
+    }
+   ]
+  },
+  {
+   "id": "science",
+   "name": "Science & Technology",
+   "chapters": [
+    {
+     "id": "sci-motion-gravitation",
+     "unit": "Physics",
+     "title": "Motion, Force, Laws of Motion & Gravitation",
+     "subtopics": [
+      "Speed, velocity, acceleration",
+      "Newton's laws, momentum",
+      "Gravitation, g, weight vs mass",
+      "Thrust, pressure, buoyancy, Archimedes"
+     ],
+     "est_hours": 5,
+     "priority": "medium",
+     "mode": "NCERT",
+     "ncert": [
+      {
+       "class": "9",
+       "book": "Science (Class 9, rationalised 2023 ed.)",
+       "chapter": "Motion; Force and Laws of Motion; Gravitation",
+       "url": "https://ncert.nic.in/textbook.php"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "NIOS Senior Secondary / Secondary Science",
+       "url": "https://nios.ac.in/online-course-material.aspx",
+       "what": "Free self-study lessons, good for everyday-science topics not in rationalised NCERT"
+      }
+     ],
+     "youtube": {
+      "search_query": "class 9 motion force gravitation one shot English",
+      "channels": [
+       "Magnet Brains",
+       "Mrunal Patel",
+       "Vision IAS"
+      ]
+     },
+     "why": "Everyday-physics Qs (why passengers jerk, rockets, buoyancy).",
+     "subject": "science"
+    },
+    {
+     "id": "sci-work-energy-sound",
+     "unit": "Physics",
+     "title": "Work, Energy, Power & Sound",
+     "subtopics": [
+      "Work, KE/PE, power, commercial unit kWh",
+      "Sound waves, speed, echo, SONAR",
+      "Ultrasound applications",
+      "Units & SI system"
+     ],
+     "est_hours": 4,
+     "priority": "medium",
+     "mode": "NCERT",
+     "ncert": [
+      {
+       "class": "9",
+       "book": "Science (Class 9, rationalised 2023 ed.)",
+       "chapter": "Work and Energy; Sound",
+       "url": "https://ncert.nic.in/textbook.php"
+      },
+      {
+       "class": "11",
+       "book": "Physics Part I",
+       "chapter": "Units and Measurement",
+       "url": "https://ncert.nic.in/textbook.php"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "NIOS Senior Secondary / Secondary Science",
+       "url": "https://nios.ac.in/online-course-material.aspx",
+       "what": "Free self-study lessons, good for everyday-science topics not in rationalised NCERT"
+      }
+     ],
+     "youtube": {
+      "search_query": "class 9 work energy sound one shot English",
+      "channels": [
+       "Magnet Brains",
+       "Mrunal Patel",
+       "Vision IAS"
+      ]
+     },
+     "why": "Units, SONAR/ultrasound and kWh calculations are typical.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-light",
+     "unit": "Physics",
+     "title": "Light - Reflection, Refraction, Human Eye & Colours",
+     "subtopics": [
+      "Mirrors & lenses, uses",
+      "Refraction, total internal reflection",
+      "Eye defects & correction",
+      "Dispersion, scattering (blue sky, red sun)",
+      "Optical fibre"
+     ],
+     "est_hours": 5,
+     "priority": "high",
+     "mode": "NCERT",
+     "ncert": [
+      {
+       "class": "10",
+       "book": "Science (Class 10)",
+       "chapter": "Light - Reflection and Refraction",
+       "url": "https://ncert.nic.in/textbook.php?jesc1=9-13"
+      },
+      {
+       "class": "10",
+       "book": "Science (Class 10)",
+       "chapter": "The Human Eye and the Colourful World",
+       "url": "https://ncert.nic.in/textbook.php?jesc1=10-13"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "NIOS Senior Secondary / Secondary Science",
+       "url": "https://nios.ac.in/online-course-material.aspx",
+       "what": "Free self-study lessons, good for everyday-science topics not in rationalised NCERT"
+      }
+     ],
+     "youtube": {
+      "search_query": "class 10 light reflection refraction human eye one shot English",
+      "channels": [
+       "Magnet Brains",
+       "Mrunal Patel",
+       "Vision IAS"
+      ]
+     },
+     "why": "Most-asked physics area: eye defects, rainbow, scattering, mirrors in daily use.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-electricity-magnetism",
+     "unit": "Physics",
+     "title": "Electricity & Magnetic Effects of Current",
+     "subtopics": [
+      "Ohm's law, resistance, series/parallel",
+      "Heating effect, fuse, power",
+      "Magnetic field, electromagnet",
+      "Motor/generator principle, domestic circuits, earthing"
+     ],
+     "est_hours": 5,
+     "priority": "medium",
+     "mode": "NCERT",
+     "ncert": [
+      {
+       "class": "10",
+       "book": "Science (Class 10)",
+       "chapter": "Electricity",
+       "url": "https://ncert.nic.in/textbook.php?jesc1=11-13"
+      },
+      {
+       "class": "10",
+       "book": "Science (Class 10)",
+       "chapter": "Magnetic Effects of Electric Current",
+       "url": "https://ncert.nic.in/textbook.php?jesc1=12-13"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "NIOS Senior Secondary / Secondary Science",
+       "url": "https://nios.ac.in/online-course-material.aspx",
+       "what": "Free self-study lessons, good for everyday-science topics not in rationalised NCERT"
+      }
+     ],
+     "youtube": {
+      "search_query": "class 10 electricity magnetic effects one shot English",
+      "channels": [
+       "Magnet Brains",
+       "Mrunal Patel",
+       "Vision IAS"
+      ]
+     },
+     "why": "Domestic wiring, fuses, MCB, power consumption Qs.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-heat-modern-physics",
+     "unit": "Physics",
+     "title": "Heat, Waves, EM Spectrum, Semiconductors & Modern Physics (everyday)",
+     "subtopics": [
+      "Heat transfer, thermometers, specific heat",
+      "EM spectrum uses (X-ray, UV, IR, microwaves)",
+      "Semiconductors, LED, solar cell",
+      "Radioactivity, nuclear fission/fusion",
+      "Lasers"
+     ],
+     "est_hours": 5,
+     "priority": "medium",
+     "mode": "NCERT+YouTube",
+     "ncert": [
+      {
+       "class": "11",
+       "book": "Physics Part II",
+       "chapter": "Thermal Properties of Matter",
+       "url": "https://ncert.nic.in/textbook.php"
+      },
+      {
+       "class": "12",
+       "book": "Physics Part II",
+       "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+       "url": "https://ncert.nic.in/textbook.php"
+      },
+      {
+       "class": "12",
+       "book": "Physics Part II",
+       "chapter": "Nuclei",
+       "url": "https://ncert.nic.in/textbook.php"
+      },
+      {
+       "class": "12",
+       "book": "Physics Part I",
+       "chapter": "Electromagnetic Waves",
+       "url": "https://ncert.nic.in/textbook.php"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "NIOS Senior Secondary / Secondary Science",
+       "url": "https://nios.ac.in/online-course-material.aspx",
+       "what": "Free self-study lessons, good for everyday-science topics not in rationalised NCERT"
+      }
+     ],
+     "youtube": {
+      "search_query": "electromagnetic spectrum uses semiconductors nuclear fission fusion basics explained",
+      "channels": [
+       "Magnet Brains",
+       "Mrunal Patel",
+       "Vision IAS"
+      ]
+     },
+     "why": "Applied Qs on EM waves, solar cells, nuclear reactions - tech-linked.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-matter-atoms",
+     "unit": "Chemistry",
+     "title": "Matter, Atoms, Molecules & Atomic Structure",
+     "subtopics": [
+      "States of matter, evaporation, sublimation",
+      "Mixtures, solutions, colloids, separation",
+      "Atoms, molecules, mole concept basics",
+      "Atomic structure, isotopes/isobars & uses"
+     ],
+     "est_hours": 4,
+     "priority": "medium",
+     "mode": "NCERT",
+     "ncert": [
+      {
+       "class": "9",
+       "book": "Science (Class 9, rationalised 2023 ed.)",
+       "chapter": "Matter in Our Surroundings; Is Matter Around Us Pure?; Atoms and Molecules; Structure of the Atom",
+       "url": "https://ncert.nic.in/textbook.php"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "NIOS Senior Secondary / Secondary Science",
+       "url": "https://nios.ac.in/online-course-material.aspx",
+       "what": "Free self-study lessons, good for everyday-science topics not in rationalised NCERT"
+      }
+     ],
+     "youtube": {
+      "search_query": "class 9 chemistry matter atoms structure one shot English",
+      "channels": [
+       "Magnet Brains",
+       "Mrunal Patel",
+       "Vision IAS"
+      ]
+     },
+     "why": "Colloids, isotopes in medicine, separation techniques asked as everyday science.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-reactions-acids",
+     "unit": "Chemistry",
+     "title": "Chemical Reactions, Acids, Bases & Salts",
+     "subtopics": [
+      "Types of reactions, corrosion, rancidity",
+      "pH scale & everyday pH",
+      "Common salts: baking soda, washing soda, bleaching powder, plaster of Paris"
+     ],
+     "est_hours": 4,
+     "priority": "high",
+     "mode": "NCERT",
+     "ncert": [
+      {
+       "class": "10",
+       "book": "Science (Class 10)",
+       "chapter": "Chemical Reactions and Equations",
+       "url": "https://ncert.nic.in/textbook.php?jesc1=1-13"
+      },
+      {
+       "class": "10",
+       "book": "Science (Class 10)",
+       "chapter": "Acids, Bases and Salts",
+       "url": "https://ncert.nic.in/textbook.php?jesc1=2-13"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "NIOS Senior Secondary / Secondary Science",
+       "url": "https://nios.ac.in/online-course-material.aspx",
+       "what": "Free self-study lessons, good for everyday-science topics not in rationalised NCERT"
+      }
+     ],
+     "youtube": {
+      "search_query": "class 10 chemical reactions acids bases salts one shot English",
+      "channels": [
+       "Magnet Brains",
+       "Mrunal Patel",
+       "Vision IAS"
+      ]
+     },
+     "why": "Chemical names/formulae of everyday compounds are classic MCQs.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-metals-carbon",
+     "unit": "Chemistry",
+     "title": "Metals, Non-metals & Carbon Compounds",
+     "subtopics": [
+      "Reactivity series, extraction, alloys",
+      "Corrosion prevention",
+      "Covalent bonding, allotropes (diamond, graphite, fullerene)",
+      "Soaps & detergents, ethanol, ethanoic acid"
+     ],
+     "est_hours": 4,
+     "priority": "medium",
+     "mode": "NCERT",
+     "ncert": [
+      {
+       "class": "10",
+       "book": "Science (Class 10)",
+       "chapter": "Metals and Non-metals",
+       "url": "https://ncert.nic.in/textbook.php?jesc1=3-13"
+      },
+      {
+       "class": "10",
+       "book": "Science (Class 10)",
+       "chapter": "Carbon and its Compounds",
+       "url": "https://ncert.nic.in/textbook.php?jesc1=4-13"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "NIOS Senior Secondary / Secondary Science",
+       "url": "https://nios.ac.in/online-course-material.aspx",
+       "what": "Free self-study lessons, good for everyday-science topics not in rationalised NCERT"
+      }
+     ],
+     "youtube": {
+      "search_query": "class 10 metals non metals carbon compounds one shot English",
+      "channels": [
+       "Magnet Brains",
+       "Mrunal Patel",
+       "Vision IAS"
+      ]
+     },
+     "why": "Alloys, ores, allotropes and soaps are recurring.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-periodic-everyday-chem",
+     "unit": "Chemistry",
+     "title": "Periodic Table & Chemistry in Everyday Life",
+     "subtopics": [
+      "Periodic classification basics",
+      "Polymers & plastics",
+      "Fertilisers, pesticides",
+      "Drugs (antacids, antibiotics, analgesics)",
+      "Food preservatives, glass, cement"
+     ],
+     "est_hours": 4,
+     "priority": "medium",
+     "mode": "NCERT+YouTube",
+     "ncert": [
+      {
+       "class": "11",
+       "book": "Chemistry Part I",
+       "chapter": "Classification of Elements and Periodicity in Properties",
+       "url": "https://ncert.nic.in/textbook.php"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "NIOS Senior Secondary / Secondary Science",
+       "url": "https://nios.ac.in/online-course-material.aspx",
+       "what": "Free self-study lessons, good for everyday-science topics not in rationalised NCERT"
+      }
+     ],
+     "youtube": {
+      "search_query": "chemistry in everyday life polymers fertilizers drugs general science",
+      "channels": [
+       "Magnet Brains",
+       "Mrunal Patel",
+       "Vision IAS"
+      ]
+     },
+     "why": "Applied chemistry (cement, glass, polymers) - rationalised NCERT dropped some, so use NIOS.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-cell-tissues",
+     "unit": "Biology",
+     "title": "Cell & Tissues",
+     "subtopics": [
+      "Cell organelles & functions",
+      "Plant vs animal cell",
+      "Plant & animal tissues",
+      "Cell division basics"
+     ],
+     "est_hours": 2,
+     "priority": "medium",
+     "mode": "NCERT",
+     "ncert": [
+      {
+       "class": "9",
+       "book": "Science (Class 9, rationalised 2023 ed.)",
+       "chapter": "The Fundamental Unit of Life; Tissues",
+       "url": "https://ncert.nic.in/textbook.php"
+      },
+      {
+       "class": "11",
+       "book": "Biology (Class 11)",
+       "chapter": "Cell: The Unit of Life",
+       "url": "https://ncert.nic.in/textbook.php?kebo1=8-19"
+      }
+     ],
+     "other_free": [],
+     "youtube": {
+      "search_query": "cell organelles tissues revision",
+      "channels": [
+       "Magnet Brains",
+       "Mrunal Patel",
+       "Vision IAS"
+      ]
+     },
+     "why": "Organelle-function matching; quick revision for a PCB student.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-classification",
+     "unit": "Biology",
+     "title": "Diversity & Classification of Living Organisms",
+     "subtopics": [
+      "Five-kingdom classification",
+      "Plant kingdom groups",
+      "Animal phyla with examples",
+      "Binomial nomenclature"
+     ],
+     "est_hours": 2,
+     "priority": "low",
+     "mode": "NCERT",
+     "ncert": [
+      {
+       "class": "11",
+       "book": "Biology (Class 11)",
+       "chapter": "The Living World; Biological Classification; Plant Kingdom; Animal Kingdom",
+       "url": "https://ncert.nic.in/textbook.php?kebo1=1-19"
+      }
+     ],
+     "other_free": [],
+     "youtube": {
+      "search_query": "biological classification revision NCERT",
+      "channels": [
+       "Magnet Brains",
+       "Mrunal Patel",
+       "Vision IAS"
+      ]
+     },
+     "why": "Odd-one-out style 'which is not a mammal/reptile' Qs.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-human-physiology",
+     "unit": "Biology",
+     "title": "Human Body & Life Processes",
+     "subtopics": [
+      "Nutrition, digestion, enzymes",
+      "Respiration, circulation, blood groups",
+      "Excretion, kidney",
+      "Nervous & endocrine system, hormones"
+     ],
+     "est_hours": 3,
+     "priority": "high",
+     "mode": "NCERT",
+     "ncert": [
+      {
+       "class": "10",
+       "book": "Science (Class 10)",
+       "chapter": "Life Processes",
+       "url": "https://ncert.nic.in/textbook.php?jesc1=5-13"
+      },
+      {
+       "class": "10",
+       "book": "Science (Class 10)",
+       "chapter": "Control and Coordination",
+       "url": "https://ncert.nic.in/textbook.php?jesc1=6-13"
+      },
+      {
+       "class": "11",
+       "book": "Biology (Class 11)",
+       "chapter": "Breathing and Exchange of Gases to Chemical Coordination and Integration (Ch 14-19)",
+       "url": "https://ncert.nic.in/textbook.php?kebo1=14-19"
+      }
+     ],
+     "other_free": [],
+     "youtube": {
+      "search_query": "human body systems general science revision",
+      "channels": [
+       "Magnet Brains",
+       "Mrunal Patel",
+       "Vision IAS"
+      ]
+     },
+     "why": "Most frequent biology area: glands/hormones, blood, organs.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-reproduction-genetics",
+     "unit": "Biology",
+     "title": "Reproduction, Heredity & Evolution",
+     "subtopics": [
+      "Modes of reproduction",
+      "Mendel's laws, sex determination",
+      "DNA, genetic code basics",
+      "Genetic disorders",
+      "Evolution basics"
+     ],
+     "est_hours": 2,
+     "priority": "medium",
+     "mode": "NCERT",
+     "ncert": [
+      {
+       "class": "10",
+       "book": "Science (Class 10)",
+       "chapter": "How do Organisms Reproduce?",
+       "url": "https://ncert.nic.in/textbook.php?jesc1=7-13"
+      },
+      {
+       "class": "10",
+       "book": "Science (Class 10)",
+       "chapter": "Heredity",
+       "url": "https://ncert.nic.in/textbook.php?jesc1=8-13"
+      },
+      {
+       "class": "12",
+       "book": "Biology (Class 12)",
+       "chapter": "Principles of Inheritance and Variation; Molecular Basis of Inheritance; Evolution",
+       "url": "https://ncert.nic.in/textbook.php?lebo1=4-13"
+      }
+     ],
+     "other_free": [],
+     "youtube": {
+      "search_query": "heredity genetics disorders revision",
+      "channels": [
+       "Magnet Brains",
+       "Mrunal Patel",
+       "Vision IAS"
+      ]
+     },
+     "why": "Genetic disorders, chromosomes and DNA facts asked as GK.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-health-disease",
+     "unit": "Biology",
+     "title": "Health, Diseases, Nutrition & Immunity",
+     "subtopics": [
+      "Vitamins & deficiency diseases",
+      "Communicable diseases & pathogens",
+      "Immunity, vaccines",
+      "Drugs & alcohol abuse",
+      "Cancer, AIDS basics"
+     ],
+     "est_hours": 3,
+     "priority": "high",
+     "mode": "NCERT+YouTube",
+     "ncert": [
+      {
+       "class": "12",
+       "book": "Biology (Class 12)",
+       "chapter": "Human Health and Disease",
+       "url": "https://ncert.nic.in/textbook.php?lebo1=7-13"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "NIOS Senior Secondary / Secondary Science",
+       "url": "https://nios.ac.in/online-course-material.aspx",
+       "what": "Free self-study lessons, good for everyday-science topics not in rationalised NCERT"
+      },
+      {
+       "name": "PIB (Press Information Bureau)",
+       "url": "https://pib.gov.in",
+       "what": "Official releases & backgrounders for current S&T developments"
+      },
+      {
+       "name": "Ministry of Health - National Health Mission",
+       "url": "https://nhm.gov.in",
+       "what": "Immunisation (Mission Indradhanush, U-WIN) and disease-elimination programmes"
+      }
+     ],
+     "youtube": {
+      "search_query": "vitamins deficiency diseases pathogens general science",
+      "channels": [
+       "Magnet Brains",
+       "Mrunal Patel",
+       "Vision IAS"
+      ]
+     },
+     "why": "Vitamin/deficiency and disease-pathogen matching is a perennial favourite; add govt health programmes.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-microbes-agri",
+     "unit": "Biology",
+     "title": "Microbes, Food Production & Agriculture",
+     "subtopics": [
+      "Microbes in industry, sewage, biogas",
+      "Biofertilisers, biopesticides",
+      "Animal husbandry, plant breeding",
+      "Improvement in food resources"
+     ],
+     "est_hours": 2,
+     "priority": "medium",
+     "mode": "NCERT",
+     "ncert": [
+      {
+       "class": "12",
+       "book": "Biology (Class 12)",
+       "chapter": "Microbes in Human Welfare",
+       "url": "https://ncert.nic.in/textbook.php?lebo1=8-13"
+      },
+      {
+       "class": "9",
+       "book": "Science (Class 9, rationalised 2023 ed.)",
+       "chapter": "Improvement in Food Resources",
+       "url": "https://ncert.nic.in/textbook.php"
+      }
+     ],
+     "other_free": [],
+     "youtube": {
+      "search_query": "microbes in human welfare biofertilizers revision",
+      "channels": [
+       "Magnet Brains",
+       "Mrunal Patel",
+       "Vision IAS"
+      ]
+     },
+     "why": "Links biology with Gujarat agriculture/dairy (Amul) and biogas.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-biotech",
+     "unit": "Biotechnology & Emerging Tech",
+     "title": "Biotechnology & Genetic Engineering",
+     "subtopics": [
+      "rDNA technology, PCR",
+      "GM crops (Bt cotton - Gujarat), GEAC",
+      "Gene therapy, stem cells, CRISPR",
+      "DNA fingerprinting",
+      "Genome India, biosimilars, BioE3 policy"
+     ],
+     "est_hours": 4,
+     "priority": "high",
+     "mode": "NCERT+YouTube",
+     "ncert": [
+      {
+       "class": "12",
+       "book": "Biology (Class 12)",
+       "chapter": "Biotechnology: Principles and Processes",
+       "url": "https://ncert.nic.in/textbook.php?lebo1=9-13"
+      },
+      {
+       "class": "12",
+       "book": "Biology (Class 12)",
+       "chapter": "Biotechnology and its Applications",
+       "url": "https://ncert.nic.in/textbook.php?lebo1=10-13"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "Department of Biotechnology (DBT)",
+       "url": "https://dbtindia.gov.in",
+       "what": "National biotech policies & missions"
+      },
+      {
+       "name": "Gujarat State Biotechnology Mission (GSBTM)",
+       "url": "https://btm.gujarat.gov.in",
+       "what": "Gujarat biotech policy, Gujarat Biotechnology Research Centre, Biotech Univ."
+      },
+      {
+       "name": "PIB (Press Information Bureau)",
+       "url": "https://pib.gov.in",
+       "what": "Official releases & backgrounders for current S&T developments"
+      }
+     ],
+     "youtube": {
+      "search_query": "biotechnology applications CRISPR GM crops explained for UPSC",
+      "channels": [
+       "Magnet Brains",
+       "Mrunal Patel",
+       "Vision IAS"
+      ]
+     },
+     "why": "Syllabus names biotech/genetic engineering; NCERT + current policies (BioE3, Genome India).",
+     "subject": "science"
+    },
+    {
+     "id": "sci-nanotech-emerging",
+     "unit": "Biotechnology & Emerging Tech",
+     "title": "Nanotechnology & Emerging Technologies",
+     "subtopics": [
+      "Nanomaterials & applications",
+      "AI, IndiaAI Mission",
+      "Quantum tech (National Quantum Mission)",
+      "Semiconductor Mission (Dholera/Sanand fabs in Gujarat)",
+      "Robotics, IoT, blockchain, 5G/6G"
+     ],
+     "est_hours": 4,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "PIB (Press Information Bureau)",
+       "url": "https://pib.gov.in",
+       "what": "Official releases & backgrounders for current S&T developments"
+      },
+      {
+       "name": "Department of Science & Technology (DST)",
+       "url": "https://dst.gov.in",
+       "what": "National Quantum Mission, Nano Mission details"
+      }
+     ],
+     "youtube": {
+      "search_query": "nanotechnology quantum computing AI semiconductor mission India explained UPSC",
+      "channels": [
+       "Vision IAS",
+       "Mrunal Patel",
+       "Drishti IAS"
+      ]
+     },
+     "why": "Current-tech Qs; Gujarat semiconductor investments make it state-relevant.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-ict-egov",
+     "unit": "Information Technology",
+     "title": "ICT & e-Governance",
+     "subtopics": [
+      "Computer basics, internet, cloud",
+      "Digital India, DPI (Aadhaar, UPI, DigiLocker)",
+      "Gujarat e-gov: SWAGAT, Digital Gujarat, iORA, e-Dhara, BISAG-N",
+      "BharatNet, GSWAN"
+     ],
+     "est_hours": 4,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "MeitY",
+       "url": "https://www.meity.gov.in",
+       "what": "Digital India programmes"
+      },
+      {
+       "name": "Digital Gujarat portal",
+       "url": "https://www.digitalgujarat.gov.in",
+       "what": "Gujarat citizen e-services"
+      },
+      {
+       "name": "PIB (Press Information Bureau)",
+       "url": "https://pib.gov.in",
+       "what": "Official releases & backgrounders for current S&T developments"
+      }
+     ],
+     "youtube": {
+      "search_query": "e-governance Digital India Gujarat SWAGAT initiatives explained",
+      "channels": [
+       "WebSankul Official (Gujarati)",
+       "SUNYA IAS Gujarat",
+       "Dr Amit Academy GPSC",
+       "Vision IAS"
+      ]
+     },
+     "why": "Syllabus explicitly lists e-governance; Gujarat initiatives (SWAGAT) are GPSC-specific.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-cyber-security",
+     "unit": "Information Technology",
+     "title": "Cyber Security & IT Laws",
+     "subtopics": [
+      "Malware, phishing, ransomware",
+      "CERT-In, I4C, cyber helpline 1930",
+      "IT Act 2000",
+      "Digital Personal Data Protection Act 2023",
+      "Gujarat cyber crime cell"
+     ],
+     "est_hours": 3,
+     "priority": "medium",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "CERT-In",
+       "url": "https://www.cert-in.org.in",
+       "what": "Official advisories & terms"
+      },
+      {
+       "name": "National Cyber Crime Reporting Portal",
+       "url": "https://cybercrime.gov.in",
+       "what": "I4C, 1930 helpline, awareness material"
+      },
+      {
+       "name": "PIB (Press Information Bureau)",
+       "url": "https://pib.gov.in",
+       "what": "Official releases & backgrounders for current S&T developments"
+      }
+     ],
+     "youtube": {
+      "search_query": "cyber security basics India CERT-In IT Act DPDP explained",
+      "channels": [
+       "Vision IAS",
+       "Drishti IAS"
+      ]
+     },
+     "why": "Terminology & institution Qs (CERT-In, phishing) growing in recent papers.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-space-isro",
+     "unit": "Space",
+     "title": "Space Technology & ISRO Missions",
+     "subtopics": [
+      "Launch vehicles PSLV/GSLV/LVM3/SSLV",
+      "Chandrayaan-3, Aditya-L1, Gaganyaan",
+      "NavIC, satellites (communication, EO)",
+      "SpaDeX docking, NISAR",
+      "Orbits, IN-SPACe & space policy 2023"
+     ],
+     "est_hours": 5,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "ISRO official",
+       "url": "https://www.isro.gov.in",
+       "what": "Mission pages & launch list"
+      },
+      {
+       "name": "PIB (Press Information Bureau)",
+       "url": "https://pib.gov.in",
+       "what": "Official releases & backgrounders for current S&T developments"
+      }
+     ],
+     "youtube": {
+      "search_query": "ISRO missions explained Chandrayaan Aditya Gaganyaan for UPSC",
+      "channels": [
+       "Vision IAS",
+       "Mrunal Patel",
+       "Drishti IAS"
+      ]
+     },
+     "why": "1-3 Qs almost every year; recent missions + launch vehicles.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-space-gujarat",
+     "unit": "Space",
+     "title": "Gujarat Space & Research Institutions",
+     "subtopics": [
+      "ISRO-SAC Ahmedabad (payloads, NavIC, remote sensing)",
+      "PRL Ahmedabad (Vikram Sarabhai, planetary science)",
+      "IN-SPACe HQ Ahmedabad",
+      "IPR Gandhinagar (plasma, ITER)",
+      "Vikram Sarabhai Space Exhibition"
+     ],
+     "est_hours": 3,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "Space Applications Centre (SAC)",
+       "url": "https://www.sac.gov.in",
+       "what": "ISRO centre in Ahmedabad"
+      },
+      {
+       "name": "Physical Research Laboratory (PRL)",
+       "url": "https://www.prl.res.in",
+       "what": "Founded by Vikram Sarabhai, 1947"
+      },
+      {
+       "name": "Institute for Plasma Research (IPR)",
+       "url": "https://www.ipr.res.in",
+       "what": "Tokamaks Aditya/SST-1, ITER-India"
+      }
+     ],
+     "youtube": {
+      "search_query": "Space Applications Centre Ahmedabad PRL IPR Gandhinagar GPSC",
+      "channels": [
+       "WebSankul Official (Gujarati)",
+       "SUNYA IAS Gujarat",
+       "Dr Amit Academy GPSC"
+      ]
+     },
+     "why": "GPSC-specific: Gujarat-located institutes and their founders/roles.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-defence",
+     "unit": "Defence",
+     "title": "Defence Technology & DRDO",
+     "subtopics": [
+      "Missiles (Agni, Prithvi, BrahMos, Akash, Nag)",
+      "IGMDP, Mission Divyastra/MIRV",
+      "Aircraft (Tejas), ships, submarines (INS Arighaat)",
+      "Defence exercises basics",
+      "Defence corridors, iDEX"
+     ],
+     "est_hours": 3,
+     "priority": "medium",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "DRDO",
+       "url": "https://www.drdo.gov.in",
+       "what": "Official product & mission info"
+      },
+      {
+       "name": "PIB (Press Information Bureau)",
+       "url": "https://pib.gov.in",
+       "what": "Official releases & backgrounders for current S&T developments"
+      }
+     ],
+     "youtube": {
+      "search_query": "DRDO missiles defence technology India for UPSC",
+      "channels": [
+       "Vision IAS",
+       "Drishti IAS"
+      ]
+     },
+     "why": "Missile range/type matching and recent tests.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-energy",
+     "unit": "Energy",
+     "title": "Energy Sources & Energy Policy",
+     "subtopics": [
+      "Conventional vs non-conventional",
+      "Solar, wind, hydro, tidal, geothermal, biomass",
+      "Green hydrogen mission",
+      "Gujarat: Khavda renewable park, Charanka solar park, Gujarat RE policy",
+      "Net zero 2070, 500 GW target"
+     ],
+     "est_hours": 4,
+     "priority": "high",
+     "mode": "NCERT+YouTube",
+     "ncert": [
+      {
+       "class": "10",
+       "book": "Contemporary India II (Geography)",
+       "chapter": "Minerals and Energy Resources",
+       "url": "https://ncert.nic.in/textbook.php?jess1=5-7"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "MNRE",
+       "url": "https://mnre.gov.in",
+       "what": "Renewable programmes & data"
+      },
+      {
+       "name": "PIB (Press Information Bureau)",
+       "url": "https://pib.gov.in",
+       "what": "Official releases & backgrounders for current S&T developments"
+      }
+     ],
+     "youtube": {
+      "search_query": "renewable energy India Gujarat Khavda green hydrogen mission explained",
+      "channels": [
+       "Vision IAS",
+       "Mrunal Patel",
+       "WebSankul Official (Gujarati)",
+       "SUNYA IAS Gujarat",
+       "Dr Amit Academy GPSC"
+      ]
+     },
+     "why": "Gujarat is a RE leader - state policy Qs plus national missions.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-nuclear",
+     "unit": "Energy",
+     "title": "Nuclear Energy, Nuclear Policy & Treaties",
+     "subtopics": [
+      "Three-stage nuclear programme",
+      "Reactors incl. Kakrapar (Gujarat)",
+      "DAE, BARC, AERB",
+      "No-first-use doctrine",
+      "NPT, CTBT, NSG, IAEA, Indo-US deal",
+      "SHANTI Act / SMR policy (check current)"
+     ],
+     "est_hours": 3,
+     "priority": "medium",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "Department of Atomic Energy",
+       "url": "https://dae.gov.in",
+       "what": "Programmes & reactor info"
+      },
+      {
+       "name": "PIB (Press Information Bureau)",
+       "url": "https://pib.gov.in",
+       "what": "Official releases & backgrounders for current S&T developments"
+      }
+     ],
+     "youtube": {
+      "search_query": "India three stage nuclear programme NPT CTBT explained",
+      "channels": [
+       "Vision IAS",
+       "Drishti IAS"
+      ]
+     },
+     "why": "Syllabus names nuclear policy; treaty-membership & Kakrapar Qs.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-institutions-gujarat",
+     "unit": "Institutions",
+     "title": "S&T Institutions of India & Gujarat",
+     "subtopics": [
+      "Gujarat Science City (Ahmedabad)",
+      "GUJCOST & regional science centres",
+      "BISAG-N Gandhinagar",
+      "GBRC, CSMCRI Bhavnagar, NIOH, NID",
+      "National: CSIR, ICMR, ICAR, DST bodies"
+     ],
+     "est_hours": 3,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "Gujarat Science City",
+       "url": "https://sciencecity.gujarat.gov.in",
+       "what": "Galleries: aquatic, robotics, nature park"
+      },
+      {
+       "name": "GUJCOST",
+       "url": "https://gujcost.gujarat.gov.in",
+       "what": "Gujarat Council on Science & Technology"
+      },
+      {
+       "name": "CSIR",
+       "url": "https://www.csir.res.in",
+       "what": "List of CSIR labs incl. CSMCRI Bhavnagar"
+      }
+     ],
+     "youtube": {
+      "search_query": "Gujarat science and technology institutions GPSC",
+      "channels": [
+       "WebSankul Official (Gujarati)",
+       "SUNYA IAS Gujarat",
+       "Dr Amit Academy GPSC"
+      ]
+     },
+     "why": "State-specific 'where is X located / who founded' Qs.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-scientists",
+     "unit": "Institutions",
+     "title": "Indian Scientists & Contributions",
+     "subtopics": [
+      "Vikram Sarabhai, Homi Bhabha, C.V. Raman",
+      "APJ Abdul Kalam, Satish Dhawan, M.S. Swaminathan",
+      "J.C. Bose, S.N. Bose, Ramanujan",
+      "Gujarat-born scientists",
+      "S&T awards (Rashtriya Vigyan Puraskar)"
+     ],
+     "est_hours": 2,
+     "priority": "medium",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "Vigyan Prasar / India Science",
+       "url": "https://vigyanprasar.gov.in",
+       "what": "Free popular-science material on Indian S&T"
+      }
+     ],
+     "youtube": {
+      "search_query": "famous Indian scientists and their contributions GK",
+      "channels": [
+       "Vision IAS",
+       "WebSankul Official (Gujarati)",
+       "SUNYA IAS Gujarat",
+       "Dr Amit Academy GPSC"
+      ]
+     },
+     "why": "Matching scientist-contribution; Sarabhai (Ahmedabad) is a GPSC favourite.",
+     "subject": "science"
+    },
+    {
+     "id": "sci-current-st",
+     "unit": "Current S&T",
+     "title": "Current Science & Technology (last 12-18 months)",
+     "subtopics": [
+      "Recent ISRO/DRDO events",
+      "Health tech, new vaccines/drugs",
+      "Nobel prizes in science",
+      "New govt S&T schemes",
+      "Gujarat S&T news"
+     ],
+     "est_hours": 5,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "PIB (Press Information Bureau)",
+       "url": "https://pib.gov.in",
+       "what": "Official releases & backgrounders for current S&T developments"
+      },
+      {
+       "name": "Gujarat Information Department",
+       "url": "https://gujaratinformation.gujarat.gov.in",
+       "what": "State news & schemes"
+      }
+     ],
+     "youtube": {
+      "search_query": "science and technology current affairs monthly compilation",
+      "channels": [
+       "Vision IAS",
+       "Drishti IAS",
+       "WebSankul Official (Gujarati)",
+       "SUNYA IAS Gujarat",
+       "Dr Amit Academy GPSC"
+      ]
+     },
+     "why": "Many S&T Qs are current-affairs-driven - revise monthly compilations.",
+     "subject": "science"
+    }
+   ]
+  },
+  {
+   "id": "environment",
+   "name": "Environment & Disaster Management",
+   "chapters": [
+    {
+     "id": "env-ecology",
+     "unit": "Ecology",
+     "title": "Ecology & Ecosystems",
+     "subtopics": [
+      "Ecosystem structure & function",
+      "Food chain, web, ecological pyramids",
+      "Energy flow, nutrient cycles",
+      "Ecological succession",
+      "Population interactions"
+     ],
+     "est_hours": 3,
+     "priority": "high",
+     "mode": "NCERT",
+     "ncert": [
+      {
+       "class": "12",
+       "book": "Biology (Class 12)",
+       "chapter": "Organisms and Populations",
+       "url": "https://ncert.nic.in/textbook.php?lebo1=11-13"
+      },
+      {
+       "class": "12",
+       "book": "Biology (Class 12)",
+       "chapter": "Ecosystem",
+       "url": "https://ncert.nic.in/textbook.php?lebo1=12-13"
+      },
+      {
+       "class": "10",
+       "book": "Science (Class 10)",
+       "chapter": "Our Environment",
+       "url": "https://ncert.nic.in/textbook.php?jesc1=13-13"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "NIOS Senior Secondary / Secondary Science",
+       "url": "https://nios.ac.in/online-course-material.aspx",
+       "what": "Free self-study lessons, good for everyday-science topics not in rationalised NCERT"
+      }
+     ],
+     "youtube": {
+      "search_query": "ecology ecosystem basics for UPSC revision",
+      "channels": [
+       "Magnet Brains",
+       "Mrunal Patel",
+       "Vision IAS"
+      ]
+     },
+     "why": "Concept Qs (trophic levels, pyramids) - easy for a biology student.",
+     "subject": "environment"
+    },
+    {
+     "id": "env-biodiversity",
+     "unit": "Biodiversity",
+     "title": "Biodiversity, IUCN & Conservation",
+     "subtopics": [
+      "Levels of biodiversity",
+      "Hotspots, megadiverse countries",
+      "IUCN Red List categories",
+      "In-situ vs ex-situ",
+      "Species projects (Tiger, Elephant, Cheetah, GIB, Lion)"
+     ],
+     "est_hours": 3,
+     "priority": "high",
+     "mode": "NCERT+YouTube",
+     "ncert": [
+      {
+       "class": "12",
+       "book": "Biology (Class 12)",
+       "chapter": "Biodiversity and Conservation",
+       "url": "https://ncert.nic.in/textbook.php?lebo1=13-13"
+      },
+      {
+       "class": "10",
+       "book": "Contemporary India II (Geography)",
+       "chapter": "Forest and Wildlife Resources",
+       "url": "https://ncert.nic.in/textbook.php?jess1=2-7"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "IUCN Red List",
+       "url": "https://www.iucnredlist.org",
+       "what": "Check status of key species"
+      },
+      {
+       "name": "MoEFCC",
+       "url": "https://moef.gov.in",
+       "what": "Acts, rules, schemes, protected-area notifications"
+      }
+     ],
+     "youtube": {
+      "search_query": "biodiversity IUCN red list categories hotspots explained",
+      "channels": [
+       "Vision IAS",
+       "Drishti IAS"
+      ]
+     },
+     "why": "IUCN status of Indian species and hotspot Qs every year.",
+     "subject": "environment"
+    },
+    {
+     "id": "env-protected-areas-india",
+     "unit": "Protected Areas",
+     "title": "Protected Areas of India",
+     "subtopics": [
+      "NP vs WLS vs Conservation/Community reserves",
+      "Biosphere reserves (incl. UNESCO MAB)",
+      "Tiger reserves, elephant reserves",
+      "Eco-sensitive zones",
+      "Kuno cheetah reintroduction"
+     ],
+     "est_hours": 3,
+     "priority": "medium",
+     "mode": "NCERT+YouTube",
+     "ncert": [
+      {
+       "class": "9",
+       "book": "Contemporary India I (Geography)",
+       "chapter": "Natural Vegetation and Wildlife",
+       "url": "https://ncert.nic.in/textbook.php"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "MoEFCC",
+       "url": "https://moef.gov.in",
+       "what": "Acts, rules, schemes, protected-area notifications"
+      },
+      {
+       "name": "Wildlife Institute of India",
+       "url": "https://wii.gov.in",
+       "what": "PA network database (ENVIS)"
+      }
+     ],
+     "youtube": {
+      "search_query": "protected areas of India national parks biosphere reserves map",
+      "channels": [
+       "Vision IAS",
+       "Drishti IAS"
+      ]
+     },
+     "why": "Location/state-matching Qs; prioritise ones near Gujarat.",
+     "subject": "environment"
+    },
+    {
+     "id": "env-gujarat-wildlife",
+     "unit": "Protected Areas",
+     "title": "Gujarat Wildlife & Protected Areas",
+     "subtopics": [
+      "4 NPs: Gir, Blackbuck NP Velavadar, Marine NP Gulf of Kachchh, Vansda",
+      "Wild Ass Sanctuary (Little Rann), Kutch Desert, Narayan Sarovar, Kutch Bustard (Lala Parijan)",
+      "Jessore, Ratanmahal, Shoolpaneshwar, Purna, Barda",
+      "Asiatic lion (Project Lion, lion census)",
+      "Banni grassland, Gujarat state symbols"
+     ],
+     "est_hours": 4,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "Gujarat Forest Department",
+       "url": "https://forests.gujarat.gov.in",
+       "what": "Gujarat NPs, sanctuaries, Ramsar sites, lion census"
+      },
+      {
+       "name": "GEER Foundation",
+       "url": "https://geerfoundation.gujarat.gov.in",
+       "what": "Gujarat Ecological Education and Research - PA profiles"
+      }
+     ],
+     "youtube": {
+      "search_query": "Gujarat national parks and wildlife sanctuaries GPSC",
+      "channels": [
+       "WebSankul Official (Gujarati)",
+       "SUNYA IAS Gujarat",
+       "Dr Amit Academy GPSC"
+      ]
+     },
+     "why": "GPSC-specific - expect 1-3 Qs on Gujarat sanctuaries, species and locations.",
+     "subject": "environment"
+    },
+    {
+     "id": "env-wetlands-ramsar",
+     "unit": "Protected Areas",
+     "title": "Wetlands, Ramsar Sites & Mangroves/Coasts",
+     "subtopics": [
+      "Ramsar Convention 1971",
+      "Gujarat Ramsar sites: Nalsarovar, Thol, Wadhvana, Khijadiya (+check newest additions)",
+      "Mangroves (Gujarat 2nd in India), MISHTI",
+      "Coral reefs (Gulf of Kachchh)",
+      "Amrit Dharohar"
+     ],
+     "est_hours": 3,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "Ramsar Sites Information Service",
+       "url": "https://rsis.ramsar.org",
+       "what": "Official list of Indian Ramsar sites"
+      },
+      {
+       "name": "Gujarat Forest Department",
+       "url": "https://forests.gujarat.gov.in",
+       "what": "Gujarat NPs, sanctuaries, Ramsar sites, lion census"
+      },
+      {
+       "name": "MoEFCC",
+       "url": "https://moef.gov.in",
+       "what": "Acts, rules, schemes, protected-area notifications"
+      }
+     ],
+     "youtube": {
+      "search_query": "Ramsar sites of Gujarat and India latest list",
+      "channels": [
+       "WebSankul Official (Gujarati)",
+       "SUNYA IAS Gujarat",
+       "Dr Amit Academy GPSC",
+       "Vision IAS"
+      ]
+     },
+     "why": "Ramsar-site count/location Qs common; India keeps adding sites - check latest.",
+     "subject": "environment"
+    },
+    {
+     "id": "env-pollution",
+     "unit": "Pollution",
+     "title": "Pollution & Waste Management",
+     "subtopics": [
+      "Air (AQI, PM2.5, NCAP)",
+      "Water (BOD, eutrophication, biomagnification)",
+      "Soil, noise, plastic",
+      "Solid, e-waste, biomedical waste rules",
+      "Gujarat: Alang ship-breaking, GPCB"
+     ],
+     "est_hours": 3,
+     "priority": "medium",
+     "mode": "NCERT+YouTube",
+     "ncert": [
+      {
+       "class": "10",
+       "book": "Science (Class 10)",
+       "chapter": "Our Environment (ozone, waste)",
+       "url": "https://ncert.nic.in/textbook.php?jesc1=13-13"
+      },
+      {
+       "class": "12",
+       "book": "Biology (Class 12)",
+       "chapter": "Ecosystem / Biodiversity (biomagnification context)",
+       "url": "https://ncert.nic.in/textbook.php?lebo1=12-13"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "CPCB",
+       "url": "https://cpcb.nic.in",
+       "what": "AQI, standards"
+      },
+      {
+       "name": "Gujarat Pollution Control Board",
+       "url": "https://gpcb.gujarat.gov.in",
+       "what": "State rules & monitoring"
+      },
+      {
+       "name": "NIOS Senior Secondary / Secondary Science",
+       "url": "https://nios.ac.in/online-course-material.aspx",
+       "what": "Free self-study lessons, good for everyday-science topics not in rationalised NCERT"
+      }
+     ],
+     "youtube": {
+      "search_query": "environmental pollution types causes effects control UPSC",
+      "channels": [
+       "Vision IAS",
+       "Drishti IAS"
+      ]
+     },
+     "why": "Pollutant-effect matching and rules; note old NCERT 'Environmental Issues' chapter was removed - use NIOS.",
+     "subject": "environment"
+    },
+    {
+     "id": "env-climate-change",
+     "unit": "Climate Change",
+     "title": "Climate Change Science",
+     "subtopics": [
+      "Greenhouse effect & GHGs",
+      "Ozone depletion",
+      "Global warming impacts",
+      "Carbon credits, carbon market (CCTS)",
+      "Mitigation vs adaptation, NAPCC & missions"
+     ],
+     "est_hours": 3,
+     "priority": "high",
+     "mode": "NCERT+YouTube",
+     "ncert": [
+      {
+       "class": "11",
+       "book": "Fundamentals of Physical Geography",
+       "chapter": "Atmosphere / climate chapters",
+       "url": "https://ncert.nic.in/textbook.php"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "MoEFCC",
+       "url": "https://moef.gov.in",
+       "what": "Acts, rules, schemes, protected-area notifications"
+      },
+      {
+       "name": "PIB (Press Information Bureau)",
+       "url": "https://pib.gov.in",
+       "what": "Official releases & backgrounders for current S&T developments"
+      }
+     ],
+     "youtube": {
+      "search_query": "climate change greenhouse effect ozone depletion explained",
+      "channels": [
+       "Vision IAS",
+       "Drishti IAS"
+      ]
+     },
+     "why": "Concept + policy; Gujarat was first state with a Climate Change Dept (2009).",
+     "subject": "environment"
+    },
+    {
+     "id": "env-conventions",
+     "unit": "Climate Change",
+     "title": "International Environmental Conventions",
+     "subtopics": [
+      "UNFCCC, Kyoto, Paris Agreement, NDCs, recent COPs",
+      "CBD, Nagoya, Cartagena, Kunming-Montreal GBF",
+      "CITES, CMS, Ramsar",
+      "Montreal Protocol & Kigali",
+      "Basel, Rotterdam, Stockholm; UNCCD; ISA, LiFE"
+     ],
+     "est_hours": 4,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "UNFCCC",
+       "url": "https://unfccc.int",
+       "what": "COP outcomes"
+      },
+      {
+       "name": "MoEFCC",
+       "url": "https://moef.gov.in",
+       "what": "Acts, rules, schemes, protected-area notifications"
+      }
+     ],
+     "youtube": {
+      "search_query": "international environmental conventions list explained UPSC",
+      "channels": [
+       "Vision IAS",
+       "Drishti IAS"
+      ]
+     },
+     "why": "Year/purpose matching of treaties - classic MCQ area.",
+     "subject": "environment"
+    },
+    {
+     "id": "env-laws",
+     "unit": "Laws & Institutions",
+     "title": "Environmental Laws, Institutions & Schemes",
+     "subtopics": [
+      "Wildlife (Protection) Act 1972 & schedules",
+      "Forest (Conservation) Act/Van Adhiniyam",
+      "Environment Protection Act 1986, EIA",
+      "Biological Diversity Act 2002, NBA",
+      "NGT, CPCB/SPCBs; Green Credit Programme"
+     ],
+     "est_hours": 3,
+     "priority": "medium",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "MoEFCC",
+       "url": "https://moef.gov.in",
+       "what": "Acts, rules, schemes, protected-area notifications"
+      },
+      {
+       "name": "National Green Tribunal",
+       "url": "https://greentribunal.gov.in",
+       "what": "Role & jurisdiction"
+      }
+     ],
+     "youtube": {
+      "search_query": "environmental laws in India Wildlife Protection Act EPA 1986 NGT explained",
+      "channels": [
+       "Vision IAS",
+       "Drishti IAS"
+      ]
+     },
+     "why": "Act-year-provision Qs; constitutional articles 48A/51A(g) too.",
+     "subject": "environment"
+    },
+    {
+     "id": "env-renewable",
+     "unit": "Energy & Environment",
+     "title": "Renewable Energy (environment view)",
+     "subtopics": [
+      "Solar, wind, biomass, small hydro",
+      "Gujarat solar & rooftop (PM Surya Ghar), wind potential",
+      "Modhera - India's first solar village",
+      "Green hydrogen",
+      "International Solar Alliance"
+     ],
+     "est_hours": 2,
+     "priority": "medium",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "MNRE",
+       "url": "https://mnre.gov.in",
+       "what": "RE capacity, schemes"
+      },
+      {
+       "name": "GEDA (Gujarat Energy Development Agency)",
+       "url": "https://geda.gujarat.gov.in",
+       "what": "Gujarat RE schemes"
+      }
+     ],
+     "youtube": {
+      "search_query": "renewable energy Gujarat Modhera solar village GPSC",
+      "channels": [
+       "WebSankul Official (Gujarati)",
+       "SUNYA IAS Gujarat",
+       "Dr Amit Academy GPSC"
+      ]
+     },
+     "why": "Overlaps sci-energy; study together. Gujarat-specific RE facts are frequent.",
+     "subject": "environment"
+    },
+    {
+     "id": "env-dm-framework",
+     "unit": "Disaster Management",
+     "title": "Disaster Management Framework",
+     "subtopics": [
+      "Hazard, vulnerability, risk, disaster cycle",
+      "DM Act 2005 (+2025 amendment), NDMA, NDRF, NIDM, SDMA",
+      "Sendai Framework 2015-30",
+      "Early warning: IMD, INCOIS",
+      "Gujarat State DM Act 2003 (first in India)"
+     ],
+     "est_hours": 3,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "NDMA",
+       "url": "https://ndma.gov.in",
+       "what": "DM Act, guidelines, Aapda Mitra"
+      },
+      {
+       "name": "GSDMA",
+       "url": "https://gsdma.org",
+       "what": "Gujarat disaster policy, 2001 earthquake rehab, cyclone plans"
+      },
+      {
+       "name": "NIDM",
+       "url": "https://nidm.gov.in",
+       "what": "Free training material"
+      }
+     ],
+     "youtube": {
+      "search_query": "disaster management act 2005 NDMA Sendai framework explained",
+      "channels": [
+       "Vision IAS",
+       "Drishti IAS",
+       "WebSankul Official (Gujarati)",
+       "SUNYA IAS Gujarat",
+       "Dr Amit Academy GPSC"
+      ]
+     },
+     "why": "Unit title in syllabus; institutional facts + Gujarat being first with its own DM Act.",
+     "subject": "environment"
+    },
+    {
+     "id": "env-hazards",
+     "unit": "Disaster Management",
+     "title": "Natural Hazards - Earthquakes, Cyclones, Floods, Droughts, Tsunami",
+     "subtopics": [
+      "Earthquake causes, seismic zones (Kutch zone V)",
+      "Cyclone formation, naming, IMD colour codes",
+      "Floods, droughts, heatwaves (Heat Action Plan Ahmedabad)",
+      "Tsunami, landslides",
+      "Industrial/chemical disasters"
+     ],
+     "est_hours": 3,
+     "priority": "high",
+     "mode": "NCERT+YouTube",
+     "ncert": [
+      {
+       "class": "11",
+       "book": "India: Physical Environment (Geography)",
+       "chapter": "Natural Hazards and Disasters",
+       "url": "https://ncert.nic.in/textbook.php"
+      },
+      {
+       "class": "9",
+       "book": "Contemporary India I (Geography)",
+       "chapter": "Climate",
+       "url": "https://ncert.nic.in/textbook.php"
+      }
+     ],
+     "other_free": [
+      {
+       "name": "NDMA",
+       "url": "https://ndma.gov.in",
+       "what": "DM Act, guidelines, Aapda Mitra"
+      },
+      {
+       "name": "IMD",
+       "url": "https://mausam.imd.gov.in",
+       "what": "Cyclone naming & warnings"
+      }
+     ],
+     "youtube": {
+      "search_query": "natural hazards earthquakes cyclones floods India explained",
+      "channels": [
+       "Vision IAS",
+       "Magnet Brains"
+      ]
+     },
+     "why": "Concept Qs on seismic zones and cyclones; Ahmedabad Heat Action Plan is a known example.",
+     "subject": "environment"
+    },
+    {
+     "id": "env-gujarat-disasters",
+     "unit": "Disaster Management",
+     "title": "Gujarat Disasters & Case Studies",
+     "subtopics": [
+      "2001 Bhuj (Kutch) earthquake & reconstruction, Smritivan",
+      "GSDMA formation 2001",
+      "Cyclones: 1998 Kandla, Tauktae 2021, Biparjoy 2023",
+      "Machhu dam (Morbi) 1979, Surat floods 2006",
+      "Surat plague 1994, droughts"
+     ],
+     "est_hours": 3,
+     "priority": "high",
+     "mode": "YouTube/Other",
+     "ncert": [],
+     "other_free": [
+      {
+       "name": "GSDMA",
+       "url": "https://gsdma.org",
+       "what": "Gujarat disaster policy, 2001 earthquake rehab, cyclone plans"
+      },
+      {
+       "name": "Gujarat Forest Department",
+       "url": "https://forests.gujarat.gov.in",
+       "what": "Gujarat NPs, sanctuaries, Ramsar sites, lion census"
+      }
+     ],
+     "youtube": {
+      "search_query": "Gujarat 2001 earthquake Bhuj Biparjoy cyclone GSDMA GPSC",
+      "channels": [
+       "WebSankul Official (Gujarati)",
+       "SUNYA IAS Gujarat",
+       "Dr Amit Academy GPSC"
+      ]
+     },
+     "why": "Strongly GPSC-specific; dates and responses are asked.",
+     "subject": "environment"
+    }
+   ]
+  }
+ ],
+ "channels": [
+  {
+   "name": "Feel Free to Learn",
+   "best_for": "Quant/aptitude shortcut + concept videos in English (SSC/Bank level - matches GPSC numeracy)",
+   "url": "https://www.youtube.com/@FeelFreetoLearn",
+   "language": "English"
+  },
+  {
+   "name": "AKAgarwalAptitude",
+   "best_for": "Simple, quick English explanations of aptitude topics from basics",
+   "url": "https://www.youtube.com/user/AKAgarwalAptitude",
+   "language": "English"
+  },
+  {
+   "name": "CareerRide",
+   "best_for": "Step-by-step solved aptitude & reasoning problems",
+   "url": "https://www.youtube.com/c/CareerRideinfo",
+   "language": "English"
+  },
+  {
+   "name": "Amar Sir (Quantitative Aptitude)",
+   "best_for": "Topic-wise quant for SSC/Bank, deep basics",
+   "url": "https://www.youtube.com/@AmarSirmaths",
+   "language": "Hindi"
+  },
+  {
+   "name": "Reasoning by Arun Kumar",
+   "best_for": "Verbal & non-verbal reasoning topic playlists",
+   "url": "https://www.youtube.com/@arunsirreasoning",
+   "language": "Hindi"
+  },
+  {
+   "name": "Rankers Gurukul",
+   "best_for": "Reasoning (Vikramjeet sir) - puzzles, seating, syllogism",
+   "url": "https://www.youtube.com/@RankersGurukul",
+   "language": "Hindi"
+  },
+  {
+   "name": "Vision IAS",
+   "best_for": "CSAT basics (maths, reasoning, decision making) and S&T / environment concept videos",
+   "url": "https://www.youtube.com/channel/UCw4wosjC-DKq95xI5klz92w",
+   "language": "English/Hinglish"
+  },
+  {
+   "name": "Drishti IAS",
+   "best_for": "Science-tech & environment current affairs explainers",
+   "url": "https://www.youtube.com/@DrishtiIASvideos",
+   "language": "Hindi (English channel also exists)"
+  },
+  {
+   "name": "Mrunal Patel",
+   "best_for": "GS basics; GPSC syllabus orientation (Ahmedabad-based educator)",
+   "url": "https://www.youtube.com/@TheMrunalPatel",
+   "language": "Hinglish"
+  },
+  {
+   "name": "WebSankul Official",
+   "best_for": "Gujarat-specific GK (Gujarat wildlife, disasters, institutions) and CSAT backup",
+   "url": "https://www.youtube.com/channel/UCwwqtIwgYqtv_RUl8DKW6vg",
+   "language": "Gujarati"
+  },
+  {
+   "name": "SUNYA IAS Gujarat",
+   "best_for": "GPSC strategy, Gujarat current affairs",
+   "url": "https://www.youtube.com/@SUNYAGUJARAT",
+   "language": "Gujarati/English"
+  },
+  {
+   "name": "Dr Amit Academy GPSC",
+   "best_for": "Gujarat GK, daily GPSC MCQs",
+   "url": "https://www.youtube.com/@DrAmitAcademyGPSC",
+   "language": "Gujarati"
+  },
+  {
+   "name": "Study Vlog GPSC",
+   "best_for": "GPSC Class 1-2 updates and strategy",
+   "url": "https://www.youtube.com/@studyvloggpsc",
+   "language": "Gujarati"
+  },
+  {
+   "name": "Magnet Brains",
+   "best_for": "Free full NCERT chapter lectures class 6-12 (science, maths basics)",
+   "url": "https://magnetbrains.com",
+   "language": "Hinglish",
+   "note": "Website verified; YouTube handle not checked - search 'Magnet Brains' on YouTube"
+  }
+ ],
+ "notes": "NCERT URLs use standard codes (jesc1=Class 10 Science 13 ch, jemh1=Class 10 Maths 14 ch, lebo1=Class 12 Biology 13 ch, kebo1=Class 11 Biology 19 ch, kemh1=Class 11 Maths 14 ch, jess1=Class 10 Contemporary India II 7 ch) per the rationalised 2023+ editions; ncert.nic.in was unreachable from the research sandbox so codes were not live-checked. IMPORTANT: NCERT released NEW Class 9 books for 2026-27 (Science 'Exploration', Maths 'Ganita Manjari'), so iesc1/iemh1 rationalised editions may no longer be on the site - Class 9 entries use the generic URL; old PDFs remain widely mirrored, or use the new book's equivalent chapter. Classes 6-8 now use Curiosity (science) and Ganita Prakash (maths); old class 7-8 'Comparing Quantities' (percent/profit/interest) no longer exists, so NIOS Secondary Maths (211) is listed for commercial arithmetic. Rationalised Class 12 Biology dropped 'Environmental Issues' and Class 10 Science dropped 'Sources of Energy'/'Management of Natural Resources' - pollution & energy rely on NIOS/govt sites. Priorities are judgement-based from typical GPSC/state-PSC patterns, not a counted PYQ analysis. Biology hours kept low (PCB background); quant topics ordered basics-first: number system -> simplification -> percentage -> ratio -> averages -> profit-loss -> SI/CI -> time-work -> TSD -> DI. Hindi/Gujarati channels are flagged; English-first picks for quant: Feel Free to Learn, AKAgarwalAptitude, CareerRide. Verify latest Gujarat Ramsar-site count and any 2025-26 policy changes (DM Act amendment, nuclear-sector law) before final revision."
+}

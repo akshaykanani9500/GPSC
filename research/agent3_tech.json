@@ -1,0 +1,885 @@
+{
+ "meta": {
+  "agent": "agent3_tech",
+  "researched_on": "2026-11-21",
+  "notes": "Gemini docs at ai.google.dev now 302-redirect to aistudio.google.com/docs/*; the .md.txt mirrors (e.g. ai.google.dev/gemini-api/docs/structured-output.md.txt) still serve text. Model IDs/free tier verified live on 21 Nov 2026."
+ },
+ "gemini": {
+  "models": {
+   "recommended_order": [
+    {
+     "id": "gemini-3.6-flash",
+     "status": "stable",
+     "free_tier": true,
+     "why": "Best default: stable, free, good quality for factual MCQs."
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "status": "new (used in all current doc examples)",
+     "free_tier": true,
+     "why": "Newest Flash; Google's recommendation for new projects. Use as first choice if it works for her key; fall back to 3.6 on 429/503."
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "status": "stable",
+     "free_tier": true,
+     "why": "Fastest/cheapest; usually the most generous free quota. Use as fallback on 429/503 or for notes."
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "status": "stable",
+     "free_tier": true,
+     "why": "Second lite fallback."
+    },
+    {
+     "id": "gemini-3-flash-preview",
+     "status": "preview",
+     "free_tier": true,
+     "why": "Preview - may be shut down without much notice; last resort."
+    },
+    {
+     "id": "gemini-2.5-flash",
+     "status": "not deprecated, but access limited to users who used it previously",
+     "free_tier": true,
+     "why": "May 404/403 for a brand-new key. Keep only as a last fallback."
+    },
+    {
+     "id": "gemini-2.5-flash-lite",
+     "status": "not deprecated, access limited to previous users",
+     "free_tier": true,
+     "why": "Same caveat as 2.5-flash."
+    }
+   ],
+   "alias": "gemini-flash-latest (auto-updates to the newest Flash; Google emails 2 weeks before the underlying version changes). Good 'set and forget' option but behaviour can change.",
+   "not_free": [
+    "gemini-4-argon",
+    "gemini-3.1-pro-preview",
+    "gemini-omni-1.1-flash",
+    "all *-image models"
+   ],
+   "shut_down": [
+    "gemini-3-pro-preview",
+    "gemini-3.1-flash-lite-preview"
+   ],
+   "recommendation": "Ship a hard-coded fallback list [gemini-3.8-flash, gemini-3.6-flash, gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-flash-latest, gemini-2.5-flash], but on first key-save call ListModels and keep only IDs that the key can actually see. Remember the last model that worked in localStorage. Let her override in a small 'Advanced' dropdown."
+  },
+  "endpoint": {
+   "generate": "POST https://generativelanguage.googleapis.com/v1beta/models/{MODEL_ID}:generateContent",
+   "auth": "Header 'x-goog-api-key: <KEY>' (what every current doc example uses). Legacy '?key=<KEY>' query param still accepted by Google APIs but undocumented in the new pages - prefer the header; using the header also keeps the key out of URLs/logs.",
+   "content_type": "application/json",
+   "json_output_options": {
+    "simple_and_safest": "generationConfig.responseMimeType = 'application/json' (not deprecated) + describe the schema in the prompt + validate client-side.",
+    "with_schema_legacy": "generationConfig.responseMimeType='application/json' + generationConfig.responseJsonSchema={JSON Schema}. Docs now mark responseSchema and responseJsonSchema as 'Deprecated. Use responseFormat instead' - still widely accepted but may eventually be removed.",
+    "with_schema_new": "generationConfig.responseFormat = { text: { mimeType: 'APPLICATION_JSON', schema: {JSON Schema} } } (current REST doc example).",
+    "strategy": "Try new responseFormat first; if HTTP 400 INVALID_ARGUMENT mentioning responseFormat/unknown field, retry once with responseMimeType+responseJsonSchema; if that 400s, retry with only responseMimeType. Cache which variant worked. ALWAYS run the same extractJson()/normaliseQuiz() parser on Gemini output as on pasted Claude output.",
+    "schema_support": "Supported: type (incl. ['string','null']), title, description, properties, required, additionalProperties, enum, format, minimum, maximum, items, prefixItems, minItems, maxItems. Accepted but NOT enforced: minLength, maxLength, uniqueItems etc. Very large/deeply nested schemas -> 400 INVALID_ARGUMENT. Gemini 2.0 needed propertyOrdering; 2.5+/3.x follow schema key order."
+   },
+   "thinking": "Gemini 3.x Flash models think by default (slower, uses tokens). generationConfig.thinkingConfig.thinkingLevel ('low') is 'recommended for Gemini 3 or later'; sending thinkingLevel to 2.5 models returns an error. Filter out parts with thought:true when reading text.",
+   "max_output": "Set maxOutputTokens ~16384 for 20-25 MCQs with explanations; if finishReason === 'MAX_TOKENS' the JSON is truncated - parser should salvage complete questions and suggest fewer questions per request (10-15 is the sweet spot on lite models)."
+  },
+  "request_example": {
+   "curl": "curl -X POST 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent' -H 'x-goog-api-key: $GEMINI_API_KEY' -H 'Content-Type: application/json' -d @body.json",
+   "body_new_style": {
+    "contents": [
+     {
+      "role": "user",
+      "parts": [
+       {
+        "text": "<quiz prompt from prompts.quiz with placeholders filled>"
+       }
+      ]
+     }
+    ],
+    "generationConfig": {
+     "temperature": 0.7,
+     "maxOutputTokens": 16384,
+     "responseFormat": {
+      "text": {
+       "mimeType": "APPLICATION_JSON",
+       "schema": "<quiz_schema.json_schema>"
+      }
+     }
+    }
+   },
+   "body_legacy_style": {
+    "contents": [
+     {
+      "role": "user",
+      "parts": [
+       {
+        "text": "<prompt>"
+       }
+      ]
+     }
+    ],
+    "generationConfig": {
+     "temperature": 0.7,
+     "maxOutputTokens": 16384,
+     "responseMimeType": "application/json",
+     "responseJsonSchema": "<quiz_schema.json_schema>"
+    }
+   },
+   "response_shape": "{ candidates:[{ content:{ parts:[{text:'{...json...}'}], role:'model' }, finishReason:'STOP' }], usageMetadata:{promptTokenCount, candidatesTokenCount, totalTokenCount}, modelVersion }",
+   "js_fetch": "async function geminiGenerate({key, model, prompt, schema, signal}){\n  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;\n  const genCfg = { responseMimeType: 'application/json', temperature: 0.7, maxOutputTokens: 16384 };\n  if (schema) genCfg.responseJsonSchema = schema;          // legacy-but-working field (docs now mark it deprecated in favour of responseFormat)\n  if (/^gemini-3/.test(model)) genCfg.thinkingConfig = { thinkingLevel: 'low' }; // faster; NEVER send thinkingLevel to 2.5 models (error)\n  const res = await fetch(url, { method: 'POST', signal,\n    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },\n    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: genCfg }) });\n  const data = await res.json().catch(() => ({}));\n  if (!res.ok) { const err = new Error(data?.error?.message || ('HTTP ' + res.status));\n    err.status = res.status; err.code = data?.error?.status; err.details = data?.error?.details; throw err; }\n  if (data.promptFeedback?.blockReason) throw Object.assign(new Error('Blocked: ' + data.promptFeedback.blockReason), {status: 'BLOCKED'});\n  const cand = data.candidates?.[0];\n  const text = (cand?.content?.parts || []).filter(p => !p.thought && p.text).map(p => p.text).join('');\n  if (!text) throw Object.assign(new Error('Empty reply (finishReason ' + (cand?.finishReason || '?') + ')'), {status: 'EMPTY'});\n  return { text, finishReason: cand.finishReason, usage: data.usageMetadata };  // finishReason 'MAX_TOKENS' => truncated JSON; ask fewer questions\n}"
+  },
+  "cors": {
+   "works_from_browser": true,
+   "detail": "Raw browser fetch() to generativelanguage.googleapis.com with the x-goog-api-key header returns 200 (confirmed on Google AI forum, July 2026). CORS preflight is allowed for Content-Type + x-goog-api-key. Problem reported was only with the JS SDK adding extra headers (api-revision) - so use plain fetch, not the SDK. The OpenAI-compatibility endpoint has had CORS issues - don't use it.",
+   "security_note": "Google says never expose keys client-side in production. Here the key is the user's own, pasted by her, stored only in her browser - acceptable for a personal tool. Mitigations: store only in localStorage of her device, never include in exported backup JSON by default, provide a 'Forget key' button, recommend she restrict the key in Google Cloud console (Application restrictions -> Websites -> https://<username>.github.io/*) and API restriction to Generative Language API.",
+   "get_key": "https://aistudio.google.com/apikey (Get API key -> Create API key). Free tier may require phone verification (403 FREE_TIER_VERIFICATION_REQUIRED)."
+  },
+  "rate_limits": {
+   "official": "Google no longer publishes fixed free-tier numbers in docs: 'Rate limits depend on ... your usage tier and can be viewed in Google AI Studio' at https://aistudio.google.com/rate-limit. Limits are per PROJECT (not per key) across RPM, TPM and RPD. RPD resets at midnight Pacific time = 1:30 PM IST (early Nov to mid Mar, PST) or 12:30 PM IST (mid Mar to early Nov, PDT). 'Specified rate limits are not guaranteed and actual capacity may vary.'",
+   "practical_expectation": "Free tier historically allowed roughly 5-15 requests/minute and from a few dozen (Flash) up to ~1000 (Flash-Lite) requests/day; Google has cut free quotas several times. Design for ~20 requests/day: one request per quiz (10-25 questions), never auto-retry in loops, never call Gemini on page load.",
+   "app_design": [
+    "Count requests per day in localStorage and show 'Gemini calls today: N' so she understands limits.",
+    "On 429 show: 'Gemini free limit reached. Wait 1 minute, or try tomorrow after 1:30 PM. Meanwhile use Copy prompt for Claude.'",
+    "Use exponential backoff with jitter for 429/503 at most 2 retries (2s, 6s), then automatically fall back to the next model in the list, then to the Claude copy-prompt flow.",
+    "Cache generated quizzes so re-opening never re-calls the API."
+   ]
+  },
+  "errors": [
+   {
+    "http": 400,
+    "status": "INVALID_ARGUMENT",
+    "typical_message": "API key not valid. Please pass a valid API key. (reason API_KEY_INVALID)",
+    "cause": "Typo/extra space in pasted key, or key deleted.",
+    "handling": "Do not retry. Trim whitespace when saving key; validate on save with ListModels; message: 'This key doesn't work. Copy it again from aistudio.google.com/apikey'."
+   },
+   {
+    "http": 400,
+    "status": "INVALID_ARGUMENT",
+    "typical_message": "Invalid JSON payload received. Unknown name \"responseFormat\"... / schema too complex",
+    "cause": "Field not supported by that model/API version, or schema too big.",
+    "handling": "Retry once with the next request style (legacy responseJsonSchema, then plain responseMimeType)."
+   },
+   {
+    "http": 400,
+    "status": "FAILED_PRECONDITION",
+    "typical_message": "User location is not supported / billing prerequisite",
+    "cause": "Free tier not available in region or project prerequisite.",
+    "handling": "India is supported; show message and fall back to Claude flow."
+   },
+   {
+    "http": 401,
+    "status": "UNAUTHENTICATED",
+    "typical_message": "API key missing, invalid or expired",
+    "handling": "Ask user to re-paste key."
+   },
+   {
+    "http": 403,
+    "status": "PERMISSION_DENIED",
+    "typical_message": "Your API key was reported as leaked. Please use another API key. / Your project has been denied access / FREE_TIER_VERIFICATION_REQUIRED",
+    "handling": "Do not retry. Tell her to create a new key in AI Studio (and verify with phone if asked)."
+   },
+   {
+    "http": 404,
+    "status": "NOT_FOUND",
+    "typical_message": "models/xyz is not found for API version v1beta, or is not supported for generateContent",
+    "cause": "Model retired/renamed, or 2.5 model not available to new users.",
+    "handling": "Remove model from local list, try next model, re-run ListModels."
+   },
+   {
+    "http": 429,
+    "status": "RESOURCE_EXHAUSTED",
+    "typical_message": "You exceeded your current quota... / Resource has been exhausted (e.g. check quota).",
+    "cause": "Per-minute (rate_limit_exceeded) or per-day (quota_exceeded) free limit.",
+    "handling": "If error.details contains RetryInfo.retryDelay (e.g. '37s') wait that long once; if message mentions per-day quota, switch model (each model has its own quota) then fall back to Claude flow."
+   },
+   {
+    "http": 500,
+    "status": "INTERNAL",
+    "handling": "Retry once after 2-3 s; if repeated, shorten prompt / fewer questions / switch model."
+   },
+   {
+    "http": 503,
+    "status": "UNAVAILABLE",
+    "typical_message": "The model is overloaded. Please try again later.",
+    "handling": "Transient: backoff 2s, 6s with jitter, then switch to a lite model, then Claude fallback."
+   },
+   {
+    "http": 504,
+    "status": "DEADLINE_EXCEEDED",
+    "handling": "Request too long - ask for fewer questions (10) and retry. Use AbortController with ~90 s client timeout and show a spinner with 'Cancel'."
+   },
+   {
+    "http": 200,
+    "status": "finishReason SAFETY/RECITATION/OTHER or promptFeedback.blockReason",
+    "handling": "Empty or partial text; show 'Gemini refused/blocked this chapter, try rephrasing or use Claude'."
+   },
+   {
+    "http": 0,
+    "status": "TypeError: Failed to fetch",
+    "cause": "Offline, captive network, or ad-blocker.",
+    "handling": "Check navigator.onLine; message 'No internet'."
+   }
+  ],
+  "list_models": {
+   "endpoint": "GET https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000 (header x-goog-api-key, or legacy ?key=)",
+   "response": "{ models:[{ name:'models/gemini-3.6-flash', baseModelId, version, displayName, description, inputTokenLimit, outputTokenLimit, supportedGenerationMethods:['generateContent','countTokens',...], temperature, maxTemperature, topP, topK, thinking:true }], nextPageToken }",
+   "use": "Doubles as a free key validator (no generation quota used). Filter supportedGenerationMethods includes 'generateContent' and id matches /^gemini-.*flash/ excluding tts|live|image|audio|transcribe|embedding|robotics.",
+   "js": "async function listUsableModels(key){\n  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000', { headers: { 'x-goog-api-key': key } });\n  if (!r.ok) throw new Error((await r.json().catch(()=>({})))?.error?.message || 'HTTP ' + r.status);\n  const { models = [] } = await r.json();\n  return models\n    .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))\n    .map(m => m.name.replace(/^models\\//, ''))\n    .filter(id => /^gemini-.*flash/.test(id) && !/(tts|live|image|audio|transcribe|embedding|robotics|translate)/.test(id));\n}"
+  }
+ },
+ "storage": {
+  "localStorage": "Synchronous, ~5 MB per origin, strings only. Fine for settings, schedule and score history (a year of quiz results is well under 1 MB). Same eviction rules as IndexedDB on Safari.",
+  "indexedDB": "Async, large quota (Safari 17+: an origin can use up to ~60% of disk for browser apps). Good for stored quizzes, generated notes, PDFs/blobs. Use a tiny wrapper (or idb-keyval via CDN) - one object store 'kv'.",
+  "ios_safari": {
+   "itp_7_day_rule": "Since Safari 13.1 (2020), ITP deletes ALL script-writable storage (localStorage, IndexedDB, service-worker cache) for a site after 7 days of Safari use without the user interacting with that site. Visiting the site resets the timer. Home Screen web apps are exempt from this rule - they have their own counter based on days the app itself is used.",
+   "safari17_storage_policy": "Safari 17+ supports navigator.storage.persist()/persisted()/estimate(); no prompt. 'WebKit currently grants a request based on heuristics like whether the website is opened as a Home Screen Web App.' Persistent-mode origins can be excluded from eviction; best-effort origins are evicted LRU under storage pressure or ITP inactivity.",
+   "important": "A Home-Screen web app on iOS has storage SEPARATE from Safari tab storage for the same URL. If she uses it in Safari first, then adds to Home Screen, the data does NOT carry over - she must Export from Safari and Import inside the Home Screen app (or add to Home Screen before entering data). Show this warning in the onboarding."
+  },
+  "android_chrome": "Best-effort storage by default; evicted only under disk pressure (LRU) or if user clears site data. navigator.storage.persist() is auto-granted when the site is installed (PWA), bookmarked, has high engagement, or has notification permission. Installing the PWA (Add to Home screen / Install app) is the most reliable way to get persistence.",
+  "persist_code": "async function askPersist(){ if(navigator.storage?.persist){ const already = await navigator.storage.persisted(); const ok = already || await navigator.storage.persist(); localStorage.setItem('persisted', ok); return ok; } return false; } // call after first user action (e.g. saving first quiz), and show a small badge 'Storage: protected / not protected'",
+  "best_practice_never_lose_data": [
+   "Single in-memory state object; save() writes JSON to localStorage AND IndexedDB (dual-write). On load, read both and take the one with the newer state.updatedAt; if one is missing/corrupt, restore from the other.",
+   "Keep a rolling last-3 snapshots in IndexedDB (key 'snap-0..2') to survive a bad write/corrupt state.",
+   "Wrap every save in try/catch for QuotaExceededError; show a visible warning instead of failing silently.",
+   "Backup button: download study-backup-YYYY-MM-DD.json (Blob + <a download>; on iOS use navigator.share({files}) when available so she can save to Files / WhatsApp to self / Google Drive). Exclude the API key unless she ticks 'include key'.",
+   "Restore button: <input type=file accept='.json,application/json,text/plain'> + FileReader; validate schema/version; offer 'Merge' (union of attempts by id) vs 'Replace'. Also allow 'paste backup text' for when file pickers are awkward.",
+   "Backup nudge: if lastBackupAt > 7 days, show a gentle banner 'Backup your progress (10 sec)'. Weekly-review screen ends with a backup button.",
+   "Version the data: {schemaVersion: 1, updatedAt, ...}; write migrations instead of breaking old data.",
+   "Never key data by full URL path; GitHub Pages origin is https://<user>.github.io - ALL her repos' Pages share that one origin and one localStorage, so namespace keys with a prefix like 'gpsc27:'.",
+   "Request navigator.storage.persist() and encourage Add to Home Screen on both iOS and Android.",
+   "Optional zero-backend sync: 'Copy backup text' to paste into a WhatsApp 'Message yourself' chat or Google Keep."
+  ],
+  "pwa": {
+   "benefits": [
+    "iOS: exempt from the 7-day ITP wipe and more likely to be granted persistent storage",
+    "Android: install grants persistence; app icon; full-screen",
+    "Offline use with a service worker (quizzes and notes already stored work on a bus with no data)",
+    "Feels like an app - easier daily habit"
+   ],
+   "manifest_inline_or_file": "Ship a real file: <link rel='manifest' href='manifest.webmanifest'> (or manifest.json). data:/blob: URL manifests are fragile - Chrome resolves start_url/scope against a data: URL (opaque origin) and installability checks often fail; iOS ignores much of the manifest anyway. GitHub Pages serves .json/.webmanifest fine. Use RELATIVE paths (start_url: './', scope: './') because a project site lives at /<repo>/.",
+   "manifest_example": {
+    "name": "GPSC Prelims Planner 2027",
+    "short_name": "GPSC Plan",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#1e3a8a",
+    "icons": [
+     {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+     },
+     {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+     },
+     {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+     }
+    ]
+   },
+   "ios_head_tags": "<link rel='apple-touch-icon' href='icon-180.png'><meta name='apple-mobile-web-app-capable' content='yes'><meta name='mobile-web-app-capable' content='yes'><meta name='apple-mobile-web-app-title' content='GPSC Plan'><meta name='theme-color' content='#1e3a8a'>",
+   "service_worker": "Minimal sw.js: cache-first for index.html, manifest, icons and the CDN PDF scripts (cache on first use); network-only for generativelanguage.googleapis.com. Bump a CACHE_VERSION constant on each deploy and show 'New version available - tap to refresh' so updates aren't stuck. Register with navigator.serviceWorker.register('./sw.js').",
+   "install_ui": "Android: listen for beforeinstallprompt and show an 'Install app' button. iOS: no prompt API - show an illustrated hint 'Tap Share -> Add to Home Screen' when navigator.standalone is false and UA is iPhone/iPad. Detect installed mode with matchMedia('(display-mode: standalone)').matches || navigator.standalone."
+  }
+ },
+ "pdf": {
+  "recommendation": "Primary: jsPDF + jspdf-autotable for English tests (small, fast, text-selectable, works offline once cached). For Gujarati/bilingual text use html2pdf.js (renders the browser's own HTML via html2canvas, so Gujarati script shaping is correct) OR window.print(). jsPDF and pdfmake do NOT shape Indic scripts correctly even with an embedded Gujarati TTF (conjuncts/matras break).",
+  "libraries": {
+   "jspdf": {
+    "version": "4.2.1",
+    "jsdelivr": "https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js",
+    "cdnjs_pattern": "https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js (check exists; cdnjs may lag npm)",
+    "global": "window.jspdf.jsPDF"
+   },
+   "jspdf_autotable": {
+    "version": "5.0.9",
+    "peer": "jspdf ^2 || ^3 || ^4",
+    "jsdelivr": "https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.9/dist/jspdf.plugin.autotable.min.js",
+    "usage": "Load AFTER jspdf. The UMD build auto-applies itself to window.jspdf.jsPDF, so: const doc = new window.jspdf.jsPDF(); doc.autoTable({head:[['#','Question']], body:rows}); doc.save('test.pdf'). Also exposes window.jspdf_autotable.autoTable(doc, opts) style."
+   },
+   "html2pdf": {
+    "version": "0.14.0",
+    "jsdelivr": "https://cdn.jsdelivr.net/npm/html2pdf.js@0.14.0/dist/html2pdf.bundle.min.js",
+    "note": "Bundle includes jsPDF + html2canvas. Output is image-based (not selectable text) and larger; use scale 2, jsPDF format 'a4', pagebreak: {mode: ['css','legacy'], avoid: '.question'}. Big documents (>15 pages) can run out of memory on older iPhones - split into chunks or prefer print()."
+   },
+   "pdfmake": {
+    "version": "0.3.15",
+    "jsdelivr": [
+     "https://cdn.jsdelivr.net/npm/pdfmake@0.3.15/build/pdfmake.min.js",
+     "https://cdn.jsdelivr.net/npm/pdfmake@0.3.15/build/vfs_fonts.js"
+    ],
+    "note": "Declarative and nice tables, but heavier (~2 MB with fonts) and no Indic shaping. Not recommended here."
+   }
+  },
+  "test_pdf_layout_tips": [
+   "Two outputs: 'Question paper' (questions + options, OMR-style answer boxes) and 'Answer key + explanations' as separate pages at the end.",
+   "Header: title, subject/chapter, date, total questions, time allowed (e.g. 1.2 min/Q like GPSC), marking (+1 / -0.33).",
+   "Use autoTable with columnStyles {0:{cellWidth:10}} and rowPageBreak:'avoid' so a question isn't split across pages.",
+   "jsPDF built-in fonts are Latin-1: replace smart quotes/≥/₹ etc. or they render as garbage - sanitize text (₹ -> Rs.)."
+  ],
+  "ios_download_gotchas": [
+   "iOS 13+ supports <a download>; doc.save('name.pdf') generally works in Safari tab: iOS shows a preview / 'Download' sheet, file lands in Files > Downloads.",
+   "In Home-Screen (standalone) mode, blob downloads have historically been flaky (filename 'unknown', opens a viewer with no obvious way back, or nothing happens). Robust approach: const blob = doc.output('blob'); const file = new File([blob], name, {type:'application/pdf'}); if (navigator.canShare?.({files:[file]})) await navigator.share({files:[file], title:name}); else doc.save(name);",
+   "navigator.share must be called directly inside the tap handler (user activation) - generate the PDF first, then show a 'Share / Save PDF' button if generation took long (await breaks activation on iOS).",
+   "Fallback 3: window.open(URL.createObjectURL(blob)) and tell her to use the Share icon -> Save to Files. Revoke the object URL after ~60 s.",
+   "Android Chrome: doc.save() downloads directly to Downloads; share sheet also works."
+  ],
+  "print_fallback": "window.print() with an @media print stylesheet (hide nav/buttons, .question{break-inside:avoid}, show answer key on new page with .page-break{break-before:page}). On iOS: Share -> Print -> pinch-out on preview -> Share -> Save to Files gives a PDF; newer iOS shows 'Save as PDF' / Options -> PDF directly. On Android Chrome: menu -> Share -> Print -> 'Save as PDF'. This path handles Gujarati perfectly and needs no library.",
+  "lazy_loading": "Load PDF libraries only when she taps 'Download PDF' (inject <script> tag, await onload) to keep first load fast on mobile data; cache via service worker."
+ },
+ "holidays": [
+  {
+   "date": "2026-11-24",
+   "name": "Guru Nanak Jayanti / Kartik Purnima (Dev Diwali)",
+   "suggestion": "light"
+  },
+  {
+   "date": "2026-12-25",
+   "name": "Christmas (Friday)",
+   "suggestion": "light"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "New Year's Eve",
+   "suggestion": "light"
+  },
+  {
+   "date": "2027-01-01",
+   "name": "New Year's Day (Friday)",
+   "suggestion": "light"
+  },
+  {
+   "date": "2027-01-14",
+   "name": "Uttarayan / Makar Sankranti (Thursday) - Gujarat's biggest kite festival",
+   "suggestion": "off"
+  },
+  {
+   "date": "2027-01-15",
+   "name": "Vasi Uttarayan (Friday)",
+   "suggestion": "off"
+  },
+  {
+   "date": "2027-01-26",
+   "name": "Republic Day (Tuesday) - national holiday",
+   "suggestion": "light"
+  },
+  {
+   "date": "2027-02-11",
+   "name": "Vasant Panchami (Thursday)",
+   "suggestion": "light"
+  },
+  {
+   "date": "2027-03-06",
+   "name": "Maha Shivratri (Saturday)",
+   "suggestion": "light"
+  },
+  {
+   "date": "2027-03-10",
+   "name": "Eid ul-Fitr / Ramzan Eid (Wednesday; moon-dependent, may shift +/-1 day)",
+   "suggestion": "light"
+  },
+  {
+   "date": "2027-03-21",
+   "name": "Holika Dahan / Holi (Sunday) - some Gujarati panchangs show Holi on 22 Mar and Dhuleti on 23 Mar; check official GAD list",
+   "suggestion": "light"
+  },
+  {
+   "date": "2027-03-22",
+   "name": "Dhuleti / Rangwali Holi (Monday); listed as 'Holi' holiday for Gujarat",
+   "suggestion": "off"
+  },
+  {
+   "date": "2027-03-26",
+   "name": "Good Friday",
+   "suggestion": "light"
+  },
+  {
+   "date": "2027-04-07",
+   "name": "Cheti Chand / Gudi Padwa / Chaitra Navratri begins (Wednesday)",
+   "suggestion": "light"
+  },
+  {
+   "date": "2027-04-14",
+   "name": "Dr. Babasaheb Ambedkar Jayanti (Wednesday) - national holiday",
+   "suggestion": "light"
+  },
+  {
+   "date": "2027-04-15",
+   "name": "Shree Ram Navami (Thursday)",
+   "suggestion": "light"
+  },
+  {
+   "date": "2027-04-18",
+   "name": "Mahavir Jayanti (Sunday; some Gujarati calendars show 19 Apr)",
+   "suggestion": "light"
+  },
+  {
+   "date": "2027-04-20",
+   "name": "Hanuman Jayanti (Tuesday)",
+   "suggestion": "light"
+  },
+  {
+   "date": "2027-05-01",
+   "name": "Gujarat Sthapana Divas / Gujarat Day (Saturday) - revise Gujarat formation facts (1 May 1960, Bombay Reorganisation Act)",
+   "suggestion": "light"
+  },
+  {
+   "date": "2027-05-09",
+   "name": "Akshaya Tritiya (Sunday)",
+   "suggestion": "light"
+  },
+  {
+   "date": "2027-05-17",
+   "name": "Eid al-Adha / Bakri Eid (Monday; moon-dependent)",
+   "suggestion": "light"
+  },
+  {
+   "date": "2027-05-20",
+   "name": "Buddha Purnima (Thursday)",
+   "suggestion": "light"
+  }
+ ],
+ "holidays_notes": "Dates cross-checked between officeholidays.com (Gujarat 2027 list), prokerala Gujarati calendar 2027 and hindu-blog 2027 festival calendar. Gujarat GAD usually publishes the official 2027 list in late Nov/Dec 2026 - planner should let her edit/move any holiday. Muharram (16 Jun 2027) is after the window. 'off' = festival day (family/social), schedule only a 15-min flashcard review; 'light' = ~50% load, prefer revision/error-log over new chapters. Also auto-insert a buffer: lighten the 2 days around Uttarayan and Holi.",
+ "current_affairs_sources": [
+  {
+   "name": "PIB - Press Information Bureau (English releases)",
+   "url": "https://pib.gov.in/",
+   "why": "Primary source for central schemes, appointments, reports, awards. Use 'All Releases' by date; also 'Year End Review' releases each ministry publishes in Dec (great for consolidation).",
+   "cost": "free"
+  },
+  {
+   "name": "Gujarat Information Department (press releases)",
+   "url": "https://gujaratinformation.gujarat.gov.in/",
+   "why": "Official Gujarat govt schemes, CM decisions, state awards - the Gujarat-specific CA GPSC loves. Mostly Gujarati, some English.",
+   "cost": "free"
+  },
+  {
+   "name": "Gujarat Rojgar Samachar (weekly, Information Dept)",
+   "url": "https://gujaratinformation.gujarat.gov.in/ (Publications) - also mirrored weekly on https://www.marugujarat.in/rojgar-samachar/",
+   "why": "Weekly state govt publication with GK/current affairs pages and recruitment news; Gujarati.",
+   "cost": "free"
+  },
+  {
+   "name": "Gujarat Government portal / CMO Gujarat",
+   "url": "https://gujaratindia.gov.in/ and https://cmogujarat.gov.in/",
+   "why": "State schemes, budget highlights, policies (e.g. Gujarat Budget 2027-28 in Feb/Mar 2027).",
+   "cost": "free"
+  },
+  {
+   "name": "The Hindu - editorials & explainers",
+   "url": "https://www.thehindu.com/opinion/editorial/",
+   "why": "Analytical background; some articles paywalled after a monthly limit.",
+   "cost": "freemium"
+  },
+  {
+   "name": "Indian Express - UPSC Current Affairs section",
+   "url": "https://indianexpress.com/section/upsc-current-affairs/",
+   "why": "Daily 'UPSC Essentials' / key-terms explainers aimed at civil-services prelims.",
+   "cost": "mostly free"
+  },
+  {
+   "name": "PRS Legislative Research",
+   "url": "https://prsindia.org/",
+   "why": "Bill summaries, Union and state budget analysis (incl. Gujarat budget), monthly policy review.",
+   "cost": "free"
+  },
+  {
+   "name": "Drishti IAS - daily current affairs (English)",
+   "url": "https://www.drishtiias.com/current-affairs-news-analysis-editorials",
+   "why": "Prelims facts + daily quiz; English & Hindi.",
+   "cost": "free"
+  },
+  {
+   "name": "InsightsIAS - daily current affairs quiz",
+   "url": "https://www.insightsonindia.com/current-affairs-quiz/",
+   "why": "Free daily 5-10 MCQs in UPSC style.",
+   "cost": "free"
+  },
+  {
+   "name": "Vision IAS - monthly current affairs magazine (PDF)",
+   "url": "https://www.visionias.in/resources/monthly_magazine.php",
+   "why": "Comprehensive monthly English compilation; use for monthly consolidation.",
+   "cost": "free"
+  },
+  {
+   "name": "GKToday - daily current affairs MCQs",
+   "url": "https://www.gktoday.in/current-affairs-quiz/",
+   "why": "One-liner static+current GK style closer to state PSC prelims.",
+   "cost": "free"
+  },
+  {
+   "name": "Yojana / Kurukshetra (Publications Division)",
+   "url": "https://www.publicationsdivision.nic.in/ (also yojana.gov.in)",
+   "why": "Govt monthly magazines on schemes and economy.",
+   "cost": "free PDFs / low cost"
+  },
+  {
+   "name": "GPSC official site - syllabus, previous papers, provisional/final answer keys",
+   "url": "https://gpsc.gujarat.gov.in/",
+   "why": "Previous year question papers + answer keys = the best calibration for question style. Planner should link here prominently.",
+   "cost": "free"
+  },
+  {
+   "name": "Gujarati newspapers e-paper (optional)",
+   "url": "Gujarat Samachar / Divya Bhaskar / Sandesh e-papers",
+   "why": "Gujarat-specific events; read only state pages.",
+   "cost": "free with ads"
+  }
+ ],
+ "current_affairs_workflow": "GPSC prelims CA window = roughly 12-18 months before exam (Dec 2025 - May 2027). Daily 20-30 min: PIB + Indian Express UPSC section headlines -> 5 one-line notes in the app's CA log (date, category: national/Gujarat/international/economy/sci-tech/awards/sports). Weekly: Gujarat Information Dept + Rojgar Samachar. Monthly: one compilation + paste her month's CA log into the quiz prompt ('make 20 MCQs from these notes') - safer than asking an AI to recall recent events it may not know.",
+ "quiz_schema": {
+  "json_schema": {
+   "type": "object",
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "subject": {
+     "type": "string"
+    },
+    "chapter": {
+     "type": "string"
+    },
+    "language": {
+     "type": "string"
+    },
+    "questions": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 50,
+     "items": {
+      "type": "object",
+      "properties": {
+       "q": {
+        "type": "string"
+       },
+       "options": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "minItems": 4,
+        "maxItems": 4
+       },
+       "answer_index": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 3
+       },
+       "explanation": {
+        "type": "string"
+       },
+       "subtopic": {
+        "type": "string"
+       },
+       "difficulty": {
+        "type": "string",
+        "enum": [
+         "easy",
+         "medium",
+         "hard"
+        ]
+       }
+      },
+      "required": [
+       "q",
+       "options",
+       "answer_index",
+       "explanation",
+       "subtopic",
+       "difficulty"
+      ]
+     }
+    }
+   },
+   "required": [
+    "title",
+    "subject",
+    "chapter",
+    "language",
+    "questions"
+   ]
+  },
+  "example": {
+   "title": "Indian Polity - Fundamental Rights (Set 1)",
+   "subject": "Indian Polity",
+   "chapter": "Fundamental Rights",
+   "language": "English",
+   "questions": [
+    {
+     "q": "Consider the following statements about Article 32:\n1. It is itself a Fundamental Right.\n2. It can be suspended during a National Emergency under Article 359.\nWhich of the statements given above is/are correct?",
+     "options": [
+      "1 only",
+      "2 only",
+      "Both 1 and 2",
+      "Neither 1 nor 2"
+     ],
+     "answer_index": 2,
+     "explanation": "Article 32 (right to constitutional remedies) is a Fundamental Right; enforcement of rights can be suspended by Presidential order under Article 359 during a National Emergency.",
+     "subtopic": "Article 32 remedies",
+     "difficulty": "medium"
+    }
+   ]
+  },
+  "stored_attempt_shape": {
+   "id": "uuid",
+   "quizId": "uuid",
+   "date": "2026-11-22T10:15:00+05:30",
+   "subject": "",
+   "chapter": "",
+   "answers": [
+    {
+     "qIndex": 0,
+     "chosen": 2,
+     "correct": true,
+     "timeSec": 41,
+     "confidence": "sure|unsure|guess"
+    }
+   ],
+   "score": {
+    "correct": 0,
+    "wrong": 0,
+    "skipped": 0,
+    "net": 0.0,
+    "marking": "+1/-0.33"
+   }
+  },
+  "parsing_tips": [
+   "Strip a UTF-8 BOM and whitespace; prefer the longest ```json fenced block; else slice from first '{' to last '}'.",
+   "Replace smart quotes “ ” ‘ ’ and zero-width/non-breaking spaces (phones and chat UIs insert them when copying).",
+   "Remove trailing commas before } or ]; remove // comment lines; escape raw newlines/tabs inside strings.",
+   "If JSON.parse still fails and output looks truncated, cut at the last complete '},' and close with ']}' to salvage finished questions.",
+   "Accept variants: top-level array of questions; keys question/choices/answer/correct_index; answer as letter 'B', number-as-string '1', or the option text; options as object {A:...,B:...}. Strip leading 'A) ', '(a) ', '1. ' from options.",
+   "Validate each question: 4 non-empty unique options, 0 <= answer_index < options.length; drop invalid ones and tell her 'Imported 18 of 20 questions (2 were malformed)'.",
+   "Shuffle option order client-side (remapping answer_index) to defeat the AI's habit of putting answers in position B/C.",
+   "Dedupe questions against her history by normalised question text (lowercase, strip punctuation) so repeated generations don't inflate stats.",
+   "Accept .txt/.json uploads via <input type=file accept='.json,.txt,application/json,text/plain'> and FileReader.readAsText; claude.ai 'Copy' button on a code block copies just the JSON - tell her to tap that copy icon rather than selecting text."
+  ],
+  "parser_js": "function extractJson(raw){\n  if(!raw) throw new Error('Empty reply');\n  let t = String(raw).replace(/^\\uFEFF/,'').trim();\n  // 1. prefer fenced ```json ... ``` block (take the longest one)\n  const fences = [...t.matchAll(/```(?:json|JSON)?\\s*([\\s\\S]*?)```/g)].map(m=>m[1]);\n  if (fences.length) t = fences.sort((a,b)=>b.length-a.length)[0];\n  else t = t.replace(/^[\\s\\S]*?```(?:json|JSON)?\\s*/, ''); // unclosed fence (truncated reply)\n  // 2. normalise smart quotes & invisible chars that chat UIs / phone keyboards insert\n  t = t.replace(/[\\u201C\\u201D\\u201E\\u201F]/g,'\"').replace(/[\\u2018\\u2019]/g,\"'\")\n       .replace(/[\\u200B-\\u200D\\u2060\\uFEFF]/g,'').replace(/\\u00A0/g,' ');\n  // 3. cut from first '{' to last '}'\n  const s = t.indexOf('{'), e = t.lastIndexOf('}');\n  if (s === -1 || e <= s) throw new Error('No JSON object found');\n  const full = t.slice(s);            // kept for truncation salvage\n  t = t.slice(s, e+1);\n  try { return JSON.parse(t); } catch(e1) {}\n  // 4. repairs: trailing commas, // comment lines, raw newlines/tabs inside strings\n  const repair = x => x.replace(/^\\s*\\/\\/.*$/gm,'')\n    .replace(/\"(?:[^\"\\\\]|\\\\.)*\"/g, m => m.replace(/\\r?\\n/g,'\\\\n').replace(/\\t/g,'\\\\t'))\n    .replace(/,\\s*([}\\]])/g,'$1');\n  try { return JSON.parse(repair(t)); } catch(e2) {}\n  // 5. truncated output (finishReason MAX_TOKENS): close after the last complete question\n  const f = repair(full); let pos = f.length;\n  for (let i = 0; i < 60; i++) {\n    pos = f.lastIndexOf('}', pos - 1); if (pos < 0) break;\n    try { const o = JSON.parse(f.slice(0, pos+1).replace(/,\\s*$/,'') + ']}'); if (o && Array.isArray(o.questions)) return o; } catch(e3) {}\n  }\n  throw new Error('Could not read the reply. Ask the AI to resend ONLY the json block.');\n}\nfunction normaliseQuiz(obj){\n  const qs = Array.isArray(obj) ? obj : (obj.questions || obj.quiz || obj.items || []);\n  const letters = {A:0,B:1,C:2,D:3,a:0,b:1,c:2,d:3};\n  const out = [];\n  for (const x of qs){\n    const q = x.q || x.question || x.text; let opts = x.options || x.choices;\n    if (opts && !Array.isArray(opts)) opts = Object.values(opts);\n    if (!q || !Array.isArray(opts) || opts.length < 2) continue;\n    opts = opts.map(o => String(o).replace(/^\\s*(\\([A-Da-d1-4]\\)|[A-Da-d1-4][\\).:])\\s+/, '').trim());\n    let ai = x.answer_index ?? x.answerIndex ?? x.correct_index ?? x.answer;\n    if (typeof ai === 'string') {\n      const a = ai.trim().replace(/^\\(?([A-Da-d])\\)?$/, '$1');\n      if (a in letters) ai = letters[a];\n      else if (/^\\d+$/.test(a)) ai = +a;\n      else ai = opts.findIndex(o => o.toLowerCase() === a.toLowerCase());\n    }\n    if (typeof ai !== 'number' || ai < 0 || ai >= opts.length) continue;\n    out.push({ q: String(q), options: opts.slice(0,4), answer_index: ai, explanation: x.explanation || '',\n      subtopic: x.subtopic || obj.chapter || 'General',\n      difficulty: ['easy','medium','hard'].includes(x.difficulty) ? x.difficulty : 'medium' });\n  }\n  if (!out.length) throw new Error('No valid questions found');\n  return { title: obj.title || 'Quiz', subject: obj.subject || '', chapter: obj.chapter || '',\n           language: obj.language || 'English', questions: out };\n}\n"
+ },
+ "prompts": {
+  "placeholders_note": "The site fills {{...}} placeholders before showing 'Copy prompt for Claude' and before sending to Gemini. Same text works for both. For Gemini also send responseMimeType application/json; the fenced-block instruction is harmless (parser handles both). For claude.ai: paste into a new chat, wait, tap the copy icon on the json code block, come back, tap 'Paste reply'.",
+  "quiz": "You are an expert question-setter for the GPSC (Gujarat Public Service Commission) Class 1-2 PRELIMINARY exam (General Studies Paper 1 and Paper 2, MCQ, negative marking).\n\nTASK: Write {{COUNT}} multiple-choice questions on:\n- Subject: {{SUBJECT}}\n- Chapter / topic: {{CHAPTER}}\n- Focus subtopics (optional): {{SUBTOPICS}}\n- Difficulty mix: {{DIFFICULTY_MIX}}   (e.g. \"30% easy, 50% medium, 20% hard\")\n- Language of questions: {{LANGUAGE}}   (English / Gujarati / Bilingual)\n- Avoid repeating these earlier questions (optional): {{AVOID_LIST}}\n\nQUESTION RULES:\n1. Match real GPSC/UPSC prelims style: statement-based (\"Consider the following statements... Which of the above is/are correct?\"), match-the-pair, assertion-reason, chronology, and direct factual questions. Include Gujarat-specific angles where relevant (Gujarat history, geography, culture, economy, schemes).\n2. Exactly 4 options per question. Exactly ONE correct option. Options must be plausible and of similar length. Do NOT use \"All of the above\" / \"None of the above\" more than once in the whole quiz.\n3. Only use facts that are stable and verifiable from NCERT, Laxmikanth, official Government of India / Government of Gujarat sources. If you are not sure of a fact, do not make a question on it. Do not invent current-affairs facts or dates after your knowledge cutoff.\n4. Spread the correct answer position randomly across 0, 1, 2, 3.\n5. explanation: 1-3 sentences saying WHY the answer is correct and, where useful, why the most tempting wrong option is wrong.\n6. subtopic: a short label (2-5 words) for the specific concept tested, reused consistently so weak areas can be grouped.\n7. difficulty: one of \"easy\", \"medium\", \"hard\".\n\nOUTPUT FORMAT (VERY IMPORTANT):\n- Reply with ONLY one fenced code block that starts with ```json and ends with ```. No text before or after it. No comments inside the JSON. No trailing commas.\n- Use double quotes for all keys and strings. If a question needs line breaks (e.g. numbered statements), write them as \\n inside the string.\n- \"answer_index\" is a number 0-3 (0 = first option). Do NOT put \"A)\", \"(a)\" or \"1.\" in front of options.\n- The JSON must have exactly this shape:\n\n```json\n{\n  \"title\": \"Short quiz title\",\n  \"subject\": \"{{SUBJECT}}\",\n  \"chapter\": \"{{CHAPTER}}\",\n  \"language\": \"{{LANGUAGE}}\",\n  \"questions\": [\n    {\n      \"q\": \"Question text\",\n      \"options\": [\"option 1\", \"option 2\", \"option 3\", \"option 4\"],\n      \"answer_index\": 0,\n      \"explanation\": \"Why the answer is correct.\",\n      \"subtopic\": \"Short concept label\",\n      \"difficulty\": \"medium\"\n    }\n  ]\n}\n```\n\nNow produce the {{COUNT}} questions.",
+  "evaluate": "You are a strict but encouraging GPSC Class 1-2 Prelims mentor. Below is my quiz performance data exported from my study planner (JSON). Today is {{TODAY}}. My exam target date is {{EXAM_DATE}} ({{DAYS_LEFT}} days left). I can study about {{HOURS_PER_DAY}} hours per day on weekdays and {{WEEKEND_HOURS}} hours on weekends.\n\nMY DATA:\n{{PERFORMANCE_JSON}}\n(Format: list of attempts with subject, chapter, subtopic, date, correct, total, time_taken_sec, and the questions I got wrong with my chosen option.)\n\nPLEASE:\n1. Identify my 5 weakest subtopics, ranked, using accuracy AND recency (an old 40% matters less than a recent 40%). Show accuracy % and number of questions seen for each. Ignore subtopics with fewer than 5 questions unless accuracy is below 40%.\n2. For each weak subtopic, diagnose the likely mistake type: \"concept gap\", \"factual recall\", \"confused similar facts\", \"careless / misread statement\", or \"negative-marking risk (guessing)\". Base this on the wrong answers I chose.\n3. Give a 7-day revision plan that interleaves weak topics with maintenance review of strong topics. Each day: 2-4 tasks, each with topic, task type (read / make notes / quiz 10-20 Qs / revise error log), and minutes. Respect my daily hours.\n4. Suggest which chapters are due for spaced review (last studied 1, 3, 7, 14, 30 days ago).\n5. Give 3 short, specific tips (no generic motivation).\n\nOUTPUT FORMAT (VERY IMPORTANT): Reply with ONLY one fenced ```json code block, no text outside it, no comments, no trailing commas, with exactly this shape:\n\n```json\n{\n  \"summary\": \"2-3 sentence overall assessment\",\n  \"overall_accuracy\": 0.0,\n  \"weak_areas\": [\n    {\"subject\": \"\", \"chapter\": \"\", \"subtopic\": \"\", \"accuracy\": 0.0, \"questions_seen\": 0, \"mistake_type\": \"concept gap\", \"fix\": \"one concrete action\"}\n  ],\n  \"strong_areas\": [{\"subject\": \"\", \"subtopic\": \"\", \"accuracy\": 0.0}],\n  \"due_for_review\": [{\"subject\": \"\", \"chapter\": \"\", \"reason\": \"last studied 7 days ago\"}],\n  \"plan\": [\n    {\"day\": 1, \"date\": \"YYYY-MM-DD\", \"tasks\": [{\"subject\": \"\", \"topic\": \"\", \"type\": \"quiz\", \"minutes\": 30, \"note\": \"\"}]}\n  ],\n  \"tips\": [\"\", \"\", \"\"]\n}\n```",
+  "notes": "You are a GPSC Class 1-2 Prelims expert. Write crisp, exam-oriented revision notes.\n\n- Subject: {{SUBJECT}}\n- Chapter / topic: {{CHAPTER}}\n- Language: {{LANGUAGE}}   (English / Gujarati / Bilingual)\n- Length: about {{WORDS}} words\n- My known weak subtopics in this chapter (give them extra attention): {{WEAK_SUBTOPICS}}\n\nRULES:\n1. Prelims focus: facts, definitions, articles/sections, dates, places, persons, firsts, and commonly confused pairs. Add Gujarat-specific facts where relevant.\n2. Only include facts you are confident about (NCERT / Laxmikanth / official Government sources). Do not invent recent current-affairs facts.\n3. Use short bullet points. Each key point max 25 words.\n4. Include a \"confusing pairs / traps\" list (things examiners use to make wrong options).\n5. Include 5 one-line recall questions with answers (for quick self-testing).\n6. Include a 3-line memory aid (mnemonic) if useful.\n\nOUTPUT FORMAT (VERY IMPORTANT): Reply with ONLY one fenced ```json code block, no text outside it, no comments, no trailing commas, with exactly this shape:\n\n```json\n{\n  \"title\": \"\",\n  \"subject\": \"{{SUBJECT}}\",\n  \"chapter\": \"{{CHAPTER}}\",\n  \"language\": \"{{LANGUAGE}}\",\n  \"sections\": [\n    {\"heading\": \"\", \"points\": [\"\", \"\"]}\n  ],\n  \"key_facts_table\": [{\"item\": \"\", \"fact\": \"\"}],\n  \"traps\": [{\"confusing\": \"A vs B\", \"remember\": \"\"}],\n  \"mnemonics\": [\"\"],\n  \"recall_questions\": [{\"q\": \"\", \"a\": \"\"}],\n  \"gujarat_angle\": [\"\"]\n}\n```",
+  "repair_followup": "Your previous reply was not valid JSON. Resend the SAME content as ONLY one ```json fenced block, exactly in the requested shape, with no text outside it and no trailing commas."
+ },
+ "feature_ideas": [
+  {
+   "rank": 1,
+   "name": "Spaced review queue ('Due today')",
+   "what": "Every quizzed chapter/subtopic gets review dates at +1, +3, +7, +16, +35 days (expanding). Wrong-answer subtopics reset to +1. Home screen shows 'Due today: 3 reviews (~20 min)' before new study.",
+   "science": "Distributed practice is rated 'high utility' (Dunlosky et al., 2013); optimal gap grows with retention interval - roughly 10-20% of the time until the exam (Cepeda et al., 2008). With ~190 days to exam, late reviews at 3-5 weeks are right.",
+   "effort": "medium"
+  },
+  {
+   "rank": 2,
+   "name": "Error log / 'Mistake notebook' auto-built",
+   "what": "Every wrong or 'guessed-right' question is saved with her chosen option, the correct one and the explanation; tag mistake type (concept / fact recall / confused pair / misread statement / careless). 'Redo my mistakes' quiz draws from it; a mistake retires after being answered correctly on 2 separate days.",
+   "science": "Retrieval practice with feedback; corrective feedback strongly improves retention of errors (testing effect - Roediger & Karpicke 2006).",
+   "effort": "low"
+  },
+  {
+   "rank": 3,
+   "name": "Confidence tap per answer (Sure / Unsure / Guess)",
+   "what": "One extra tap; results show 'Lucky guesses' and 'Confident but wrong' (most dangerous for negative marking). Calibrate a personal guessing rule: 'Your 50-50 guesses are right 58% of the time -> attempt them'.",
+   "science": "Metacognitive calibration; hypercorrection effect - high-confidence errors corrected with feedback are remembered best.",
+   "effort": "low"
+  },
+  {
+   "rank": 4,
+   "name": "Negative-marking scorer + GPSC mock mode",
+   "what": "Score with +1 / -0.33 (configurable; verify current GPSC rule incl. the 'E - not attempted' option), show net score, accuracy and attempt rate. Full mock: 200 Qs in 120-180 min mixing all subjects, timer, no feedback until end, then PDF of paper + key.",
+   "science": "Transfer-appropriate processing: practise under exam-like conditions; desirable difficulty.",
+   "effort": "medium"
+  },
+  {
+   "rank": 5,
+   "name": "Interleaved mixed quizzes",
+   "what": "After a subject's first pass, 'Mixed 20' quizzes draw from 3-4 subjects/chapters weighted by weakness and due-ness (e.g. 50% weak, 30% due, 20% random strong), mirroring the real paper's mixing.",
+   "science": "Interleaving improves discrimination between similar concepts and later test performance (Rohrer & Taylor 2007; Dunlosky 2013 rates it moderate utility).",
+   "effort": "medium"
+  },
+  {
+   "rank": 6,
+   "name": "Weekly review ritual (Sunday, 30 min)",
+   "what": "Guided screen: this week's accuracy by subject (tiny bar chart), top-5 weak subtopics, 15-Q error-log quiz, one-click 'evaluate' prompt for Gemini/Claude, plan next week, and 'Backup now'. Takes the planning burden off daily sessions.",
+   "science": "Self-regulated learning cycle (plan-monitor-reflect); consolidation via cumulative review.",
+   "effort": "medium"
+  },
+  {
+   "rank": 7,
+   "name": "Streaks without guilt",
+   "what": "Count 'study days this week' (target 5/7) instead of a fragile daily streak; 2 automatic 'rest tokens' per week; holidays marked off/light don't break anything; 'minimum viable day' = 10-question review counts. Never show red 'missed' shaming; show 'Welcome back - here's a 15-min restart'.",
+   "science": "Abstinence-violation effect: breaking a perfect streak causes giving up; flexible goals sustain habits longer.",
+   "effort": "low"
+  },
+  {
+   "rank": 8,
+   "name": "Plan auto-rebalance",
+   "what": "If she falls behind, the planner redistributes remaining chapters across remaining days (respecting off/light days and a 4-week pure-revision buffer before the exam) instead of piling up overdue tasks. One button: 'I missed days - replan'.",
+   "science": "Reduces planning fallacy fallout; keeps the plan credible so it keeps being used.",
+   "effort": "medium"
+  },
+  {
+   "rank": 9,
+   "name": "Daily 10-question warm-up from past GPSC papers / error log",
+   "what": "Home screen card: 10 quick Qs (~7 min) mixing due reviews and error-log items - perfect for phone moments (commute, breaks). Works offline from stored quizzes.",
+   "science": "Frequent low-stakes retrieval; micro-sessions exploit spacing.",
+   "effort": "low"
+  },
+  {
+   "rank": 10,
+   "name": "Current-affairs micro-log -> monthly quiz",
+   "what": "Fast form: date, category, one-line fact. At month end, a 'Make quiz from my CA notes' prompt embeds her notes so the AI builds MCQs from verified facts (avoids hallucinated current affairs).",
+   "science": "Generation effect (writing the note) + retrieval practice; guards against AI knowledge-cutoff errors.",
+   "effort": "low"
+  },
+  {
+   "rank": 11,
+   "name": "Weakness heatmap by subject x subtopic",
+   "what": "Grid coloured by accuracy (min 5 questions) with recency weighting; tap a cell to 'Quiz me on this' or 'Notes on this'.",
+   "science": "Targets effort where marginal gain is highest; supports metacognition.",
+   "effort": "medium"
+  },
+  {
+   "rank": 12,
+   "name": "Exam countdown with phase banner",
+   "what": "'190 days left - Phase 1: Foundation (NCERT + static)'; phases e.g. Foundation (to Feb), Consolidation + mocks (Mar-Apr), Revision + full mocks (May). Holidays and buffer weeks shown on a month calendar.",
+   "science": "Goal-gradient & implementation intentions; clear phases reduce decision fatigue.",
+   "effort": "low"
+  },
+  {
+   "rank": 13,
+   "name": "Confusing-pairs flashcards",
+   "what": "Generated from notes prompt 'traps' and error-log 'confused similar facts' (e.g. Article 32 vs 226, Dholavira vs Lothal). Swipe cards, two-sided, enter spaced queue.",
+   "science": "Contrastive learning / discrimination training; interleaving similar items.",
+   "effort": "medium"
+  },
+  {
+   "rank": 14,
+   "name": "Gujarati/English toggle per quiz + bilingual PDF via print",
+   "what": "Since GPSC papers are bilingual, allow Gujarati or both; PDF via print path for correct Gujarati rendering.",
+   "science": "Encoding in the language she'll read in the exam hall reduces translation load (encoding specificity).",
+   "effort": "low"
+  },
+  {
+   "rank": 15,
+   "name": "Gentle reminders via calendar file",
+   "what": "No backend push: 'Add study reminders to my calendar' downloads an .ics with daily 7 PM reminder + weekly review event, which iOS/Android calendars import natively.",
+   "science": "Implementation intentions ('at 7 PM I will do my 10-Q warm-up') roughly double follow-through in habit studies.",
+   "effort": "low"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Gemini models (redirects to AI Studio docs)",
+   "url": "https://ai.google.dev/gemini-api/docs/models"
+  },
+  {
+   "title": "AI Studio docs - Models",
+   "url": "https://aistudio.google.com/docs/models"
+  },
+  {
+   "title": "AI Studio docs - Pricing (free tier column)",
+   "url": "https://aistudio.google.com/docs/pricing"
+  },
+  {
+   "title": "AI Studio docs - Rate limits",
+   "url": "https://aistudio.google.com/docs/rate-limits"
+  },
+  {
+   "title": "Gemini rate limits (md mirror)",
+   "url": "https://ai.google.dev/gemini-api/docs/rate-limits.md.txt"
+  },
+  {
+   "title": "Structured output (generateContent, md mirror)",
+   "url": "https://ai.google.dev/gemini-api/docs/generate-content/structured-output.md.txt"
+  },
+  {
+   "title": "Structured output (md mirror)",
+   "url": "https://ai.google.dev/gemini-api/docs/structured-output.md.txt"
+  },
+  {
+   "title": "API reference - generateContent / GenerationConfig",
+   "url": "https://ai.google.dev/api/generate-content"
+  },
+  {
+   "title": "API reference - Models (list)",
+   "url": "https://aistudio.google.com/api-reference/models"
+  },
+  {
+   "title": "AI Studio docs - Troubleshooting",
+   "url": "https://aistudio.google.com/docs/troubleshooting"
+  },
+  {
+   "title": "AI Studio docs - API errors",
+   "url": "https://aistudio.google.com/docs/api-errors"
+  },
+  {
+   "title": "Using Gemini API keys",
+   "url": "https://ai.google.dev/gemini-api/docs/generate-content/api-key"
+  },
+  {
+   "title": "Google AI forum - raw browser fetch works, SDK CORS bug (Jul 2026)",
+   "url": "https://discuss.ai.google.dev/t/interactions-api-javascript-sdk-403-error-when-running-in-browser-but-raw-fetch-request-works/173241"
+  },
+  {
+   "title": "CometAPI - Gemini API free tier 2026 (2 Nov 2026)",
+   "url": "https://www.cometapi.com/es/gemini-api-free-tier-2026/"
+  },
+  {
+   "title": "WebKit - Updates to Storage Policy (Safari 17)",
+   "url": "https://webkit.org/?p=14403"
+  },
+  {
+   "title": "WebKit - Full Third-Party Cookie Blocking and More (7-day cap, 2020)",
+   "url": "https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/"
+  },
+  {
+   "title": "WebKit bug 167341 - iOS download attribute",
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=167341"
+  },
+  {
+   "title": "npm registry - jspdf 4.2.1, jspdf-autotable 5.0.9, html2pdf.js 0.14.0, pdfmake 0.3.15 (checked via npm view, 21 Nov 2026)",
+   "url": "https://www.npmjs.com/package/jspdf"
+  },
+  {
+   "title": "Office Holidays - Gujarat 2027",
+   "url": "https://www.officeholidays.com/countries/india/gujarat/2027"
+  },
+  {
+   "title": "Office Holidays - India 2027",
+   "url": "https://www.officeholidays.com/countries/india/2027"
+  },
+  {
+   "title": "Prokerala - Gujarati Calendar 2027",
+   "url": "https://www.prokerala.com/calendar/gujaraticalendar-2027.html"
+  },
+  {
+   "title": "Hindu Blog - Hindu festivals 2027",
+   "url": "https://www.hindu-blog.com/2026/10/hindu-festivals-2027-calendar-important.html"
+  },
+  {
+   "title": "Gujarat Information Department",
+   "url": "https://gujaratinformation.gujarat.gov.in/"
+  },
+  {
+   "title": "MaruGujarat - Rojgar Samachar mirror",
+   "url": "https://www.marugujarat.in/rojgar-samachar/"
+  },
+  {
+   "title": "GPSC exam pattern summary (rijadeja.com)",
+   "url": "https://www.rijadeja.com/?p=1767"
+  },
+  {
+   "title": "Dunlosky et al. 2013 - Improving Students' Learning With Effective Learning Techniques",
+   "url": "https://www.psychologicalscience.org/journals/pspi/1529100612453266/"
+  },
+  {
+   "title": "Cepeda et al. 2008 - Spacing effects in learning: a temporal ridgeline",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19076480/"
+  }
+ ]
+}
