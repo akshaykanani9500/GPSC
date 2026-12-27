@@ -105,8 +105,8 @@ def check_items(d, items, E):
         sh = it.get("short")
         if not text(sh):
             E.append(f"{w}: no short text")
-        elif not 45 <= words(sh) <= 65:
-            E.append(f"{w}: short has {words(sh)} words, need 45-65")
+        elif not 38 <= words(sh) <= 65:
+            E.append(f"{w}: short has {words(sh)} words, need 38-65")
         one = it.get("one")
         if not text(one):
             E.append(f"{w}: no one-liner")

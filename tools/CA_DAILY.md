@@ -97,7 +97,7 @@ Test for each item: "Can a fair four-option question be made from this, and woul
    "t":"Headline that states the fact, 6-14 words",
    "cat":"Gujarat|Polity|Economy|Schemes|International|Science|Environment|Defence|Sports|Awards|Persons|Culture|Reports",
    "reg":"Gujarat|India|World",
-   "short":"the card text, 45-65 words",
+   "short":"the card text, 38-65 words",
    "one":"one exam-ready line, at most 22 words",
    "facts":["2 to 4 short exam facts"],
    "static":"the linked point of the static syllabus",
@@ -107,7 +107,7 @@ Test for each item: "Can a fair four-option question be made from this, and woul
  "quiz":[{"q":"...","o":["","","",""],"a":2,"e":"why, one or two sentences"}]}
 ```
 
-- `short`: **45-65 words**, all that the student sees on the card: who, what, where, when and why it matters.
+- `short`: **38-65 words**, all that the student sees on the card: who, what, where, when and why it matters.
 - `one`: **at most 22 words**, complete in itself. The week and month summaries are made from these lines, so put the fact that a question would ask into it.
 - `img`: leave `null`. The daily job looks for a free Wikimedia Commons picture with `imgq` (a building, place, animal or object; never a person, logo or news scene). By hand only a Commons file that you checked: `{"u":"https://upload.wikimedia.org/...","credit":"author","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:..."}`.
 - `body` (optional): a longer text in 2 paragraphs, 90-150 words.

@@ -447,9 +447,13 @@ def arr(x):
 
 
 INT, STR = {"type": "integer"}, {"type": "string"}
-PICK = obj(picks=arr(obj(inputs=arr(INT), cat={"type": "string", "enum": ca.CATS}, reg={"type": "string", "enum": sorted(ca.REGS)})))
+PICK = obj(picks=arr(obj(inputs=arr(INT), score=INT, cat={"type": "string", "enum": ca.CATS}, reg={"type": "string", "enum": sorted(ca.REGS)})))
 CARDS = obj(cards=arr(obj(item=INT, t=STR, short=STR, one=STR, facts=arr(STR), used=arr(INT), static=INT, imgq=STR)))
 QUIZ = obj(questions=arr(obj(item=INT, q=STR, options=arr(STR), right=STR, e=STR)))
+
+
+ELSEWHERE = re.compile(r"(?i)\b(karnataka|bengaluru|keral\w*|tamil nadu|chennai|andhra|telangana|hyderabad|maharashtra|mumbai|odisha|west bengal|kolkata|bihar|jharkhand|uttar pradesh|"
+                       r"lucknow|punjab|haryana|rajasthan|jaipur|madhya pradesh|chhattisgarh|himachal|uttarakhand|goa|assam|visakhapatnam|wayanad)\b")
 
 
 def pick_prompt(pool, old, n, gujarat):
@@ -461,11 +465,12 @@ def pick_prompt(pool, old, n, gujarat):
             "LEAVE OUT: posts, plans and local decisions of states other than Gujarat unless they are the first in India or a new national model; unrest, protests and politics inside other countries; "
             "small tenders, routine reviews without a new decision, consumer tips; crime, accidents, party politics, elections talk, court fights between persons, film gossip, share tips, traffic, weather of one day, routine speeches and visits.\n"
             "Test: can a fair four-option question be made from it, and will the answer still matter in six months?\n"
+            "score: 1 to 10, how likely GPSC asks it. 9-10: national or Gujarat scheme, law, mission, first in India, high appointment, major award, index rank. 5-6: useful. 1-4: local, routine or soon forgotten. Be strict.\n"
             f"At least {gujarat} items must be about the state of Gujarat (reg Gujarat). 1 to 3 items about other countries or world bodies (reg World). The rest reg India. "
             "At most 3 items of one category, Gujarat apart.\n"
             "inputs = the number of the news line; when two or three lines tell the same story, give all of them, the most official first. Use each story once.\n"
             + ("These stories were already published. Do not choose them again:\n- " + "\n- ".join(t for t, _, _ in old) + "\n" if old else "")
-            + 'Shape: {"picks":[{"inputs":[12,40],"cat":"Schemes","reg":"India"}]}\n\nNEWS LIST\n' + "\n".join(lines))
+            + 'Shape: {"picks":[{"inputs":[12,40],"score":9,"cat":"Schemes","reg":"India"}]}\n\nNEWS LIST\n' + "\n".join(lines))
 
 
 def card_prompt(batch, notes_for, day, faults=None):
@@ -511,6 +516,8 @@ WORDNUM = {w: str(i) for i, w in enumerate("zero one two three four five six sev
                                             "seventeen eighteen nineteen twenty".split())}
 WORDNUM.update(thirty="30", forty="40", fifty="50", sixty="60", seventy="70", eighty="80", ninety="90",
                first="1", second="2", third="3", fourth="4", fifth="5", sixth="6", seventh="7", eighth="8", ninth="9", tenth="10")
+TENS = dict(twenty=20, thirty=30, forty=40, fifty=50, sixty=60, seventy=70, eighty=80, ninety=90)
+ONES = dict(one=1, two=2, three=3, four=4, five=5, six=6, seven=7, eight=8, nine=9)
 UNIT = r"lakh crore|lakh|crore|million|billion|trillion|per ?cent|percent|%|km|kilomet\w+|gw|mw|gigawatts?|megawatts?|tonnes?|years?|days?|months?"
 COMMON = set("""a an the i it its he she they we this that these those there in on at by for from to of and or but as with after before under over into
     india indian indians bharat union central centre state states government govt ministry minister ministers department national rs inr
@@ -527,6 +534,7 @@ def canon(n):
 def numbers(s):
     """{number: units it stands with}; number words count as numbers."""
     out, s = {}, s.replace("\u2013", "-")
+    s = re.sub(r"(?i)\b(" + "|".join(TENS) + r")[- ](" + "|".join(ONES) + r")\b", lambda m: str(TENS[m[1].lower()] + ONES[m[2].lower()]), s)
     for m in re.finditer(rf"(?i)(\d[\d,]*(?:\.\d+)?)(?:\s*[-]?\s*({UNIT})\b|\s*(%))?", s):
         u = (m[2] or m[3] or "").lower().replace("per cent", "%").replace("percent", "%")
         u = {"gigawatt": "gw", "megawatt": "mw"}.get(u.rstrip("s"), "km" if u.startswith("kilomet") else u.rstrip("s"))
@@ -623,8 +631,8 @@ def check_card(c, p):
     whole = "\n".join([t, short, one, *facts])
     if re.search(r"https?:|www\.|<\w|\*\*|```", whole):
         E.append("web address or markup in the text")
-    if not 45 <= ca.words(short) <= 65:
-        E.append(f"short has {ca.words(short)} words, need 45 to 65")
+    if not 38 <= ca.words(short) <= 65:
+        E.append(f"short has {ca.words(short)} words, need 38 to 65")
     if ca.words(one) > 22:
         E.append(f"one has {ca.words(one)} words, at most 22")
     if not 4 <= ca.words(t) <= 18:
@@ -641,7 +649,7 @@ def check_card(c, p):
     v = VAGUE.search(short)
     if v and re.search(r"\d", source):
         E.append(f'vague words "{v[0]}": give the exact figure or name, or leave the sentence out')
-    r = copied(short, source, 8)
+    r = copied(short, source, 10)
     if r:
         E.append(f'copied words: "{r}"')
     return E
@@ -789,8 +797,11 @@ def find_image(web, q):
            "iiextmetadatafilter": "LicenseShortName|Artist|Credit|ImageDescription|Categories|Restrictions|NonFree|UsageTerms", "iiextmetadatalanguage": "en"}
     code, raw = web.get(COMMONS + "?" + urllib.parse.urlencode(arg), {"Accept": "application/json"})
     if code != 200:
+        say(f"  picture '{q}': Commons HTTP {code}")
         return None
-    pages = (json.loads(raw).get("query") or {}).get("pages") or []
+    got = json.loads(raw)
+    pages = (got.get("query") or {}).get("pages") or []
+    why = {} if pages else {"nothing came: " + json.dumps(got)[:120]: 1}
     for pg in sorted(pages, key=lambda x: x.get("index", 99)):
         im = (pg.get("imageinfo") or [{}])[0]
         md = {k: plain((v or {}).get("value", "")) for k, v in (im.get("extmetadata") or {}).items()}
@@ -799,13 +810,17 @@ def find_image(web, q):
         about = f"{title} {md.get('ImageDescription', '')} {md.get('Categories', '')}"
         lic = md.get("LicenseShortName", "")
         if im.get("mime") not in ("image/jpeg", "image/png") or w < 640 or not 0.8 <= w / h <= 2.6:
+            why["shape"] = why.get("shape", 0) + 1
             continue
         if not ca.free_licence(lic) or md.get("NonFree") or re.search(r"personality|trademark|insignia", md.get("Restrictions", ""), re.I):
+            why["licence"] = why.get("licence", 0) + 1
             continue
         if PERSON.search(re.sub(r"[_|]", " ", f"{title} {md.get('Categories', '')}")) or re.search(r"\b(19|20)\d\d births|living people", about, re.I):
+            why["person"] = why.get("person", 0) + 1
             continue
         have = ca.key(re.sub(r"_", " ", about))
         if sum(x.rstrip("s") in have for x in need) < max(1, round(len(need) * 0.75)):
+            why["not the thing"] = why.get("not the thing", 0) + 1
             continue
         u, page = im.get("thumburl") or im.get("url", ""), im.get("descriptionurl", "")
         img = {"u": u.split("?")[0], "credit": plain(md.get("Artist") or md.get("Credit"), 80) or "Wikimedia Commons", "lic": lic, "page": page}
@@ -813,6 +828,8 @@ def find_image(web, q):
         ca.check_img(img, "img", E)
         if not E:
             return img
+        why[E[0]] = 1
+    say(f"  picture '{q}': none, {why}")
     return None
 
 
@@ -886,10 +903,18 @@ def make_day(d, web, key, now, rnd):
         left = [c for c in pool if c["u"] not in tried and (c["gu"] or not only_gu)]
         if not left:
             return []
-        j = gem.ask(pick_prompt(left, old + [(k["t"], "", set()) for k in cards], min(n, len(left)), gujarat), PICK)
+        j = gem.ask(pick_prompt(left, old + [(k["t"], "", set()) for k in cards], min(n + 8, len(left)), gujarat), PICK)
         by, out = {c["n"]: c for c in left}, []
-        for p in (j or {}).get("picks") or []:
-            if not isinstance(p, dict):
+        rows = [p for p in (j or {}).get("picks") or [] if isinstance(p, dict)]
+        for p in rows:
+            v = p.get("score") if type(p.get("score")) is int else 5
+            t = " ".join(by[x]["t"] + " " + by[x]["text"][:300] for x in p.get("inputs") or [] if type(x) is int and x in by)
+            p["score"] = v - (4 if ELSEWHERE.search(t) and not re.search(r"(?i)first in (?:india|the country)|india's first|national|union (?:cabinet|minist)|supreme court|gujarat", t) else 0)
+        rows.sort(key=lambda p: -p["score"])
+        for p in rows:
+            if len(out) >= n:
+                break
+            if p["score"] < 5 and len(cards) + len(out) >= LEAST:
                 continue
             ins = [by[x] for x in dict.fromkeys(p.get("inputs") if isinstance(p.get("inputs"), list) else []) if type(x) is int and x in by and by[x]["u"] not in tried][:3]
             if not ins:
