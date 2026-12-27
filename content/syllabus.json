@@ -1,0 +1,538 @@
+{
+ "src": "GPSC, Syllabus of Preliminary Examination, Advt. No. 05/2026-27, 16 April 2026",
+ "units": [
+  {
+   "unit": 1,
+   "t": "History and Culture",
+   "lines": [
+    {
+     "id": "1.1",
+     "t": "Indus valley civilisation, Vedic age, Jainism and Buddhism",
+     "ch": [
+      "anc-sources-prehistory",
+      "anc-ivc",
+      "anc-vedic",
+      "anc-jain-buddh"
+     ]
+    },
+    {
+     "id": "1.2",
+     "t": "Contact with Central Asia and its consequences",
+     "ch": [
+      "anc-central-asia",
+      "anc-mahajanapada-relig"
+     ]
+    },
+    {
+     "id": "1.3",
+     "t": "Major dynasties of ancient, medieval and modern India and Gujarat: rulers, administration, social, religious and economic conditions",
+     "ch": [
+      "anc-mahajanapada-relig",
+      "anc-maurya",
+      "anc-post-maurya-sangam",
+      "anc-gupta-harsha",
+      "anc-south-early-med",
+      "anc-society-science",
+      "med-turks-sultanate",
+      "med-sultanate-admin",
+      "med-vijayanagara",
+      "med-mughals",
+      "med-mughal-admin",
+      "med-marathas-regional",
+      "guj-ancient",
+      "guj-maitraka-chavda",
+      "guj-solanki-vaghela",
+      "guj-sultanate-mughal",
+      "guj-maratha-gaekwad-british",
+      "guj-revision"
+     ]
+    },
+    {
+     "id": "1.4",
+     "t": "Bhakti movement and Sufism",
+     "ch": [
+      "med-bhakti-sufi"
+     ]
+    },
+    {
+     "id": "1.5",
+     "t": "Europeans, Company rule, British expansion, 1857 in India and Gujarat, 19th-century reform, freedom movement, revolutionaries in India and abroad",
+     "ch": [
+      "mod-europeans",
+      "mod-british-expansion",
+      "mod-gg-viceroys",
+      "mod-colonial-admin-economy",
+      "mod-1857",
+      "mod-reform",
+      "mod-early-nationalism",
+      "mod-revolutionaries",
+      "mod-gandhian1",
+      "mod-gandhian2",
+      "mod-final-phase",
+      "guj-reform",
+      "guj-tribal-movements",
+      "guj-freedom",
+      "guj-freedom2"
+     ]
+    },
+    {
+     "id": "1.6",
+     "t": "National leaders and their contributions in various fields",
+     "ch": [
+      "mod-leaders",
+      "gk-guj-personalities-awards"
+     ]
+    },
+    {
+     "id": "1.7",
+     "t": "Post-Independence India and Gujarat",
+     "ch": [
+      "pi-post-independence",
+      "pi-wars-emergency",
+      "guj-post-independence"
+     ]
+    },
+    {
+     "id": "1.8",
+     "t": "Cultural heritage of India and Gujarat: art forms, literature, sculpture, architecture, music, dances",
+     "ch": [
+      "cul-painting",
+      "cul-arch-early",
+      "cul-temple-arch",
+      "cul-indo-islamic",
+      "cul-performing",
+      "cul-lang-lit",
+      "cul-guj-architecture",
+      "cul-guj-monuments",
+      "cul-guj-crafts",
+      "cul-guj-folk-fairs"
+     ]
+    },
+    {
+     "id": "1.9",
+     "t": "Saintly tradition of India and Gujarat and its influence",
+     "ch": [
+      "cul-religion-philosophy",
+      "cul-guj-saints",
+      "med-bhakti-sufi"
+     ]
+    },
+    {
+     "id": "1.10",
+     "t": "Life traditions of India and Gujarat: fairs, festivals, food and costumes",
+     "ch": [
+      "cul-heritage-sites-institutions",
+      "cul-guj-fairs-food"
+     ]
+    },
+    {
+     "id": "1.11",
+     "t": "Museums of Gujarat, library activities, Gujarati theatre: plays, songs, theatre groups",
+     "ch": [
+      "cul-guj-institutions-tourism",
+      "cul-guj-folk-fairs"
+     ]
+    },
+    {
+     "id": "1.12",
+     "t": "Life of Adivasi (tribes): festivals, fairs, costumes, rituals",
+     "ch": [
+      "cul-guj-tribal-life"
+     ]
+    },
+    {
+     "id": "1.13",
+     "t": "Gujarati literature: modes, streams, litterateurs, works, organisations; language and dialects",
+     "ch": [
+      "cul-guj-literature",
+      "cul-guj-literature2"
+     ]
+    },
+    {
+     "id": "1.14",
+     "t": "Pilgrimage and tourist places of Gujarat",
+     "ch": [
+      "cul-guj-pilgrimage",
+      "cul-guj-monuments"
+     ]
+    }
+   ]
+  },
+  {
+   "unit": 2,
+   "t": "Constitution, Polity, Social Justice and International Relations",
+   "lines": [
+    {
+     "id": "2.1",
+     "t": "Constitution: origin, features, provisions, amendments, basic structure, federal matters",
+     "ch": [
+      "pol-making",
+      "pol-preamble-features",
+      "pol-fr",
+      "pol-dpsp-fd",
+      "pol-union-exec",
+      "pol-parliament",
+      "pol-federalism",
+      "pol-state-govt",
+      "pol-elections",
+      "pol-amend-emergency",
+      "pol-special-provisions",
+      "pol-social-justice-framework",
+      "pol-governance"
+     ]
+    },
+    {
+     "id": "2.2",
+     "t": "Constitutional authorities; statutory, regulatory and quasi-judicial bodies",
+     "ch": [
+      "pol-const-bodies",
+      "pol-statutory-bodies"
+     ]
+    },
+    {
+     "id": "2.3",
+     "t": "Local self-government institutions",
+     "ch": [
+      "pol-local-govt"
+     ]
+    },
+    {
+     "id": "2.4",
+     "t": "Judiciary: structure, judicial review, PIL, landmark judgments",
+     "ch": [
+      "pol-judiciary"
+     ]
+    },
+    {
+     "id": "2.5",
+     "t": "India's foreign policy, international relations, institutions and organisations",
+     "ch": [
+      "pol-ir-foreign-policy",
+      "pol-ir-orgs"
+     ]
+    },
+    {
+     "id": "2.6",
+     "t": "Important policies and programmes of Central and State Government",
+     "ch": [
+      "pol-schemes-central",
+      "pol-schemes-gujarat",
+      "gk-guj-schemes-policies"
+     ]
+    }
+   ]
+  },
+  {
+   "unit": 3,
+   "t": "Reasoning and Mental Ability",
+   "lines": [
+    {
+     "id": "3.1",
+     "t": "Reasoning and analytical ability",
+     "ch": [
+      "gma-series",
+      "gma-coding-decoding",
+      "gma-relations-direction",
+      "gma-seating-puzzles",
+      "gma-syllogism-venn",
+      "gma-statements"
+     ]
+    },
+    {
+     "id": "3.2",
+     "t": "Decision making and problem solving",
+     "ch": [
+      "gma-decision-making"
+     ]
+    },
+    {
+     "id": "3.3",
+     "t": "General mental ability",
+     "ch": [
+      "gma-clocks-calendars",
+      "gma-cubes-nonverbal"
+     ]
+    },
+    {
+     "id": "3.4",
+     "t": "Basic numerical ability",
+     "ch": [
+      "gma-number-system",
+      "gma-percentage",
+      "gma-ratio-ages",
+      "gma-averages-mixture",
+      "gma-profit-interest",
+      "gma-time-work",
+      "gma-speed-distance",
+      "gma-mensuration",
+      "gma-algebra-probability"
+     ]
+    },
+    {
+     "id": "3.5",
+     "t": "Data interpretation: charts, graphs, tables, data sufficiency",
+     "ch": [
+      "gma-data-interpretation",
+      "gma-data-sufficiency"
+     ]
+    }
+   ]
+  },
+  {
+   "unit": 4,
+   "t": "Economy of India and Gujarat",
+   "lines": [
+    {
+     "id": "4.1",
+     "t": "Basic concepts and notions of economics",
+     "ch": [
+      "eco-basics",
+      "eco-sectors",
+      "eco-inflation"
+     ]
+    },
+    {
+     "id": "4.2",
+     "t": "Economy on the eve of Independence, planning, new economic reforms, NITI Aayog",
+     "ch": [
+      "eco-planning-reforms",
+      "eco-reforms-1991"
+     ]
+    },
+    {
+     "id": "4.3",
+     "t": "Agriculture: crops, irrigation, land reforms, technology, input and output pricing, terms of trade, finance, marketing, warehousing, food security, PDS, Green Revolution, organic farming",
+     "ch": [
+      "eco-agriculture",
+      "eco-food-security",
+      "geo-ind-agri-water"
+     ]
+    },
+    {
+     "id": "4.4",
+     "t": "Industrial policy, PSUs, disinvestment, industrial growth, small-scale sector, productivity, SEZ, foreign investment, competition policy",
+     "ch": [
+      "eco-industry",
+      "eco-msme-investment"
+     ]
+    },
+    {
+     "id": "4.5",
+     "t": "Infrastructure: water supply and sanitation, energy, rural and urban, ports, roads, airports, railways, telecom, social impact assessment",
+     "ch": [
+      "eco-infrastructure"
+     ]
+    },
+    {
+     "id": "4.6",
+     "t": "Population trends, migration, literacy, poverty, inequality, unemployment, rural employment policies, development indicators",
+     "ch": [
+      "eco-poverty-employment",
+      "eco-employment",
+      "eco-hd-indices"
+     ]
+    },
+    {
+     "id": "4.7",
+     "t": "Public finance: tax, expenditure, debt, deficit, subsidies, Centre-State finance, fiscal and monetary policy, GST",
+     "ch": [
+      "eco-public-finance",
+      "eco-tax-gst",
+      "eco-money",
+      "eco-banking",
+      "eco-financial-markets",
+      "eco-survey-latest",
+      "eco-budget-latest"
+     ]
+    },
+    {
+     "id": "4.8",
+     "t": "Foreign trade: trend, composition, direction; balance of payments after reforms",
+     "ch": [
+      "eco-external",
+      "eco-trade"
+     ]
+    },
+    {
+     "id": "4.9",
+     "t": "Economy of Gujarat: education, health, nutrition, agriculture, forests, water, mining, industry, services, infrastructure policy",
+     "ch": [
+      "eco-guj-overview",
+      "eco-guj-agri",
+      "eco-guj-industry",
+      "eco-guj-infra",
+      "eco-guj-social"
+     ]
+    }
+   ]
+  },
+  {
+   "unit": 5,
+   "t": "Geography",
+   "lines": [
+    {
+     "id": "5.1",
+     "t": "General geography: solar system, Earth's motions, time, seasons, interior, landforms, atmosphere, air masses and fronts, climate change, oceans, hydrological disasters, marine and continental resources",
+     "ch": [
+      "geo-earth-solar",
+      "geo-interior-landforms",
+      "geo-landforms-rocks",
+      "geo-atmosphere-climate",
+      "geo-weather-worldclimate",
+      "geo-oceans"
+     ]
+    },
+    {
+     "id": "5.2",
+     "t": "Physical geography of World, India and Gujarat: divisions, earthquakes, landslides, drainage, climate, cyclones, vegetation, parks and sanctuaries, soils, rocks, minerals",
+     "ch": [
+      "geo-world-physical",
+      "geo-ind-physio",
+      "geo-ind-drainage",
+      "geo-ind-climate",
+      "geo-ind-soils-veg",
+      "geo-ind-hazards",
+      "geo-ind-minerals-energy",
+      "geo-guj-physical",
+      "geo-guj-rivers-climate",
+      "geo-guj-soils-forests-pa"
+     ]
+    },
+    {
+     "id": "5.3",
+     "t": "Social geography: distribution, density, growth, sex ratio, literacy, occupation, SC and ST population, ethnic and linguistic groups, urbanisation, migration, metropolitan regions",
+     "ch": [
+      "geo-world-human-economic",
+      "geo-ind-population",
+      "geo-guj-population-agri",
+      "gk-guj-profile",
+      "gk-guj-districts",
+      "gk-guj-regions-cities"
+     ]
+    },
+    {
+     "id": "5.4",
+     "t": "Economic geography: agriculture, industry, services; agro, mineral, forest, fuel and manpower based industries; transport and trade",
+     "ch": [
+      "geo-ind-agri-water",
+      "geo-ind-industry-transport",
+      "geo-guj-human-economic"
+     ]
+    },
+    {
+     "id": "5.5",
+     "t": "Geography in the context of current trends",
+     "ch": [
+      "geo-maps-current"
+     ]
+    }
+   ]
+  },
+  {
+   "unit": 6,
+   "t": "Science and Technology",
+   "lines": [
+    {
+     "id": "6.1",
+     "t": "Nature, scope and daily relevance of S&T; national S&T and innovation policy; institutions; Indian scientists",
+     "ch": [
+      "sci-policy-institutions",
+      "sci-scientists",
+      "sci-motion-gravitation",
+      "sci-light-electricity",
+      "sci-matter-atoms",
+      "sci-metals-carbon",
+      "sci-cell-genetics",
+      "sci-human-physiology",
+      "sci-health-disease"
+     ]
+    },
+    {
+     "id": "6.2",
+     "t": "ICT: daily life, industry, governance, government schemes, netiquettes, cyber security, national cyber crime policy",
+     "ch": [
+      "sci-ict-basics",
+      "sci-ict-egov",
+      "sci-cyber-security"
+     ]
+    },
+    {
+     "id": "6.3",
+     "t": "Space and defence: ISRO, satellite programmes, DRDO, missiles",
+     "ch": [
+      "sci-space-tech",
+      "sci-space-isro",
+      "sci-defence",
+      "sci-defence-platforms"
+     ]
+    },
+    {
+     "id": "6.4",
+     "t": "Energy needs, resources, dependence, energy policy",
+     "ch": [
+      "sci-energy",
+      "sci-energy-policy"
+     ]
+    },
+    {
+     "id": "6.5",
+     "t": "Nuclear policy: power programme, cooperation, NSG, weapons policy, treaties",
+     "ch": [
+      "sci-nuclear"
+     ]
+    },
+    {
+     "id": "6.6",
+     "t": "Environment: laws, treaties, biodiversity, climate change, forest and wildlife, pollution, action plans, disaster management, health and environment",
+     "ch": [
+      "env-ecology",
+      "env-biodiversity",
+      "env-protected-areas-india",
+      "env-gujarat-wildlife",
+      "env-wetlands-ramsar",
+      "env-pollution",
+      "env-climate-change",
+      "env-conventions",
+      "env-laws",
+      "env-dm-framework",
+      "env-hazards",
+      "env-gujarat-disasters"
+     ]
+    },
+    {
+     "id": "6.7",
+     "t": "Biotechnology, nanotechnology and emerging technologies; ethical, social and legal issues",
+     "ch": [
+      "sci-biotech",
+      "sci-nanotech-emerging",
+      "sci-ai-quantum-semicon"
+     ]
+    },
+    {
+     "id": "6.8",
+     "t": "Organisations related to science and technology",
+     "ch": [
+      "sci-policy-institutions",
+      "sci-institutions-gujarat"
+     ]
+    }
+   ]
+  },
+  {
+   "unit": 7,
+   "t": "General Knowledge and Current Events",
+   "lines": [
+    {
+     "id": "7.1",
+     "t": "Current events of regional, national and international importance",
+     "ch": [
+      "sci-current-st",
+      "gk-guj-institutions",
+      "gk-guj-projects",
+      "gk-guj-awards-firsts"
+     ]
+    }
+   ]
+  }
+ ]
+}

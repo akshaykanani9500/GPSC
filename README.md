@@ -1,19 +1,45 @@
-# GPSC Prelims Planner 2027
+# GPSC Prelims Planner
 
-A mobile-first study planner for the **GPSC Class 1-2 Preliminary exam**. It covers 22 Nov 2026 to 1 Jun 2027.
+A study planner for the **GPSC Class 1-2 preliminary exam**, made for phone and tablet. One subject at a time.
 
-**Open it:** https://akshaykanani9500.github.io/GPSC/ (add it to your phone's home screen)
+**Open it:** https://akshaykanani9500.github.io/GPSC/ (Chrome menu, "Add to home screen")
 
-- Day-by-day plan for 192 days. Never more than 6.5 hours a day, with rest days and festival holidays.
-- 191 chapters across 10 subjects. Each chapter lists its free sources: NCERT, GSSTB and official websites, plus a YouTube search.
-- One-tap AI quizzes with Gemini, and a "Copy for Claude" fallback. Questions are allocated by weightage.
-- In-app tests marked the GPSC way (+1 correct, −0.3 wrong). Also PDF tests, a mistake bank, weak-area analysis and a weekly review.
-- Flexible days: move any task to another day, turn any day into a buffer day, pull tomorrow's work into today, and optional extras that never count against you.
-- Answer positions are rebalanced in the app, so AI-made quizzes can't have "always B" or longest-option-wins patterns.
-- Everything is saved on the device in IndexedDB and localStorage, with daily snapshots, backup and restore, and undo.
+- First a checklist of every subject and chapter: tick what is done, the plan is built from the rest.
+- Today: what to study now, with a timer. Watch, read, one-liners, quiz, next chapter.
+- Undone work moves on from today. "Auto adjust" fits the plan to the real speed.
+- "Official GPSC list" shows all lines of the official syllabus with the chapters that cover them.
+- Daily news cards, a week and a month in one lines, a daily quiz.
+- Tests from the built-in question bank: chapter, subject, mixed, mistakes, full mock (200 questions, +1 / -0.3).
+- Works offline. Progress is saved on the device. Optional sync through the student's own private GitHub repo.
+- Optional AI help with the student's own Gemini key. The key stays on the device.
+
+The first version is on the branch `v1-backup`.
 
 ## Files
-- `index.html`, `app.js`: the app (vanilla JS, no build step)
-- `data.js`: generated plan and syllabus (`python3 tools/build_data.py`)
-- `research/`: source research the plan is built from
-- `sw.js`, `manifest.webmanifest`: offline support and home-screen install
+
+| File | Work |
+| --- | --- |
+| `index.html`, `style.css`, `app.js` | frame, look, start |
+| `core.js` | saved state, undo, pages, sheets |
+| `plan.js` | plan engine and Auto adjust, pure functions |
+| `store.js` | state shape, change stamps, merge of two devices |
+| `study.js`, `lists.js` | Today, Plan, Syllabus, Chapter, Recall, checklist, official list |
+| `tests.js`, `results.js` | quiz player, tests, scoring, analysis |
+| `news.js` | current affairs |
+| `recall.js` | which cards are due |
+| `ai.js`, `sync.js`, `assist.js` | Gemini, GitHub sync, their screens, menu |
+| `sw.js` | offline use and updates |
+| `data.js`, `content/` | study data, made by `tools/build_data.py` |
+| `ca/` | news files, made by a daily job |
+
+## Change the study data
+
+    python3 tools/build_data.py <folder with the subject files and syllabus.json>
+
+Without a folder it uses the repo's own `content/`. Run it also after any change of a `.js` or `.css` file: it refreshes the version stamps in `index.html`. It stops if a line of the official syllabus has no chapter.
+
+## Tests
+
+    for t in plan store net recall; do node tools/test_$t.js; done
+
+Fonts: Fira Sans and Bitter, SIL Open Font License (see `fonts/`).
