@@ -1,33 +1,9 @@
 {
- "chemical plant": {
-  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/CWRYBASF.JPG/960px-CWRYBASF.JPG",
-  "credit": "William Grimes at English Wikipedia",
-  "lic": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:CWRYBASF.JPG"
- },
  "dholavira": {
   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Dholavira_gujarat.jpg/960px-Dholavira_gujarat.jpg",
   "credit": "Himalyan",
   "lic": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Dholavira_gujarat.jpg"
- },
- "gas pipeline": {
-  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Gasoducto_junto_a_la_B-145%2C_Chile%2C_2016-02-09%2C_DD_32.JPG/960px-Gasoducto_junto_a_la_B-145%2C_Chile%2C_2016-02-09%2C_DD_32.JPG",
-  "credit": "Diego Delso",
-  "lic": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Gasoducto_junto_a_la_B-145,_Chile,_2016-02-09,_DD_32.JPG"
- },
- "highway road": {
-  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Snowy_road_Sosonka_2013_G1.jpg/960px-Snowy_road_Sosonka_2013_G1.jpg",
-  "credit": "George Chernilevsky",
-  "lic": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Snowy_road_Sosonka_2013_G1.jpg"
- },
- "railway station": {
-  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Railway_station_Kreiensen_1963.JPG/960px-Railway_station_Kreiensen_1963.JPG",
-  "credit": "Michael Gäbler",
-  "lic": "CC BY 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Railway_station_Kreiensen_1963.JPG"
  },
  "solar panel": {
   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Ground_mounted_solar_panels.gk.jpg/960px-Ground_mounted_solar_panels.gk.jpg",

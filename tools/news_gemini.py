@@ -888,7 +888,10 @@ def any_image(pics, i, taken):
     plain = PLAIN.get(i["cat"], [])
     k = sum(map(ord, i["id"])) % len(plain) if plain else 0
     plain = plain[k:] + plain[:k]
-    for x in [i["imgq"], *[q for q in plain if q.lower() in pics.lib], *[q for q in plain if q.lower() not in pics.lib][:1]]:
+    first = i["imgq"]
+    if first and i["reg"] != "World" and first == first.lower():
+        first += " india"  # a road or a station in India, not just anywhere
+    for x in [first, *[q for q in plain if q.lower() in pics.lib], *[q for q in plain if q.lower() not in pics.lib][:1]]:
         im = pics.get(x)
         if im and im["u"] not in taken:
             taken.add(im["u"])
@@ -993,6 +996,10 @@ def make_day(d, web, key, now, rnd):
                     say(f"  {'refused' if turn == 0 else 'dropped'}: {p['in'][0]['t'][:70]} - {'; '.join(E)[:160]}")
                     continue
                 k = c.get("static") if type(c.get("static")) is int else 0
+                if 1 <= k <= len(notes[p["id"]]):  # the fixed fact must share a telling word with the headline or the one-liner
+                    mine = ca.wordset(c["t"] + " " + c["one"])
+                    if not any(len(x) > 3 and x not in COMMON and not x.isdigit() and idf.get(x, 0) >= 3.5 for x in ca.wordset(notes[p["id"]][k - 1]) & mine):
+                        k = 0
                 fx = notes[p["id"]][k - 1] if 1 <= k <= len(notes[p["id"]]) else "Syllabus link: " + SYLLABUS[p["cat"]] + "."
                 src = [{"n": x["src"], "u": x["u"]} for x in p["in"] if x["n"] in c["used"]]
                 cards.append({"id": "", "t": c["t"].strip().rstrip("."), "cat": p["cat"], "reg": p["reg"], "short": " ".join(c["short"].split()), "one": " ".join(c["one"].split()),
