@@ -98,7 +98,7 @@ class Web:
         rq = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
                                     headers={"User-Agent": UA, "Content-Type": "application/json", **headers})
         try:
-            with urllib.request.urlopen(rq, timeout=240) as r:
+            with urllib.request.urlopen(rq, timeout=150) as r:
                 return r.status, r.read()
         except urllib.error.HTTPError as e:
             return e.code, e.read(200_000)
@@ -346,58 +346,75 @@ class Gemini:
     def _bad_key(code, j):
         return code in (401, 403) or bool(re.search(r"API_KEY_INVALID|API key not valid|API key expired", json.dumps(j)))
 
+    def chain(self, lite=False):
+        """Two newest Flash models and two Flash-Lite models, then one more. The model that answered last goes first."""
+        ids = [m for m in rank(self.models(), lite) if m not in self.dead]
+        light = [m for m in ids if "lite" in m]
+        full = [m for m in ids if "lite" not in m]
+        out = light[:2] + full[:2] if lite else full[:2] + light[:2]
+        out += [m for m in ids if m not in out][:1]
+        if not lite and self.used and self.used[-1] in out:
+            out.remove(self.used[-1])
+            out.insert(0, self.used[-1])
+        return out
+
     def ask(self, prompt, schema, lite=False):
-        """The parsed JSON answer, or None when no usable answer came. Tries up to 4 models."""
-        chain = [m for m in rank(self.models(), lite) if m not in self.dead][:4]
+        """The parsed JSON answer, or None when no usable answer came. A busy model is left at once for the next one."""
         plain_json = False
-        for m in chain:
-            tries = 0
-            while tries < 3:
-                if self.calls >= MAX_CALLS:
-                    say("  call limit of this run reached")
-                    return None
-                wait = GAP - (time.monotonic() - self.last)
-                if self.last and wait > 0:
-                    self.web.sleep(wait)
-                self.calls, self.last, tries = self.calls + 1, time.monotonic(), tries + 1
-                conf = {"responseMimeType": "application/json", "temperature": 0.3}
-                if not plain_json:
-                    conf["responseJsonSchema"] = schema
-                body = {"systemInstruction": {"parts": [{"text": SYSTEM}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": conf}
-                try:
-                    code, raw = self.web.post(f"{GEMINI}models/{urllib.parse.quote(m)}:generateContent", body, self._h())
-                except Exception as e:
-                    say(f"  {m}: no answer ({type(e).__name__})")
-                    self.web.sleep(20)
-                    continue
-                j = self._json(raw)
-                if code == 200:
-                    got = self._answer(j)
-                    if got is not None:
-                        self.used.append(m)
-                        return got
-                    say(f"  {m}: answer was not usable JSON")
-                    continue
-                if self._bad_key(code, j):
-                    raise Stop("Google did not accept GEMINI_API_KEY. Make a new key in Google AI Studio and update the repository secret.")
-                det = json.dumps(j)
-                if code == 429:
-                    if re.search(r"per ?day", det, re.I) or '"limit: 0' in det or "limit: 0," in det:
-                        say(f"  {m}: free limit of the day is used up")
+        for rnd in range(4):
+            if rnd:
+                say(f"  all models busy, waiting {30 * rnd} s")
+                self.web.sleep(30 * rnd)
+            for m in self.chain(lite):
+                tries = 0
+                while tries < 2:
+                    if self.calls >= MAX_CALLS:
+                        say("  call limit of this run reached")
+                        return None
+                    wait = GAP - (time.monotonic() - self.last)
+                    if self.last and wait > 0:
+                        self.web.sleep(wait)
+                    self.calls, self.last, tries = self.calls + 1, time.monotonic(), tries + 1
+                    conf = {"responseMimeType": "application/json", "temperature": 0.3}
+                    if not plain_json:
+                        conf["responseJsonSchema"] = schema
+                    body = {"systemInstruction": {"parts": [{"text": SYSTEM}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": conf}
+                    try:
+                        code, raw = self.web.post(f"{GEMINI}models/{urllib.parse.quote(m)}:generateContent", body, self._h())
+                    except Exception as e:
+                        say(f"  {m}: no answer ({type(e).__name__}), next model")
+                        break
+                    took = time.monotonic() - self.last
+                    j = self._json(raw)
+                    if code == 200:
+                        got = self._answer(j)
+                        if got is not None:
+                            say(f"  {m}: answered in {took:.0f} s")
+                            self.used.append(m)
+                            return got
+                        say(f"  {m}: answer was not usable JSON")
+                        continue
+                    if self._bad_key(code, j):
+                        raise Stop("Google did not accept GEMINI_API_KEY. Make a new key in Google AI Studio and update the repository secret.")
+                    det = json.dumps(j)
+                    if code == 429:
+                        if re.search(r"per ?day", det, re.I) or '"limit: 0' in det or "limit: 0," in det:
+                            say(f"  {m}: free limit of the day is used up")
+                            self.dead.add(m)
+                            break
+                        w = re.search(r'"retryDelay":\s*"([\d.]+)s"', det)
+                        w = min(90, float(w[1]) + 2 if w else 30 * tries)
+                        say(f"  {m}: too fast, waiting {w:.0f} s")
+                        self.web.sleep(w)
+                    elif code == 400 and not plain_json:
+                        plain_json = True  # this model does not take the schema field: the prompt describes the shape as well
+                    elif code in (400, 404):
                         self.dead.add(m)
                         break
-                    w = re.search(r'"retryDelay":\s*"([\d.]+)s"', det)
-                    w = min(90, float(w[1]) + 2 if w else 30 * tries)
-                    say(f"  {m}: too fast, waiting {w:.0f} s")
-                    self.web.sleep(w)
-                elif code == 400 and not plain_json:
-                    plain_json = True  # this model does not take the schema field: the prompt describes the shape as well
-                elif code in (400, 404):
-                    self.dead.add(m)
-                    break
-                else:
-                    say(f"  {m}: busy (HTTP {code})")
-                    self.web.sleep(15 * tries)
+                    else:
+                        self.calls, self.last = self.calls - 1, 0  # nothing was written: does not count, no pause needed
+                        say(f"  {m}: busy (HTTP {code}) after {took:.0f} s, next model")
+                        break
         return None
 
     @staticmethod
