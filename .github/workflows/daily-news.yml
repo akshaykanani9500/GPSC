@@ -1,0 +1,50 @@
+# Daily current affairs: Gemini writes, the script checks, this job saves the result in ca/.
+# Needs one repository secret: GEMINI_API_KEY (Settings > Secrets and variables > Actions).
+name: Daily news
+
+on:
+  schedule:
+    - cron: "50 23 * * *" # 05:20 India time
+    - cron: "50 1 * * *" # 07:20 India time: safety run, does nothing when today's file is fine
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Day to write, YYYY-MM-DD (empty = today, at most two days back)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Test only: do everything, save nothing"
+        type: boolean
+        default: false
+
+# No pull_request trigger on purpose: the key must never reach code from outside.
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-news
+  cancel-in-progress: false
+
+jobs:
+  news:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Find, write and check the news
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DAY: ${{ inputs.date }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          args=()
+          if [ -n "$DAY" ]; then args+=("--date=$DAY"); fi
+          if [ "$DRY" = "true" ]; then args+=(--dry-run --force); fi
+          python3 tools/news_gemini.py "${args[@]}"
+      - name: Save to the site
+        if: ${{ !inputs.dry_run }}
+        run: bash tools/push_ca.sh main

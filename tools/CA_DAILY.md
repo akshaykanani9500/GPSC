@@ -1,4 +1,7 @@
-# Daily current affairs - instruction for the morning run
+# Daily current affairs - manual fallback
+
+**Normally nobody needs this file.** Every morning GitHub runs `.github/workflows/daily-news.yml`: `tools/news_gemini.py` lets Gemini pick and write the news, checks it and saves it.
+Use the steps below only to write a day by hand, for example when that job failed or the day is more than two days back. First try the simple way: GitHub > Actions > Daily news > Run workflow.
 
 You are a fresh Claude session with no memory of earlier runs. This file is all you need.
 Your job: write today's current-affairs file for a GPSC Class 1-2 prelims study website, check it, and push it.
@@ -94,14 +97,20 @@ Test for each item: "Can a fair four-option question be made from this, and woul
    "t":"Headline that states the fact, 6-14 words",
    "cat":"Gujarat|Polity|Economy|Schemes|International|Science|Environment|Defence|Sports|Awards|Persons|Culture|Reports",
    "reg":"Gujarat|India|World",
-   "body":["first paragraph","second paragraph"],
-   "facts":["3 to 5 short exam facts"],
+   "short":"the card text, 45-65 words",
+   "one":"one exam-ready line, at most 22 words",
+   "facts":["2 to 4 short exam facts"],
    "static":"the linked point of the static syllabus",
+   "img":null,
+   "imgq":"thing to search a picture of, 1-4 words, or empty",
    "src":[{"n":"PIB","u":"https://..."}]}],
  "quiz":[{"q":"...","o":["","","",""],"a":2,"e":"why, one or two sentences"}]}
 ```
 
-- `body`: **90-150 words** in all, 2 paragraphs. First what happened (who, what, when, where); then why it matters and the background the student needs.
+- `short`: **45-65 words**, all that the student sees on the card: who, what, where, when and why it matters.
+- `one`: **at most 22 words**, complete in itself. The week and month summaries are made from these lines, so put the fact that a question would ask into it.
+- `img`: leave `null`. The daily job looks for a free Wikimedia Commons picture with `imgq` (a building, place, animal or object; never a person, logo or news scene). By hand only a Commons file that you checked: `{"u":"https://upload.wikimedia.org/...","credit":"author","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:..."}`.
+- `body` (optional): a longer text in 2 paragraphs, 90-150 words.
 - Own words, neutral, simple English. **No sentence copied or lightly changed from a source.** No praise, no opinion, no party line. Credit a claim to whoever makes it ("the ministry says").
 - `facts`: exam-ready, each complete in itself (full names, year, number, place).
 - `static`: one or two sentences that tie the news to the syllabus (an Article, an Act, a river, an older scheme).
@@ -116,7 +125,7 @@ Write the file with a small Python script (`json.dump(..., ensure_ascii=False, i
 python3 tools/check_ca.py D        # and each backfilled date
 ```
 
-It checks the rules above and rebuilds `ca/index.json`. Never edit `index.json` by hand. Fix and run again until it prints `OK` and exits 0. Do not loosen the script to make a file pass.
+It checks the rules above and rebuilds `ca/index.json`, `ca/week-*.json` (Monday to Sunday) and `ca/month-*.json` (by category). Never edit these lists by hand. Fix and run again until it prints `OK` and exits 0. Do not loosen the script to make a file pass.
 The script cannot judge truth: read each item once more against its source before you publish.
 
 ## 7. Publish
