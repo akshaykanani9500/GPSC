@@ -465,7 +465,7 @@ def pick_prompt(pool, old, n, gujarat):
             "awards, books, GI tags, heritage, important days; reports and ranks; summits, agreements, military exercises; RBI decisions and main economic data, big projects; "
             "science, space, defence; environment, protected areas, species; winners and hosts of major sports events.\n"
             "LEAVE OUT: posts, plans and local decisions of states other than Gujarat unless they are the first in India or a new national model; unrest, protests and politics inside other countries; "
-            "small tenders, routine reviews without a new decision, consumer tips; crime, accidents, party politics, elections talk, court fights between persons, film gossip, share tips, traffic, weather of one day, routine speeches and visits.\n"
+            "plans that are only likely, expected or not confirmed; workshops and meetings without a result; small tenders, routine reviews without a new decision, consumer tips; crime, accidents, party politics, elections talk, court fights between persons, film gossip, share tips, traffic, weather of one day, routine speeches and visits.\n"
             "Test: can a fair four-option question be made from it, and will the answer still matter in six months?\n"
             "score: 1 to 10, how likely GPSC asks it. 9-10: national or Gujarat scheme, law, mission, first in India, high appointment, major award, index rank. 5-6: useful. 1-4: local, routine or soon forgotten. Be strict.\n"
             f"At least {gujarat} items must be about the state of Gujarat (reg Gujarat). 1 to 3 items about other countries or world bodies (reg World). The rest reg India. "
@@ -488,7 +488,7 @@ def card_prompt(batch, notes_for, day, faults=None):
            "- static: the number of the fixed fact that fits this news best. It must be about the same scheme, body, place or topic; otherwise 0.\n"
            "- imgq: 1 to 3 simple English words for a picture of a thing that suits the news, common enough to have many free photos: for example submarine, gas pipeline, wind turbine, railway station, Dholavira. "
            "Never a person, logo, flag, event or news scene. Empty text when nothing fits.\n"
-           "Say exactly whether something is proposed, approved, launched or completed. Write a date as in the text; 'today' is wrong in a card. "
+           "Write numbers in digits (Rs 3,030 crore, not in words). Say exactly whether something is proposed, approved, launched or completed. Write a date as in the text; 'today' is wrong in a card. "
            "Every number and every name in a card must stand in the texts of that item. Do not count or calculate. Keep short forms as they are when the text does not explain them.\n"
            'Shape: {"cards":[{"item":1,"t":"","short":"","one":"","facts":["",""],"used":[12],"static":0,"imgq":""}]}']
     for p in batch:
