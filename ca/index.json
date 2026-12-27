@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-27T09:27:04Z",
+ "updated": "2026-12-27T19:12:15Z",
  "days": [
+  {
+   "d": "2026-12-28",
+   "n": 12,
+   "heads": [
+    "Prime Minister Narendra Modi mentioned Dholavira during Mann Ki Baat broadcast",
+    "Proposals received for three dedicated chemical parks under BHAVYA Rasayan Scheme",
+    "Union Home Minister Amit Shah launched development works in Sanand Assembly constituency"
+   ]
+  },
   {
    "d": "2026-12-27",
    "n": 12,
@@ -31,6 +40,12 @@
  ],
  "weeks": [
   {
+   "w": "2026-W53",
+   "from": "2026-12-28",
+   "to": "2027-01-03",
+   "n": 12
+  },
+  {
    "w": "2026-W52",
    "from": "2026-12-21",
    "to": "2026-12-27",
@@ -40,7 +55,7 @@
  "months": [
   {
    "m": "2026-12",
-   "n": 36
+   "n": 48
   }
  ]
 }
