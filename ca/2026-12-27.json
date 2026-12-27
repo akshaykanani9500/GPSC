@@ -1,0 +1,409 @@
+{
+ "d": "2026-12-27",
+ "items": [
+  {
+   "id": "2026-12-27-1",
+   "t": "Government opens consultation paper on online safety and digital arrest fraud",
+   "cat": "Polity",
+   "reg": "India",
+   "body": [
+    "The Ministry of Electronics and IT wants public views on how to keep citizens safe online. Its Consultation Paper on Online Safety of Citizens came out on 24 December 2026 and is open for comments until 31 January 2027. In a note of 27 December the ministry gave the scale of the problem: over 66 lakh complaints and losses of about Rs 55,000 crore in five years.",
+    "A main worry is \"digital arrest\", where cheats pose as police or judges on a video call and demand money. The ministry reminds people that no law in India provides for such an arrest. The paper proposes quick removal of deepfakes and private images shared without consent, and labels on content made by AI. These are proposals and not yet rules. Money fraud can be reported on helpline 1930."
+   ],
+   "facts": [
+    "Comments open until 31 January 2027",
+    "1930: helpline for online financial fraud",
+    "Portal for any cybercrime: cybercrime.gov.in",
+    "'Digital arrest' has no place in Indian law"
+   ],
+   "static": "I4C (Indian Cyber Crime Coordination Centre) works under the Home Ministry. The IT Act dates from 2000; the Digital Personal Data Protection Act from 2023.",
+   "src": [
+    {
+     "n": "PIB",
+     "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355644"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-2",
+   "t": "Ahmedabad's plans for 2029 police games, 2030 CWG and 2036 Olympic bid reviewed",
+   "cat": "Sports",
+   "reg": "Gujarat",
+   "body": [
+    "Three large sports events were on the table at a meeting in Ahmedabad on 26 December 2026. Union Home Minister Amit Shah and Gujarat Deputy Chief Minister Harsh Sanghavi reviewed the World Police and Fire Games of 2029, the Commonwealth Games of 2030 and the bid for the Olympic and Paralympic Games of 2036. They looked at stadiums, readiness and coordination between agencies.",
+    "Their status differs, and that is easy to mix up. Ahmedabad already has the first two. For 2036 it is only India's proposed host: the International Olympic Committee has not chosen a city and other countries are in the race. The Indian Olympic Association presented its plan to the IOC's Future Host Commission in November 2026. India last held the Commonwealth Games in Delhi in 2010."
+   ],
+   "facts": [
+    "World Police and Fire Games 2029: Ahmedabad",
+    "Commonwealth Games 2030: Ahmedabad",
+    "Olympics 2036: Ahmedabad is a candidate, not yet the host",
+    "India's earlier Commonwealth Games: Delhi, 2010"
+   ],
+   "static": "The first Commonwealth Games (then British Empire Games) were held at Hamilton, Canada, in 1930, so 2030 is the centenary edition.",
+   "src": [
+    {
+     "n": "The Hans India",
+     "u": "https://www.thehansindia.com/news/national/gujarat-hm-amit-shah-chairs-meeting-to-review-preparations-for-three-major-sporting-events-1156128"
+    },
+    {
+     "n": "Free Press Journal",
+     "u": "https://www.freepressjournal.in/india/gujarat-hm-amit-shah-chairs-review-meeting-in-ahmedabad-to-assess-preparations-for-2030-commonwealth-games-and-2036-olympic-bid-video"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-3",
+   "t": "World Bank brief: extreme poverty in India down to 2.6%",
+   "cat": "Reports",
+   "reg": "India",
+   "body": [
+    "India's extreme poverty rate has fallen from 27.1% to 2.6%, going by the World Bank's Poverty and Equity Brief of October 2026. This uses the line of 3 dollars a day. At the higher line of 4.20 dollars, meant for lower-middle-income countries, the rate dropped from 57.7% in 2011 to 16.1% in 2023. Rural poverty at that line fell from 64.9% to 19.3%.",
+    "The figures were highlighted at a programme of the Panchayati Raj Ministry and the Fisheries Department in New Delhi on 26 December 2026. The government puts the number of people who left poverty at nearly 50 crore. The rates depend on the line chosen, so always note the dollar value with the percentage. India also has its own Multidimensional Poverty Index, which counts health, education and living standards in place of income."
+   ],
+   "facts": [
+    "Source: World Bank Poverty and Equity Brief, October 2026",
+    "At 3 dollars a day: 27.1% to 2.6%",
+    "At 4.20 dollars a day: 57.7% (2011) to 16.1% (2023)",
+    "Government's figure: nearly 50 crore people moved out of poverty"
+   ],
+   "static": "Poverty line committees in India: Lakdawala (1993), Tendulkar (2009) and Rangarajan (2014). NITI Aayog brings out the national MPI.",
+   "src": [
+    {
+     "n": "PIB",
+     "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355527"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-4",
+   "t": "India's Ramsar sites reach 103; Banni named as next possible cheetah home",
+   "cat": "Environment",
+   "reg": "Gujarat",
+   "body": [
+    "India added seven Ramsar wetlands in 2026 and now has 103, the most in Asia and the third highest in the world. This is from the year-end review of the Environment Ministry issued on 24 December 2026. In 2014 the count was 26. The country also has 58 tiger reserves spread over about 85,000 square kilometres.",
+    "Two points concern Gujarat. The Banni grassland of Kutch is named as the next possible site for cheetahs, whose number in India stands at 63, with 44 born here. Nine animals were flown in from Botswana in February 2026. Gujarat and Sikkim are also part of the All India Tiger Estimation for the first time; it is the sixth round and is still going on."
+   ],
+   "facts": [
+    "Ramsar sites: 103 (7 added in 2026)",
+    "Tiger reserves: 58",
+    "Cheetahs in India: 63, of which 44 were born in the country",
+    "Banni grassland, Kutch: next possible cheetah site"
+   ],
+   "static": "The Ramsar Convention was signed in Iran in 1971; World Wetlands Day is 2 February. Nal Sarovar was Gujarat's first Ramsar site (2012).",
+   "src": [
+    {
+     "n": "PIB",
+     "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354870"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-5",
+   "t": "Mann Ki Baat: Sarnath is India's 45th World Heritage Site",
+   "cat": "Culture",
+   "reg": "India",
+   "body": [
+    "In the 141st episode of Mann Ki Baat, on 27 December 2026, Prime Minister Narendra Modi looked back at the year. Sarnath joined the UNESCO World Heritage List in 2026 and took India's total to 45. He recalled earlier entries too, among them Dholavira in Gujarat, the Moidams of Assam and the Maratha forts. India also now has 100 chess Grandmasters.",
+    "Other facts can be asked as direct questions. India sells more dried chillies abroad than any other country, with about 44% of world exports in 2024. The talk named several regional types, such as Byadgi of Karnataka and Bhut Jolokia of the North East. Braille codes exist for 13 Indian languages, and World Braille Day falls on 4 January. The Kumbh at Haridwar begins on Makar Sankranti in January 2027."
+   ],
+   "facts": [
+    "Sarnath: added to the World Heritage List in 2026; India's total is 45",
+    "India's share of world dried chilli exports: about 44% (2024)",
+    "World Braille Day: 4 January",
+    "Chess Grandmasters in India: 100"
+   ],
+   "static": "At Sarnath the Buddha gave his first sermon (Dharmachakra Pravartana). The Lion Capital of Ashoka found there is the State Emblem.",
+   "src": [
+    {
+     "n": "PIB",
+     "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355621"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-6",
+   "t": "One Nation, One Time: rules make Indian Standard Time the legal reference",
+   "cat": "Science",
+   "reg": "India",
+   "body": [
+    "India is getting a legal rule on time itself. A Consumer Affairs release of 27 December 2026 describes the Legal Metrology (Indian Standard Time) Rules, 2026, published in the Gazette on 29 August and effective 180 days later. Five centres with atomic clocks will give the time: Ahmedabad, Bengaluru, Bhubaneswar, Faridabad and Guwahati. CSIR-National Physical Laboratory and ISRO are partners.",
+    "Exact common time matters for share trading, power grids, telecom and banking, where records of different systems must match. The rules also allow time signals from NavIC, India's own navigation satellites. The same release lists changes under the Jan Vishwas laws. A first-time offender under many legal metrology provisions now gets an improvement notice before any other action, and jail applies only from the third offence in some sections."
+   ],
+   "facts": [
+    "Legal Metrology (Indian Standard Time) Rules, 2026",
+    "Five time centres, one of them in Ahmedabad",
+    "Partners: CSIR-NPL and ISRO",
+    "NavIC is accepted as a source of time"
+   ],
+   "static": "IST is UTC + 5:30, based on the 82.5 degree East meridian near Mirzapur. The Legal Metrology Act was passed in 2009.",
+   "src": [
+    {
+     "n": "PIB",
+     "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355636"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-7",
+   "t": "Mumbai-Ahmedabad bullet train 64% done; Surat-Bilimora trials by June 2027",
+   "cat": "Economy",
+   "reg": "Gujarat",
+   "body": [
+    "Work on India's first high-speed rail line has reached about 64%. The Railways' year-end review of 26 December 2026 says the 508 km Mumbai-Ahmedabad project now has all its land. Power is live on the first 50 km, between Surat and Bilimora in south Gujarat, and test runs there are expected by June 2027. The first B-28 train is planned for the end of 2027.",
+    "The review has other figures worth noting. Indian Railways carried 1,670 million tonnes of goods in 2025-26, the second highest of any railway in the world. The train protection system Kavach covers 4,309 route kilometres. A hydrogen train began running on the 89 km Jind-Sonipat line in Haryana in July 2026. At Dahod in Gujarat, 88 electric freight locomotives of the D-9 type have been made with Siemens."
+   ],
+   "facts": [
+    "Bullet train corridor: 508 km, Mumbai to Ahmedabad",
+    "First stretch to be tested: Surat-Bilimora (50 km)",
+    "Kavach: 4,309 route km so far",
+    "Dahod plant: D-9 electric locomotives with Siemens"
+   ],
+   "static": "The bullet train uses Japanese Shinkansen technology with a JICA loan. Gati Shakti Vishwavidyalaya, for transport studies, is at Vadodara.",
+   "src": [
+    {
+     "n": "PIB",
+     "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355519"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-8",
+   "t": "Four Vedas published in Gujarati in 12 volumes",
+   "cat": "Culture",
+   "reg": "Gujarat",
+   "body": [
+    "Readers of Gujarati can now study all four Vedas in their own language. A 12-volume translation with commentary was released in Gandhinagar on 26 December 2026 by Union Home Minister Amit Shah. The occasion was the Chaturved Yuva Conclave of the Gujarat Sanskrit Sahitya Akademi. Vishnudev Sankadeshwar Pandit is the scholar behind the work, which took him many years. A book on the sixteen samskaras came out at the same event.",
+    "Chief Minister Bhupendra Patel also spoke there. The report says Rs 10 crore has been set aside for Sanskrit schools. The Akademi gives awards such as the Sahitya Gaurav (Rs 2 lakh) and the Yuva Gaurav (Rs 1 lakh). For the exam, link this news with the content of each Veda, a topic that is asked often in the culture section."
+   ],
+   "facts": [
+    "12 volumes covering all four Vedas in Gujarati",
+    "Scholar: Vishnudev Sankadeshwar Pandit",
+    "Event: Chaturved Yuva Conclave, Gandhinagar, 26 December 2026",
+    "Organiser: Gujarat Sanskrit Sahitya Akademi"
+   ],
+   "static": "Rigveda: hymns; Yajurveda: sacrificial formulas; Samaveda: chants, linked with music; Atharvaveda: charms and healing.",
+   "src": [
+    {
+     "n": "DD India (IANS)",
+     "u": "https://ddindia.co.in/2026/12/hm-amit-shah-releases-12-volume-gujarati-translation-of-four-vedas-at-chaturved-yuva-conclave/"
+    },
+    {
+     "n": "Asianet Newsable (ANI)",
+     "u": "https://newsable.asianetnews.com/india/amit-shah-inaugurates-panchayat-bhawan-and-addresses-veda-conclave-articleshow-fglxg61"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-9",
+   "t": "Mines Ministry review: 204 blocks auctioned in 2026, 30 of critical minerals",
+   "cat": "Economy",
+   "reg": "India",
+   "body": [
+    "India auctioned 204 mineral blocks in 2026, and 30 of them hold critical minerals. The Ministry of Mines gave the numbers in its year-end review on 27 December 2026. Since auctions replaced direct allotment in 2015, 675 blocks have been sold in this way. Parliament also passed a new amendment to the main mining law during the year, dealing with state levies on mineral rights.",
+    "Critical minerals such as lithium, cobalt and rare earths go into batteries, magnets and electronics, and India imports much of what it needs. The National Critical Mineral Mission, cleared in January 2025 with Rs 16,300 crore, tries to reduce this dependence. In November 2026 a further Rs 2,814 crore was approved to help set up processing units. Gujarat is one of four states where a processing park is proposed."
+   ],
+   "facts": [
+    "Blocks auctioned in 2026: 204, including 30 of critical minerals",
+    "National Critical Mineral Mission: January 2025, Rs 16,300 crore",
+    "Processing scheme approved in November 2026: Rs 2,814 crore",
+    "Processing parks proposed: Gujarat, Maharashtra, Andhra Pradesh, Odisha"
+   ],
+   "static": "The main law is the Mines and Minerals (Development and Regulation) Act, 1957. District Mineral Foundations came with its 2015 amendment.",
+   "src": [
+    {
+     "n": "PIB",
+     "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355634"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-10",
+   "t": "Vice-President opens Dweepotsav 2026 in Sri Vijaya Puram",
+   "cat": "Culture",
+   "reg": "India",
+   "body": [
+    "A five-day island tourism festival, Dweepotsav 2026, has begun at Sri Vijaya Puram in the Andaman and Nicobar Islands. Vice-President C. P. Radhakrishnan opened it, as per a release of 27 December 2026. The island administration organises the event. About 2.6 lakh tourists came to the islands in 2013; by 2025 the number was over 8 lakh.",
+    "Sri Vijaya Puram is the new name of Port Blair. Netaji Subhas Chandra Bose raised the national flag there in 1943, and freedom fighters were locked up in its Cellular Jail under British rule. The release also mentions Sagarmala 2.0, with 18 projects for the Andaman and Nicobar Islands and Lakshadweep worth over Rs 8,800 crore between 2026 and 2036. New bridges at the Middle Strait and Humphrey Strait will improve road travel."
+   ],
+   "facts": [
+    "Dweepotsav: tourism festival of the Andaman and Nicobar Islands",
+    "Sri Vijaya Puram: earlier Port Blair",
+    "Netaji hoisted the flag there in 1943",
+    "21 islands carry the names of Param Vir Chakra winners"
+   ],
+   "static": "Ross, Neil and Havelock Islands are now Netaji Subhas Chandra Bose Dweep, Shaheed Dweep and Swaraj Dweep. Ten Degree Channel separates Andaman from Nicobar.",
+   "src": [
+    {
+     "n": "PIB",
+     "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355638"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-11",
+   "t": "Bangladesh signs deal with China for J-10CE fighter jets",
+   "cat": "Defence",
+   "reg": "World",
+   "body": [
+    "Bangladesh has turned to China for new fighter aircraft. Its Air Force signed a contract in Dhaka on 24 December 2026 with CATIC, a Chinese state company that exports aircraft. Media reports speak of 20 J-10CE multirole jets for about 2.3 billion dollars. The Bangladesh Defence Ministry has not given the number or the price, so treat both as estimates.",
+    "The J-10CE is the export version of a single-engine jet made at Chengdu. Pakistan already flies it. The deal deepens China's defence ties in India's neighbourhood, where it is a leading supplier of arms to both countries. For India, the eastern border and the narrow Siliguri Corridor, which links the North East with the rest of the country, give the news added importance."
+   ],
+   "facts": [
+    "Aircraft: J-10CE, made in Chengdu, China",
+    "Signed in Dhaka on 24 December 2026",
+    "Seller: CATIC, a Chinese state company",
+    "Reported size: 20 jets, about 2.3 billion dollars (not official)"
+   ],
+   "static": "India and Bangladesh share a land border of about 4,096 km, India's longest with any neighbour.",
+   "src": [
+    {
+     "n": "Quwa",
+     "u": "https://quwa.org/bangladesh-defence-news/bangladesh-signs-deal-with-china-for-20-j-10ce-fighters/"
+    },
+    {
+     "n": "The Express Tribune",
+     "u": "https://tribune.com.pk/story/2647262/bangladesh-signs-deal-to-buy-20-chinese-j-10ce-fighter-jets"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-12",
+   "t": "Karnataka is first state to set up a Directorate of Consumer Affairs",
+   "cat": "Polity",
+   "reg": "India",
+   "body": [
+    "Karnataka has opened a separate Directorate of Consumer Affairs, the first by any state. It was launched in Bengaluru on 24 December 2026, National Consumer Day, when the Consumer Protection Act of 1986 completed 40 years. The office will look for unfair practices on its own and not wait for complaints. The state had 76,867 complaints on the national helpline in 2023-24.",
+    "Six areas come first: misleading advertisements and paid influencers, service charges in hotels, dark patterns on websites, greenwashing, coaching centre advertisements, and illegal online sale of radio equipment. Dark patterns are designs that trick a user, such as a false countdown clock or an item added to the cart without asking. A State Consumer Protection Council, headed by minister Rizwan Arshad, was formed at the same time."
+   ],
+   "facts": [
+    "First state with a Directorate of Consumer Affairs: Karnataka",
+    "National Consumer Day: 24 December",
+    "Consumer Protection Act: 1986, replaced by the 2019 Act",
+    "Dark patterns: website designs that mislead users"
+   ],
+   "static": "The Central Consumer Protection Authority (CCPA) was set up under the 2019 Act. World Consumer Rights Day is 15 March.",
+   "src": [
+    {
+     "n": "The News Minute",
+     "u": "https://www.thenewsminute.com/karnataka/karnataka-becomes-first-state-to-set-up-directorate-of-consumer-affairs"
+    },
+    {
+     "n": "Deccan Herald",
+     "u": "https://www.deccanherald.com/india/karnataka/karnataka-sets-up-indias-first-consumer-affairs-directorate-to-crack-down-on-unfair-trade-practices-4266956"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which helpline number is meant for reporting online financial fraud in India?",
+   "o": [
+    "1098",
+    "181",
+    "1930",
+    "14567"
+   ],
+   "a": 2,
+   "e": "1930 is for online financial fraud; 1098 is for children, 181 for women and 14567 for senior citizens."
+  },
+  {
+   "q": "Consider these statements about Ahmedabad:\n1. It will host the 2030 Commonwealth Games.\n2. It has been chosen by the IOC to host the 2036 Olympics.\n3. It is to host the 2029 World Police and Fire Games.\nWhich are correct?",
+   "o": [
+    "1 and 2 only",
+    "1 and 3 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 1,
+   "e": "The 2036 Olympics are still a bid; the IOC has not chosen the host."
+  },
+  {
+   "q": "According to the Environment Ministry's 2026 review, how many Ramsar sites does India have?",
+   "o": [
+    "103",
+    "98",
+    "91",
+    "85"
+   ],
+   "a": 0,
+   "e": "Seven sites were added in 2026, taking the total to 103."
+  },
+  {
+   "q": "Which site became India's 45th UNESCO World Heritage Site in 2026?",
+   "o": [
+    "Dholavira",
+    "Moidams",
+    "Lothal",
+    "Sarnath"
+   ],
+   "a": 3,
+   "e": "Sarnath was added in 2026. Dholavira and the Moidams were added earlier; Lothal is not on the list."
+  },
+  {
+   "q": "Which place in Gujarat has been named as the next possible site for cheetahs?",
+   "o": [
+    "Velavadar",
+    "Banni grassland",
+    "Barda sanctuary",
+    "Ratanmahal"
+   ],
+   "a": 1,
+   "e": "The Environment Ministry's review names the Banni grassland of Kutch."
+  },
+  {
+   "q": "Which stretch of the Mumbai-Ahmedabad high-speed line is expected to see the first track trials by June 2027?",
+   "o": [
+    "Surat to Bilimora",
+    "Vadodara to Anand",
+    "Vapi to Bilimora",
+    "Bharuch to Vadodara"
+   ],
+   "a": 0,
+   "e": "Power is live on the 50 km Surat-Bilimora section."
+  },
+  {
+   "q": "Which Indian city has one of the five atomic clock centres for Indian Standard Time?",
+   "o": [
+    "Jaipur",
+    "Lucknow",
+    "Ahmedabad",
+    "Bhopal"
+   ],
+   "a": 2,
+   "e": "The five are Ahmedabad, Bengaluru, Bhubaneswar, Faridabad and Guwahati."
+  },
+  {
+   "q": "In the World Bank brief of October 2026, India's extreme poverty rate of 2.6% is measured at which daily line?",
+   "o": [
+    "1.90 dollars",
+    "2.15 dollars",
+    "4.20 dollars",
+    "3.00 dollars"
+   ],
+   "a": 3,
+   "e": "Extreme poverty uses 3 dollars a day; 4.20 dollars is the line for lower-middle-income countries."
+  },
+  {
+   "q": "Dweepotsav 2026 was opened by the Vice-President at Sri Vijaya Puram. What was this city earlier called?",
+   "o": [
+    "Kavaratti",
+    "Port Blair",
+    "Car Nicobar",
+    "Silvassa"
+   ],
+   "a": 1,
+   "e": "Port Blair was renamed Sri Vijaya Puram."
+  },
+  {
+   "q": "Assertion (A): Karnataka set up a Directorate of Consumer Affairs in December 2026.\nReason (R): No other Indian state had such a directorate till then.",
+   "o": [
+    "A and R are both true",
+    "A is true but R is false",
+    "A is false but R is true",
+    "A and R are both false"
+   ],
+   "a": 0,
+   "e": "Karnataka is reported as the first state with a dedicated Directorate of Consumer Affairs, so both are true."
+  }
+ ]
+}
