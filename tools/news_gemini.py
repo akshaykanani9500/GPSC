@@ -346,19 +346,19 @@ class Gemini:
     def _bad_key(code, j):
         return code in (401, 403) or bool(re.search(r"API_KEY_INVALID|API key not valid|API key expired", json.dumps(j)))
 
-    def chain(self, lite=False):
-        """Two newest Flash models and two Flash-Lite models, then one more. The model that answered last goes first."""
+    def chain(self, lite=True):
+        """The small new models (Flash-Lite) first, as the student asked: quick and with the larger free limit. Then the newest Flash models."""
         ids = [m for m in rank(self.models(), lite) if m not in self.dead]
         light = [m for m in ids if "lite" in m]
         full = [m for m in ids if "lite" not in m]
         out = light[:2] + full[:2] if lite else full[:2] + light[:2]
         out += [m for m in ids if m not in out][:1]
-        if not lite and self.used and self.used[-1] in out:
+        if self.used and self.used[-1] in out:
             out.remove(self.used[-1])
             out.insert(0, self.used[-1])
         return out
 
-    def ask(self, prompt, schema, lite=False):
+    def ask(self, prompt, schema, lite=True):
         """The parsed JSON answer, or None when no usable answer came. A busy model is left at once for the next one."""
         plain_json = False
         for rnd in range(4):

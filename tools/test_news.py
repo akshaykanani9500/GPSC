@@ -163,7 +163,7 @@ class News(unittest.TestCase):
         self.assertGreaterEqual(w.slept, ng.GAP * (len(w.asked) - 1) - 1)
         self.assertTrue(all(h["x-goog-api-key"] == KEY for h in w.headers))
         self.assertFalse([u for u in w.urls if KEY in u])
-        self.assertTrue(w.asked[0][0] == "gemini-3.8-flash" and w.asked[-1][0] == "gemini-3.5-flash-lite")
+        self.assertTrue(all(a[0] == "gemini-3.5-flash-lite" for a in w.asked))
         idx = json.loads((self.tmp / "index.json").read_text())
         self.assertEqual((idx["weeks"][0]["w"], idx["months"][0]["m"], idx["days"][0]["n"]), ("2027-W01", "2027-01", 12))
         (self.tmp / "status.json").write_text(json.dumps({"ran": f"{D}T05:24:00+05:30", "latest": D}, indent=1))
@@ -228,7 +228,7 @@ class News(unittest.TestCase):
         w = Fake(plan=[DAY])
         code, out = self.go(w, "--force")
         self.assertEqual(code, 0)
-        self.assertEqual([m for m, _ in w.asked[:2]], ["gemini-3.8-flash", "gemini-3.5-flash-lite"])
+        self.assertEqual([m for m, _ in w.asked[:2]], ["gemini-3.5-flash-lite", "gemini-3.8-flash"])
         self.assertNotIn("gemini-3.8-flash", [m for m, _ in w.asked[1:]])
 
     def test_busy_and_schema_refused(self):
