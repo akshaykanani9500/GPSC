@@ -188,6 +188,8 @@ def read_feed(name, url, kind, official, raw):
 
     def add(t, u, w, text, cats=""):
         t, u = plain(t, 250), html.unescape(str(u or "")).strip()
+        if len(re.findall(r"[^\W\d_a-zA-Z]", t)) > len(t) * 0.3:
+            return  # a Hindi or Gujarati copy of a release that also comes in English
         if t and re.match(r"https?://[^/\s]+/\S+$", u):
             out.append({"src": name, "t": t, "u": u, "w": w, "text": text, "official": official, "gu": bool(GUJ.search(f"{t} {text} {cats}"))})
 
@@ -764,7 +766,7 @@ def fixed_facts():
 def near_facts(text, pool, idf, n=6):
     w = ca.wordset(text)
     sc = sorted(((sum(idf[x] for x in ca.wordset(s) & w if len(x) > 2), s) for s in pool), reverse=True)[:n]
-    return [s for v, s in sc if v >= 6]
+    return [s for v, s in sc if v >= 9 and sum(idf[x] >= 3 for x in ca.wordset(s) & w if len(x) > 3) >= 2]
 
 
 def idf_of(pool):
@@ -786,6 +788,10 @@ PERSON = re.compile(r"\b(portrait|minister|president|politician|chairman|actor|a
                     r"selfie|crowd|speech|meeting|ceremony|logo|coat of arms|emblem|seal of|flag of|signature|poster|screenshot|stamp|banknote|book cover)\b", re.I)
 
 
+class Busy(Exception):
+    pass
+
+
 def find_image(web, q):
     """A free Commons photo that clearly shows the thing asked for, or None."""
     q = re.sub(r"[^\w\s-]", " ", str(q or "")).strip()
@@ -798,8 +804,11 @@ def find_image(web, q):
     code, raw = web.get(COMMONS + "?" + urllib.parse.urlencode(arg), {"Accept": "application/json"})
     if code != 200:
         say(f"  picture '{q}': Commons HTTP {code}")
-        return None
+        raise Busy()
     got = json.loads(raw)
+    if "busy" in str((got.get("error") or {}).get("code")):
+        say(f"  picture '{q}': Commons search is busy")
+        raise Busy()
     pages = (got.get("query") or {}).get("pages") or []
     why = {} if pages else {"nothing came: " + json.dumps(got)[:120]: 1}
     for pg in sorted(pages, key=lambda x: x.get("index", 99)):
@@ -840,36 +849,66 @@ PLAIN = {"Gujarat": ["Rann of Kutch", "Sabarmati riverfront", "Gir forest", "Ran
          "Culture": ["Indian temple", "Indian handicraft", "stepwell"], "Sports": ["cricket stadium", "running track", "hockey stick"]}
 
 
-def any_image(web, i, taken):
-    """The phrase of the card, then its last word, then a plain picture for the category. Never the same picture twice in a day."""
-    q = i["imgq"]
+class Pictures:
+    """Pictures found once are kept in ca/pics.json and used again, so that Commons is asked only a few times a day, slowly."""
+    LIMIT, PAUSE = 14, 5
+
+    def __init__(self, web):
+        self.web, self.n, self.busy, self.new = web, 0, 0, False
+        try:
+            self.lib = json.loads((ca.CA / "pics.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            self.lib = {}
+
+    def get(self, q):
+        q = " ".join(str(q or "").lower().split())
+        if not q or q in self.lib:
+            return self.lib.get(q)
+        if self.n >= self.LIMIT or self.busy >= 3:
+            return None
+        self.n += 1
+        self.web.sleep(self.PAUSE)
+        try:
+            im = find_image(self.web, q)
+        except Busy:
+            self.busy += 1
+            self.web.sleep(20)
+            return None
+        if im:
+            self.lib[q], self.new = im, True
+        return im
+
+    def save(self):
+        if self.new:
+            ca.write("pics.json", dict(sorted(self.lib.items())))
+
+
+def any_image(pics, i, taken):
+    """The phrase of the card, then a plain picture for the category, first one that is already in the library. Never the same picture twice in a day."""
     plain = PLAIN.get(i["cat"], [])
     k = sum(map(ord, i["id"])) % len(plain) if plain else 0
-    for x in dict.fromkeys([q, q.split()[-1] if len(q.split()) > 1 else "", *(plain[k:] + plain[:k])[:3]]):
-        im = find_image(web, x) if x else None
+    plain = plain[k:] + plain[:k]
+    for x in [i["imgq"], *[q for q in plain if q.lower() in pics.lib], *[q for q in plain if q.lower() not in pics.lib][:1]]:
+        im = pics.get(x)
         if im and im["u"] not in taken:
             taken.add(im["u"])
             return im
-        web.sleep(0.5)
     return None
 
 
-def add_images(web, x, d):
-    """Looks once for each item that has a search phrase but no picture. imgq is emptied when nothing was found, so that it is not asked daily."""
+def add_images(pics, x, d):
+    """Looks for a picture for each item that has none yet. The search phrase stays, so that a later run can try again."""
     found, tried, taken = 0, 0, {i["img"]["u"] for i in x["items"] if i.get("img")}
     for i in x["items"]:
         if i.get("img") or not i.get("imgq"):
             continue
         tried += 1
         try:
-            i["img"] = any_image(web, i, taken)
+            i["img"] = any_image(pics, i, taken)
         except Exception as e:
             say(f"  pictures: Commons not reachable ({type(e).__name__}), trying again next run")
             break
-        if not i["img"]:
-            i["imgq"] = ""
         found += bool(i["img"])
-        web.sleep(1)
     if tried:
         say(f"{d}: {found} picture(s) found for {tried} item(s)")
     return tried
@@ -1027,7 +1066,7 @@ def run(argv, web=None, key=None, now=None, rnd=None):
     now = min(now, dt.datetime.combine(day, dt.time(23, 59), IST))
     ca.CA.mkdir(exist_ok=True)
     try:
-        new = None
+        new, pics = None, Pictures(web)
         E, x = ca.check(d)
         if E or a.force:
             if (ca.CA / f"{d}.json").exists() and E:
@@ -1038,7 +1077,7 @@ def run(argv, web=None, key=None, now=None, rnd=None):
             if not key:
                 raise Stop("GEMINI_API_KEY is missing. On GitHub: Settings > Secrets and variables > Actions > New repository secret, name GEMINI_API_KEY.")
             new = x = make_day(d, web, key, now, rnd)
-            add_images(web, x, d)
+            add_images(pics, x, d)
             E = ca.validate(d, x)
             if E:
                 raise Stop("The finished day did not pass the check: " + "; ".join(E[:5]))
@@ -1056,8 +1095,9 @@ def run(argv, web=None, key=None, now=None, rnd=None):
             if new and p.stem == d:
                 continue
             y = json.loads(p.read_text(encoding="utf-8"))
-            if add_images(web, y, p.stem) and not ca.validate(p.stem, y):
+            if add_images(pics, y, p.stem) and not ca.validate(p.stem, y):
                 touched = ca.write(p.name, y) or touched
+        pics.save()
         say("lists:", ca.build_index(touch=touched or bool(new)))
         # one status line a day: shows that the job is alive, also on a day when somebody else wrote the news
         st = ca.CA / "status.json"

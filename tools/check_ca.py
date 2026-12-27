@@ -45,7 +45,7 @@ def check_img(im, w, E):
     if not isinstance(im, dict) or not all(text(im.get(k)) for k in ("u", "credit", "lic", "page")):
         E.append(f"{w}: img needs u, credit, lic and page, or null")
         return
-    if not im["u"].startswith("https://upload.wikimedia.org/"):
+    if not re.match(r"https://([a-z0-9-]+\.)*wikimedia\.org/", im["u"]):
         E.append(f"{w}: img.u is not a Wikimedia file")
     if not im["page"].startswith("https://commons.wikimedia.org/wiki/File:"):
         E.append(f"{w}: img.page is not a Commons file page")
