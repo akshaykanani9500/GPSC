@@ -6,22 +6,24 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   // maps of small records; 'ch' is stamped field by field so that two devices can tick different steps of one chapter
-  const MAPS = ['set', 'x', 'tp', 'push', 'notes', 'star', 'wrong', 'caRead', 'days', 'tl', 'began', 'open', 'card', 'place', 'paper'];
+  const MAPS = ['set', 'x', 'tp', 'push', 'notes', 'star', 'wrong', 'caRead', 'days', 'tl', 'began', 'open', 'card', 'place', 'paper', 'pyqi'];
   // maps of large records, each saved under its own key; a changed record gets a new time in .m
   const BIG = ['att', 'aiq', 'ain'];
+  // questions of his own previous papers: not in the shared file, each paper has a file of its own (pyqi holds the list)
+  const OWN = ['pyq'];
   const ONES = ['base', 'since'];
   const LOCAL = ['ui', 'backup', 'timer']; // only for this device
 
   function fresh(set) {
     const s = { v: 2, created: 0, updatedAt: 0, u: {}, ch: {}, timer: null, base: null, since: null, ui: { theme: 'auto', z: 1 }, backup: 0 };
-    MAPS.concat(BIG).forEach(k => { s[k] = {}; });
+    MAPS.concat(BIG, OWN).forEach(k => { s[k] = {}; });
     s.set = Object.assign({}, set); return s;
   }
   const isMap = x => !!x && typeof x === 'object' && !Array.isArray(x);
   function normalize(o, set) {
     const f = fresh(set); if (!isMap(o)) return f;
     const s = Object.assign({}, f, o);
-    MAPS.concat(BIG, ['u', 'ch']).forEach(k => { if (!isMap(s[k])) s[k] = {}; });
+    MAPS.concat(BIG, OWN, ['u', 'ch']).forEach(k => { if (!isMap(s[k])) s[k] = {}; });
     s.set = Object.assign({}, f.set, isMap(o.set) ? o.set : {}); s.ui = Object.assign({}, f.ui, isMap(o.ui) ? o.ui : {}); s.v = 2;
     return s;
   }
@@ -78,6 +80,7 @@
       }
       const w = pick(p, x, y, inA, inB) ? a : b; if (k in w[m]) out[m][k] = w[m][k];
     }));
+    keys(a.pyq, b.pyq).forEach(k => { const x = a.pyq[k], y = b.pyq[k], w = !x || !y ? x || y : (x.m || 0) >= (y.m || 0) ? x : y; if (out.pyqi[k]) out.pyq[k] = w; }); // a paper that was taken off the list goes too
     out.since = !a.since || !b.since ? a.since || b.since : a.since < b.since ? a.since : b.since;
     const x = a.base, y = b.base; // the agreed plan: re-planned more often wins, then the older one
     out.base = !x || !y ? x || y : (x.rev || 0) !== (y.rev || 0) ? ((x.rev || 0) > (y.rev || 0) ? x : y) : (x.made || 0) !== (y.made || 0) ? ((x.made || 0) < (y.made || 0) ? x : y) : small(x, y) ? x : y;
@@ -88,7 +91,7 @@
 
   const DAY = 864e5;
   function forSync(s, now) { // what goes into the shared file: no device settings, old tests only as a summary
-    const o = Object.assign({}, s); LOCAL.forEach(k => { delete o[k]; });
+    const o = Object.assign({}, s); LOCAL.concat(OWN).forEach(k => { delete o[k]; });
     o.att = {}; for (const k in s.att) { const a = s.att[k]; o.att[k] = a.qs && now - a.t > 60 * DAY ? Object.assign({}, a, { qs: undefined, ans: undefined, sec: undefined }) : a; }
     return JSON.stringify(o);
   }
@@ -147,6 +150,7 @@
     const id = /^[\w:.|\/#-]{1,90}$/, date = /^\d{4}-\d\d-\d\d$/, num = v => isFinite(+v) ? +v : 0;
     MAPS.concat(BIG, ['ch']).forEach(m => { if (m !== 'set') for (const k in s[m]) if (!id.test(k)) delete s[m][k]; });
     BIG.forEach(m => { for (const k in s[m]) { const r = s[m][k]; if (!isMap(r)) { delete s[m][k]; continue; } r.id = k; r.t = num(r.t); if (r.m != null) r.m = num(r.m); if (m === 'att') { ['n', 'c', 'w', 's', 'blank', 'net', 'dur', 'x'].forEach(f => { if (r[f] != null) r[f] = num(r[f]); }); r.cids = Array.isArray(r.cids) ? r.cids : []; } if (r.pid != null && !id.test(r.pid)) delete r.pid; if (r.day != null && !date.test(r.day)) delete r.day; if (r.h && !id.test(r.h)) delete r.h; } });
+    for (const k in s.pyq) { const p = s.pyq[k]; if (!id.test(k) || !isMap(p) || !Array.isArray(p.qs)) { delete s.pyq[k]; continue; } p.id = k; p.m = num(p.m); p.qs = p.qs.filter(q => isMap(q) && Array.isArray(q.o)).map(q => Object.assign(q, { n: num(q.n), a: q.a == null ? null : num(q.a), cid: q.cid && id.test(q.cid) ? q.cid : null })); }
     for (const k in s.open) { const q = s.open[k]; if (!isMap(q) || !Array.isArray(q.qs) || !Array.isArray(q.ans)) { delete s.open[k]; continue; } q.id = k; ['t', 'cur', 'el', 'limit'].forEach(f => { q[f] = num(q[f]); }); }
     for (const d in s.days) if (!date.test(d) || !isMap(s.days[d]) || !Array.isArray(s.days[d].items)) delete s.days[d]; else s.days[d].items = s.days[d].items.filter(i => isMap(i) && id.test(i.id)).map(i => Object.assign(i, { piece: num(i.piece), min: num(i.min) }));
     const t = s.set, hm = x => isMap(x) && /^\d\d:\d\d$/.test(x.start) && isFinite(+x.min); ['exam', 'start', 'checked', 'recallFrom'].forEach(k => { if (t[k] && !date.test(t[k])) delete t[k]; }); ['m', 'e'].forEach(k => { if (t[k] && !hm(t[k])) delete t[k]; });
@@ -154,5 +158,5 @@
     return s;
   }
 
-  return { fresh, normalize, signature, stamp, merge, mergeDay, forSync, trimDays, summary, migrateV1, clean, FROM, qid, MAPS, BIG, ONES, LOCAL };
+  return { fresh, normalize, signature, stamp, merge, mergeDay, forSync, trimDays, summary, migrateV1, clean, FROM, qid, MAPS, BIG, OWN, ONES, LOCAL };
 });

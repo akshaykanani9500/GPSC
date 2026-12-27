@@ -35,6 +35,14 @@ EXAM = {
         ['Wrong answer', '0.3 marks are cut'], ['Not sure', 'Shade option E (not attempted). A blank also loses 0.3'],
         ['Prelims marks', 'Only for selection to Mains, not counted in the final merit'], ['Cut-off, General', '95.98 in 2026 and 89.51 in 2025 (out of 200)'],
         ['Your target', '110 to 120 net marks in mocks'], ['2027 date', 'GPSC has not announced it. The app uses an assumed date that you can change']],
+    # pages were found by search on 27 Dec 2026; the question papers themselves are not in this repo
+    'papers': [
+        {'pid': 'gpsc-2026', 'name': 'GPSC 2026, 7 June', 'n': 200, 'mirror': 1, 'url': 'https://www.marugujarat.in/2026/06/gpsc-class-1-2-acf-rfo-ao-question-paper-omr-sheet-2026/', 'note': 'Advertisement 05/2026-27.'},
+        {'pid': 'gpsc-2025', 'name': 'GPSC 2025, 20 April', 'n': 200, 'mirror': 1, 'url': 'https://updates.rijadeja.com/2025/04/gpsc-class-1-2-prelim-exam-paper-2025.html', 'note': 'Advertisement 240/2024-25.'},
+        {'pid': 'gpsc-2024-1', 'name': 'GPSC 2024 paper 1, 7 January', 'n': 200, 'mirror': 1, 'url': 'https://www.marugujarat.in/2024/01/gpsc-class-1-and-2-advt-no-47-2023-24/', 'note': 'Advertisement 47/2023-24, old pattern with two papers.'},
+        {'pid': 'gpsc-2024-2', 'name': 'GPSC 2024 paper 2, 7 January', 'n': 200, 'mirror': 1, 'url': 'https://www.marugujarat.in/2024/01/gpsc-class-1-and-2-advt-no-47-2023-24/', 'note': 'Advertisement 47/2023-24, old pattern with two papers.'},
+        {'pid': 'gpsc-2021', 'name': 'GPSC 2021, 26 December', 'n': 200, 'mirror': 1, 'url': 'https://www.marugujarat.in/2021/12/gpsc-class-1-2-preliminary-exam-question-papers-advt-no-30-2021-22/', 'note': 'Advertisement 30/2021-22, paper 1 (CSP-1).'},
+        {'pid': 'gpsc-old', 'name': 'Older papers, 2018 to 2021', 'n': 200, 'mirror': 1, 'url': 'https://www.rijadeja.com/question-papers/gpsc', 'note': 'A list of papers.'}],
     'links': [
         ['GPSC official website', 'https://gpsc.gujarat.gov.in/', 'Notifications and syllabus'], ['Official answer keys', 'https://gpsc.gujarat.gov.in/StageDocument?name=answerkey', 'Search by advertisement number: 05/2026-27, 240/2024-25'],
         ['2025 prelims final answer key', 'https://gpsc.gujarat.gov.in/Documents/AdvertismentDocument/FAK-240-202425.pdf', 'Official PDF'], ['Past question papers, 2018 to 2025', 'https://www.rijadeja.com/question-papers/gpsc', 'Unofficial, free'],

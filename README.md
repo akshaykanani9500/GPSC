@@ -10,6 +10,7 @@ A study planner for the **GPSC Class 1-2 preliminary exam**, made for phone and 
 - "Official GPSC list" shows all lines of the official syllabus with the chapters that cover them.
 - Daily news cards, a week and a month in one lines, a daily quiz.
 - Tests from the built-in question bank: chapter, subject, mixed, mistakes, full mock (200 questions, +1 / -0.3).
+- Exams written by Gemini, and previous papers: answer sheet, score, and the questions of his own PDF sorted into chapters (kept only on the devices and in the private repo).
 - Works offline. Progress is saved on the device. Optional sync through the student's own private GitHub repo.
 - Optional AI help with the student's own Gemini key. The key stays on the device.
 
@@ -25,6 +26,7 @@ The first version is on the branch `v1-backup`.
 | `store.js` | state shape, change stamps, merge of two devices |
 | `study.js`, `lists.js` | Today, Plan, Syllabus, Chapter, Recall, checklist, official list |
 | `tests.js`, `results.js` | quiz player, tests, scoring, analysis |
+| `exam.js` | exams by Gemini, previous year questions |
 | `news.js` | current affairs |
 | `recall.js` | which cards are due |
 | `ai.js`, `sync.js`, `assist.js` | Gemini, GitHub sync, their screens, menu |

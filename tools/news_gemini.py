@@ -458,7 +458,8 @@ def pick_prompt(pool, old, n, gujarat):
             "TAKE: schemes, policies, portals; bills, acts, landmark Supreme Court rulings, constitutional bodies; appointments to high posts, notable deaths; "
             "awards, books, GI tags, heritage, important days; reports and ranks; summits, agreements, military exercises; RBI decisions and main economic data, big projects; "
             "science, space, defence; environment, protected areas, species; winners and hosts of major sports events.\n"
-            "LEAVE OUT: crime, accidents, party politics, elections talk, court fights between persons, film gossip, share tips, traffic, weather of one day, routine speeches and visits.\n"
+            "LEAVE OUT: posts, plans and local decisions of states other than Gujarat unless they are the first in India or a new national model; unrest, protests and politics inside other countries; "
+            "small tenders, routine reviews without a new decision, consumer tips; crime, accidents, party politics, elections talk, court fights between persons, film gossip, share tips, traffic, weather of one day, routine speeches and visits.\n"
             "Test: can a fair four-option question be made from it, and will the answer still matter in six months?\n"
             f"At least {gujarat} items must be about the state of Gujarat (reg Gujarat). 1 to 3 items about other countries or world bodies (reg World). The rest reg India. "
             "At most 3 items of one category, Gujarat apart.\n"
@@ -471,13 +472,14 @@ def card_prompt(batch, notes_for, day, faults=None):
     out = [f"Write one study card for each item below. The cards are for the file of {day}.\nRules for each card:\n"
            "- item: the item number given.\n"
            "- t: headline that states the fact, 6 to 14 words, sentence case (capitals only for names).\n"
-           "- short: 50 to 60 words (never under 45 or over 65). What happened, who, where, when, and why it matters. Completely your own wording: "
+           "- short: 50 to 60 words (never under 45 or over 65). What happened, who, where, when, and why it matters. Give the exact figures, dates and names of the text; "
+           "never write vague words in their place (significant, substantial, several, various, notable, multi-crore). Completely your own wording: "
            "never keep seven or more words in a row from the text.\n"
            "- one: one exam-ready line, at most 20 words, complete in itself, with the full name, number, place or year a question would ask.\n"
            "- facts: 2 to 4 short facts for direct questions, each complete in itself.\n"
            "- used: the text numbers you really used.\n"
-           "- static: the number of the fixed fact that fits this news best, or 0 when none clearly fits.\n"
-           "- imgq: 1 to 4 English words to find a free picture of a thing: a building, place, animal, plant, machine or object. "
+           "- static: the number of the fixed fact that fits this news best. It must be about the same scheme, body, place or topic; otherwise 0.\n"
+           "- imgq: 1 to 3 simple English words for a picture of a thing that suits the news, common enough to have many free photos: for example submarine, gas pipeline, wind turbine, railway station, Dholavira. "
            "Never a person, logo, flag, event or news scene. Empty text when nothing fits.\n"
            "Say exactly whether something is proposed, approved, launched or completed. Write a date as in the text; 'today' is wrong in a card. "
            "Every number and every name in a card must stand in the texts of that item. Do not count or calculate. Keep short forms as they are when the text does not explain them.\n"
@@ -584,6 +586,22 @@ def bad_names(text, source):
     return [w for w in dict.fromkeys(out) if not (w.isupper() and len(w) >= 3 and w in initials)]
 
 
+VAGUE = re.compile(r"(?i)\b(significant (?:figures?|numbers?|amounts?|milestone)|substantial (?:funds?|amounts?|numbers?)|notable milestone|multi[- ]crore|large numbers? of|"
+                   r"multiple (?:locations|places|regions)|various (?:regions|places|locations|measures|initiatives)|considerable (?:funds?|amounts?))\b")
+TWIN = {"tehsil": "taluka", "tehsils": "taluka", "talukas": "taluka", "png": "gas", "piped": "gas", "natural": "gas", "villages": "village", "percent": "", "becomes": "", "become": "", "became": ""}
+
+
+def gist(s):
+    return {TWIN.get(w, w).rstrip("s") for w in ca.wordset(s) if len(w) > 2 and w not in COMMON} - {""}
+
+
+def same_story(a, b):
+    """Two cards on one event, also when the words differ: many of the telling words are shared."""
+    x, y = gist(a), gist(b)
+    n = len(x & y)
+    return n >= 4 and n >= 0.6 * min(len(x), len(y))
+
+
 def copied(text, source, n):
     a, b = ca.key(text).split(), " " + ca.key(source) + " "
     return next((" ".join(a[i:i + n]) for i in range(len(a) - n + 1) if f" {' '.join(a[i:i + n])} " in b), "")
@@ -620,6 +638,9 @@ def check_card(c, p):
     b = bad_names(whole, source)
     if b:
         E.append("names not in the text: " + ", ".join(b[:6]))
+    v = VAGUE.search(short)
+    if v and re.search(r"\d", source):
+        E.append(f'vague words "{v[0]}": give the exact figure or name, or leave the sentence out')
     r = copied(short, source, 8)
     if r:
         E.append(f'copied words: "{r}"')
@@ -763,7 +784,7 @@ def find_image(web, q):
     need = [w for w in ca.key(q).split() if len(w) > 2 and w not in ("india", "indian", "the", "and", "of")]
     if not need or len(q) > 60 or PERSON.search(q):
         return None
-    arg = {"action": "query", "format": "json", "formatversion": 2, "maxlag": 5, "generator": "search", "gsrnamespace": 6, "gsrlimit": 12,
+    arg = {"action": "query", "format": "json", "formatversion": 2, "generator": "search", "gsrnamespace": 6, "gsrlimit": 12,
            "gsrsearch": f"{q} filetype:bitmap", "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 640,
            "iiextmetadatafilter": "LicenseShortName|Artist|Credit|ImageDescription|Categories|Restrictions|NonFree|UsageTerms", "iiextmetadatalanguage": "en"}
     code, raw = web.get(COMMONS + "?" + urllib.parse.urlencode(arg), {"Accept": "application/json"})
@@ -795,15 +816,36 @@ def find_image(web, q):
     return None
 
 
+PLAIN = {"Gujarat": ["Rann of Kutch", "Sabarmati riverfront", "Gir forest", "Rani ki Vav", "Dwarka temple"], "Polity": ["Supreme Court of India building", "Parliament House New Delhi", "law books"],
+         "Schemes": ["Indian village", "wheat field India", "handloom weaving"], "Economy": ["Reserve Bank of India building", "container port", "Indian rupee coins"],
+         "Reports": ["library books", "New Delhi skyline"], "Science": ["laboratory microscope", "satellite dish", "circuit board"], "Environment": ["mangrove forest", "Bengal tiger", "wetland birds"],
+         "Defence": ["naval ship", "fighter aircraft", "submarine"], "International": ["United Nations building", "globe map"], "Awards": ["trophy", "gold medal"], "Persons": ["Rashtrapati Bhavan", "India Gate"],
+         "Culture": ["Indian temple", "Indian handicraft", "stepwell"], "Sports": ["cricket stadium", "running track", "hockey stick"]}
+
+
+def any_image(web, i, taken):
+    """The phrase of the card, then its last word, then a plain picture for the category. Never the same picture twice in a day."""
+    q = i["imgq"]
+    plain = PLAIN.get(i["cat"], [])
+    k = sum(map(ord, i["id"])) % len(plain) if plain else 0
+    for x in dict.fromkeys([q, q.split()[-1] if len(q.split()) > 1 else "", *(plain[k:] + plain[:k])[:3]]):
+        im = find_image(web, x) if x else None
+        if im and im["u"] not in taken:
+            taken.add(im["u"])
+            return im
+        web.sleep(0.5)
+    return None
+
+
 def add_images(web, x, d):
     """Looks once for each item that has a search phrase but no picture. imgq is emptied when nothing was found, so that it is not asked daily."""
-    found, tried = 0, 0
+    found, tried, taken = 0, 0, {i["img"]["u"] for i in x["items"] if i.get("img")}
     for i in x["items"]:
         if i.get("img") or not i.get("imgq"):
             continue
         tried += 1
         try:
-            i["img"] = find_image(web, i["imgq"])
+            i["img"] = any_image(web, i, taken)
         except Exception as e:
             say(f"  pictures: Commons not reachable ({type(e).__name__}), trying again next run")
             break
@@ -878,7 +920,7 @@ def make_day(d, web, key, now, rnd):
             for p in todo:
                 c = got.get(p["id"])
                 E = check_card(c, p) if c else ["no card came"]
-                if not E and any(alike(c["t"], t) or alike(c["one"], o) for t, o, _ in old + [(k["t"], k["one"], 0) for k in cards]):
+                if not E and any(alike(c["t"], t) or alike(c["one"], o) or same_story(c["t"] + " " + c["one"], t + " " + o) for t, o, _ in old + [(k["t"], k["one"], 0) for k in cards]):
                     say(f"  dropped (repeat): {c['t']}")
                     continue
                 if E:

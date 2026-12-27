@@ -229,7 +229,7 @@ class News(unittest.TestCase):
         code, out = self.go(w, "--force")
         self.assertEqual(code, 0)
         self.assertEqual([m for m, _ in w.asked[:2]], ["gemini-3.5-flash-lite", "gemini-3.8-flash"])
-        self.assertNotIn("gemini-3.8-flash", [m for m, _ in w.asked[1:]])
+        self.assertNotIn("gemini-3.5-flash-lite", [m for m, _ in w.asked[1:]])
 
     def test_busy_and_schema_refused(self):
         w = Fake(plan=[err(503, "UNAVAILABLE"), err(400, "INVALID_ARGUMENT", "Unknown name responseJsonSchema")])

@@ -1,6 +1,6 @@
 /* First checklist ("what is already done") and the official GPSC list. */
 'use strict';
-const STAGE2 = false; // exam maker, past papers and the narrow PDF view stay hidden until they are finished
+const STAGE2 = true; // exam maker, previous papers, narrow PDF view, guess practice
 let ck = null; // { chapterId: true/false } while ticking
 const ckOpen = () => { if (!ck) { ck = {}; ALL.forEach(c => { ck[c.id] = Plan.chapterDone(S, c); }); } return ck; };
 VIEW.check = () => {

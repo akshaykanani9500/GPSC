@@ -105,7 +105,7 @@
       // the right option is asked for as text, so a wrong number cannot slip in
       const w = String(x.right != null ? x.right : x.answer).trim().toLowerCase(), a = o.findIndex(s => s.toLowerCase() === w); if (a < 0) return;
       const e = String(x.e || x.explanation || '').trim(); if (!e || /\boption\s*\(?[A-D]\b/i.test(e)) return;
-      const key = q.toLowerCase().replace(/\s+/g, ' '); if (seen.has(key) || (known && known({ q, o }))) return; seen.add(key); out.push({ q, o, a, e });
+      const key = q.toLowerCase().replace(/\s+/g, ' '); if (seen.has(key) || (known && known({ q, o }))) return; seen.add(key); out.push(Object.assign({ q, o, a, e }, x.chapter != null ? { c: +x.chapter || 0 } : {}));
     });
     return out;
   }
@@ -166,7 +166,7 @@
         if (!ids.length) { try { ids = await fetchModels(k.key); fresh = true; } catch (e) { if (e.code === 'badKey') { edit(k.id, { bad: 1 }); last = e; continue; } if (e.code === 'offline' || e.name === 'AbortError') throw e; ids = ['gemini-flash-latest']; } }
         const m = model(); let chain = [m !== 'auto' ? m : null].concat(ids).filter((x, i, a) => x && a.indexOf(x) === i).slice(0, 4), waited = false, retried = false, dayHit = false, next = false;
         for (let i = 0; i < chain.length && !next && calls < 7;) {
-          calls++; const body = { contents: o.messages || [{ role: 'user', parts: [{ text: o.prompt }] }] };
+          calls++; const body = { contents: o.messages || [{ role: 'user', parts: (o.parts || []).concat({ text: o.prompt }) }] };
           if (o.system) body.systemInstruction = { parts: [{ text: o.system }] }; if (o.json) body.generationConfig = { responseMimeType: 'application/json' };
           const r = await raw('models/' + encodeURIComponent(chain[i]) + ':generateContent', k.key, body, o.signal);
           if (r.ok) {
@@ -192,7 +192,28 @@
       }
       const l = balance(got, o.n); if (l.length < Math.min(3, o.n)) throw fail('format'); return l;
     }
-    return { keys, add, remove, edit, good, usedUp, test, model, setModel, models, fetchModels, ask, quiz, hasKey: () => keys().length > 0, mask: k => k.key.slice(0, 4) + '…' + k.key.slice(-3) };
+    /* Many calls in a row (exam, PDF): when the minute is full, wait for the next one, a few times. */
+    async function patient(o) { for (let i = 0; ; i++) { try { return await ask(o); } catch (e) { if (e.code !== 'minute' || i >= 3) throw e; if (o.onState) o.onState('Gemini allows only a few requests a minute. Going on in 60 seconds.'); await env.sleep(6e4, o.signal); if (o.onState) o.onState(''); } } }
+    /* One batch of exam questions: write, clean, then a second look that does not see the answers. Only questions where both agree are kept. */
+    async function batch(o) {
+      const w = await patient({ prompt: o.prompt, system: o.system, json: true, signal: o.signal, onState: o.onState }), l = cleanQuiz(w.text, o.known); if (!l.length) return [];
+      const c = await patient({ prompt: P.check(l), system: 'You check multiple choice questions very carefully. Answer only from facts you are sure about.', json: true, signal: o.signal, onState: o.onState }), says = {};
+      (extractJSON(c.text) || []).forEach(v => (Array.isArray(v) ? v : (v && v.answers) || []).forEach(x => { if (x && x.right != null) says[+x.n] = String(x.right).trim().toLowerCase(); }));
+      return balance(l.filter((q, i) => says[i + 1] === q.o[q.a].toLowerCase()), l.length);
+    }
+    async function upload(file, o) { // a PDF goes once to Google (kept there for 48 hours); if that fails, small files go inside each request
+      const k = keys().find(good); if (!k) throw fail(keys().length ? 'day' : 'noKey'); const mime = file.type || 'application/pdf';
+      try {
+        const a = await env.fetch(API.replace('/v1beta/', '/upload/v1beta/files'), { method: 'POST', headers: { 'x-goog-api-key': k.key, 'X-Goog-Upload-Protocol': 'resumable', 'X-Goog-Upload-Command': 'start', 'X-Goog-Upload-Header-Content-Length': String(file.size), 'X-Goog-Upload-Header-Content-Type': mime, 'Content-Type': 'application/json' }, body: '{"file":{"display_name":"paper"}}', signal: o && o.signal });
+        const url = a.ok && a.headers.get('x-goog-upload-url'); if (!url || !url.startsWith('https://generativelanguage.googleapis.com/')) throw new Error('no address');
+        const b = await env.fetch(url, { method: 'POST', headers: { 'X-Goog-Upload-Offset': '0', 'X-Goog-Upload-Command': 'upload, finalize' }, body: file, signal: o && o.signal }), j = await b.json(); if (!b.ok || !j.file || !j.file.uri) throw new Error('no file');
+        return { part: { fileData: { mimeType: mime, fileUri: j.file.uri } }, only: k.id };
+      } catch (e) {
+        if (e.name === 'AbortError') throw e; if (file.size > 18e6) throw Object.assign(fail('offline'), { message: 'The PDF could not be sent. Check the internet and try again.' });
+        const u = new Uint8Array(await file.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return { part: { inlineData: { mimeType: mime, data: btoa(s) } }, only: k.id };
+      }
+    }
+    return { patient, batch, upload, keys, add, remove, edit, good, usedUp, test, model, setModel, models, fetchModels, ask, quiz, hasKey: () => keys().length > 0, mask: k => k.key.slice(0, 4) + '…' + k.key.slice(-3) };
   }
 
   /* ---------- what to ask ---------- */
@@ -211,8 +232,20 @@
     link: n => newsText(n) + '\n\nWhich topics of the fixed GPSC syllabus does this news touch? For each topic give the facts that never change (article, year, place, founder, ministry) that GPSC may ask because of this news. 5 to 8 bullets.',
     question: (q, pick) => 'GPSC question:\n' + q.q + '\n' + q.o.map((o, i) => 'ABCD'[i] + ') ' + o).join('\n') + '\nRight answer: ' + q.o[q.a] + (q.e ? '\nShort reason: ' + q.e : '') + '\n\n' + (pick != null && pick !== q.a && q.o[pick] ? 'The student chose "' + q.o[pick] + '". Say why that is wrong and why it looks right, then why the right answer is right, then one line to remember. Maximum 160 words.' : 'Explain why the right answer is right and why each other option is wrong, then one line to remember. Maximum 180 words.') + ' If you think the given answer is wrong, say so clearly.',
     results: r => 'Results of the student in this app:\n' + r + '\n\nSay in at most 300 words: the 3 weakest points with the likely reason, what to do this week for each (in minutes), and whether the student guesses too much with -0.3 per wrong answer. Use only these numbers.',
+    check: l => 'Answer these multiple choice questions. For each give the exact text of the one right option. If no option or more than one is right, or you are not sure, write "unsure".\n' + l.map((q, i) => (i + 1) + '. ' + q.q + '\n' + q.o.map(o => '   - ' + o).join('\n')).join('\n') + '\nReply only with JSON: {"answers":[{"n":1,"right":"exact option text"}]}',
+    exam: x => 'Write ' + x.list.reduce((a, c) => a + c.n, 0) + ' NEW multiple choice questions for a GPSC practice exam.\nChapters and how many from each:\n' + x.list.map((c, i) => (i + 1) + '. [' + c.subject + '] ' + c.t + ': ' + c.n + (c.sub && c.sub.length ? '\n   Topics: ' + c.sub.join('; ') : '') + (c.notes && c.notes.length ? '\n   Facts you can use: ' + c.notes.join(' | ') : '')).join('\n') + '\nTypes: ' + x.types.join(', ') + '.\nLevel: ' + x.level + '.\n' + x.lang + (x.old.length ? '\nDo not repeat these: ' + x.old.map(q => q.slice(0, 80)).join(' | ') : '') + '\nRules: every question can be understood alone; exactly 4 different options of similar length and style; exactly one right; never "all/none of the above"; no option letters; the right option must not be the longest; numbered statements each on a new line.\nReply only with JSON: {"questions":[{"chapter":1,"q":"question","options":["","","",""],"right":"exact text of the right option","explanation":"one or two sentences, without option letters"}]}',
+    paper: (a, b, ch) => 'This PDF is a GPSC question paper. Copy questions ' + a + ' to ' + b + ' exactly as printed. Do not solve them, do not correct them, do not guess.\nFor each question give: n = printed question number; q = English text; g = Gujarati text if printed, else ""; o = the first four options in English (A to D, without letters; leave out the option "Not attempted"); og = the four options in Gujarati if printed, else []; pic = true when a figure, map or table picture is needed; bad = true when any part cannot be read; c = number of the best fitting chapter from the list, or 0 when none fits.\nIf only Gujarati is printed, put the Gujarati text in q and o too. Leave out numbers that are not in the paper.\nChapters:\n' + ch.map((t, i) => (i + 1) + '. ' + t).join('\n') + '\nReply only with JSON: {"questions":[{"n":1,"q":"","g":"","o":["","","",""],"og":[],"pic":false,"bad":false,"c":0}]}',
+    key: 'This PDF is a GPSC answer key. Copy every answer: n = question number, a = A, B, C or D, or X when the question is cancelled. Leave out what you cannot read. If there are several booklet series, take only the first one.\nReply only with JSON: {"key":[{"n":1,"a":"A"}]}',
     aboutChapter: about, aboutNews: newsText,
     quiz: (text, old) => n => text + '\n\nWrite ' + n + ' NEW multiple choice questions in the style of GPSC: direct facts, "which statements are correct" with numbered statements, match the pairs, order in time.' + (old && old.length ? ' Do not repeat these: ' + old.slice(0, 25).map(q => q.slice(0, 90)).join(' | ') : '') + '\nRules: exactly 4 different options of similar length and style; exactly one right; never "all/none of the above"; do not write option letters; the right option must not be the longest.\nReply only with JSON: {"questions":[{"q":"question","options":["","","",""],"right":"exact text of the right option","explanation":"one or two sentences, without option letters"}]}'
   };
-  return { create, rank, usable, cleanQuiz, balance, P, TEXT };
+  function cleanPaper(text, ids, a, b) { // questions of a real paper; anything doubtful is flagged, never repaired
+    const out = []; (extractJSON(text) || []).forEach(v => (Array.isArray(v) ? v : (v && v.questions) || []).forEach(x => {
+      const n = x && Math.round(+x.n); if (!(n >= a && n <= b) || out.some(y => y.n === n)) return; const s = v => String(v == null ? '' : v).trim(), four = l => Array.isArray(l) && l.length >= 4 && l.slice(0, 4).every(o => s(o)) ? l.slice(0, 4).map(s) : null;
+      const q = { n, q: s(x.q) || s(x.g), o: four(x.o) || four(x.og) || [], cid: ids[+x.c - 1] || null }; if (s(x.g) && s(x.g) !== q.q) q.g = s(x.g); const og = four(x.og); if (og && og.join() !== q.o.join()) q.og = og;
+      if (x.pic) q.pic = 1; if (x.bad || !q.q || q.o.length !== 4 || new Set(q.o).size !== 4) q.bad = 1; out.push(q);
+    })); return out;
+  }
+  function cleanKey(text) { const k = {}; (extractJSON(text) || []).forEach(v => (Array.isArray(v) ? v : (v && v.key) || []).forEach(x => { const a = String(x && x.a).trim().toUpperCase(); if (x && +x.n > 0 && /^[A-DX]$/.test(a)) k[+x.n] = a; })); return k; }
+  return { create, rank, usable, cleanPaper, cleanKey, cleanQuiz, balance, P, TEXT };
 });

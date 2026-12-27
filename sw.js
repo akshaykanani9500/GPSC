@@ -1,7 +1,7 @@
 /* Service worker. App files: from the cache at once; a check in the background fetches the whole set and swaps it only when complete.
    Subject files: kept once loaded. News: network first (3 s), then the saved copy. Other sites (Google, GitHub, YouTube) are never touched. */
 const SHELL = 'gpsc2-shell', SUBJECTS = 'gpsc2-content', NEWS = 'gpsc2-news';
-const FILES = ['./', 'data.js', 'plan.js', 'store.js', 'results.js', 'recall.js', 'sync.js', 'ai.js', 'core.js', 'lists.js', 'study.js', 'tests.js', 'news.js', 'assist.js', 'app.js', 'style.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'fonts/fira-400.woff', 'fonts/fira-500.woff', 'fonts/fira-600.woff', 'fonts/bitter.woff'];
+const FILES = ['./', 'data.js', 'plan.js', 'store.js', 'results.js', 'recall.js', 'sync.js', 'ai.js', 'core.js', 'lists.js', 'study.js', 'tests.js', 'exam.js', 'news.js', 'assist.js', 'app.js', 'style.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'fonts/fira-400.woff', 'fonts/fira-500.woff', 'fonts/fira-600.woff', 'fonts/bitter.woff'];
 const at = f => new URL(f, self.registration.scope).href, bare = u => { const x = new URL(u); x.search = ''; x.hash = ''; return x.href; };
 async function fetchAll() { return Promise.all(FILES.map(async f => { const r = await fetch(at(f), { cache: 'no-cache' }); if (!r.ok) throw new Error(f); return [at(f), r, await r.clone().text()]; })); }
 self.addEventListener('install', e => e.waitUntil((async () => { const l = await fetchAll(), c = await caches.open(SHELL); await Promise.all(l.map(([u, r]) => c.put(u, r))); await self.skipWaiting(); })()));

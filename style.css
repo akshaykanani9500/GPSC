@@ -389,3 +389,4 @@ label.f>span.row{display:flex}
 @media(min-width:900px){.timing.deckon main{padding-bottom:4.25rem}}
 @media(max-height:480px){#toasts,.focus #toasts{bottom:auto;top:calc(.4rem + var(--st))}}
 .quiet.wrap{gap:0 .5rem}.quiet.wrap .grow{flex:1 1 16rem}.quiet .btn.plain{padding-inline:.25rem;margin-right:.75rem}
+.file{position:absolute;width:1px;height:1px;opacity:0}

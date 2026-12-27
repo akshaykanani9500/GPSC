@@ -43,7 +43,7 @@ let S = Store.fresh(DEFAULTS), sig = {}, idb = null, pend = {}, saveBad = false;
 const idbOpen = () => new Promise(res => { try { const r = indexedDB.open('gpsc-planner', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = r.onblocked = () => res(null); } catch (e) { res(null); } });
 const idbDo = (mode, fn) => new Promise(res => { if (!idb) return res(null); try { const tx = idb.transaction('kv', mode), q = fn(tx.objectStore('kv')); if (mode === 'readonly') { q.onsuccess = () => res(q.result === undefined ? null : q.result); q.onerror = () => res(null); } else { tx.oncomplete = () => res(true); tx.onerror = tx.onabort = () => res(false); } } catch (e) { res(mode === 'readonly' ? null : false); } });
 const idbGet = k => idbDo('readonly', s => s.get(k)), idbPut = (k, v) => idbDo('readwrite', s => s.put(v, k)), idbDel = k => idbDo('readwrite', s => s.delete(k)), idbRange = p => idbDo('readonly', s => s.getAll(IDBKeyRange.bound(p, p + '\uffff'))), idbKeys = p => idbDo('readonly', s => s.getAllKeys(IDBKeyRange.bound(p, p + '\uffff')));
-const coreJSON = () => { const o = Object.assign({}, S, { pend }); Store.BIG.forEach(k => { delete o[k]; }); return JSON.stringify(o); };
+const coreJSON = () => { const o = Object.assign({}, S, { pend }); Store.BIG.concat(Store.OWN).forEach(k => { delete o[k]; }); return JSON.stringify(o); };
 const split1 = p => { const i = p.indexOf('/'); return i < 0 ? [p] : [p.slice(0, i), p.slice(i + 1)]; };
 
 async function loadState() {
@@ -53,7 +53,7 @@ async function loadState() {
   const one = a && b ? ((a.updatedAt || 0) >= (b.updatedAt || 0) ? a : b) : a || b;
   if (one) {
     const left = one.pend || {}; delete one.pend; S = Store.normalize(one, DEFAULTS);
-    for (const m of Store.BIG) for (const r of (await idbRange('v2:' + m + '/')) || []) S[m][r.id] = r;
+    for (const m of Store.BIG.concat(Store.OWN)) for (const r of (await idbRange('v2:' + m + '/')) || []) S[m][r.id] = r;
     for (const p in left) { const [m, id] = split1(p); if (left[p]) S[m][id] = left[p]; else delete S[m][id]; } pend = left;
     sig = Store.signature(S);
   } else {
@@ -84,12 +84,13 @@ function writeBig() { // large records go to their own keys; until that is confi
 const later = () => { clearTimeout(soft); soft = setTimeout(commit, 400); }; // while typing
 const flush = () => { if (soft) commit(); };
 function take(other, opt) { // merge another copy of the progress into this one
-  S = Store.merge(S, other, opt); S.set = Object.assign({}, DEFAULTS, S.set); const g = Store.signature(S);
+  const was = S; S = Store.merge(S, other, opt); S.set = Object.assign({}, DEFAULTS, S.set); const g = Store.signature(S);
   new Set(Object.keys(g).concat(Object.keys(sig))).forEach(p => { if (g[p] !== sig[p]) { const [m, id] = split1(p); if (Store.BIG.includes(m)) pend[p] = S[m][id] || null; } });
+  for (const id in was.pyq) if (!S.pyq[id]) pend['pyq/' + id] = null; // the paper was removed on the other device
   sig = g; writeCore(); writeBig();
 }
 function adoptDisk() { // another tab of this app may have saved in between
-  try { const o = JSON.parse(localStorage.getItem(LS) || 'null'); if (o && o.updatedAt > S.updatedAt) { const big = o.pend || {}; delete o.pend; const f = Store.normalize(o); Store.BIG.forEach(m => { f[m] = Object.assign({}, S[m]); }); for (const p in big) { const [m, id] = split1(p); if (big[p]) f[m][id] = big[p]; } take(f); return true; } } catch (e) { } return false;
+  try { const o = JSON.parse(localStorage.getItem(LS) || 'null'); if (o && o.updatedAt > S.updatedAt) { const big = o.pend || {}; delete o.pend; const f = Store.normalize(o); Store.BIG.concat(Store.OWN).forEach(m => { f[m] = Object.assign({}, S[m]); }); for (const p in big) { const [m, id] = split1(p); if (big[p]) f[m][id] = big[p]; } take(f); return true; } } catch (e) { } return false;
 }
 const backupData = () => ({ app: 'gpsc-planner', v: 2, made: new Date().toISOString(), state: Object.assign({}, S, { timer: null }) });
 async function dailySnapshot() {

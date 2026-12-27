@@ -38,23 +38,34 @@
       const r = await req(''); if (r.status === 404 || r.status === 403) throw fail('repo'); if (!r.ok) throw fail('busy');
       const j = await r.json(); if (j.private !== true) throw fail('public'); return j;
     }
-    async function pull() { // { text, sha, state } or null when there is no file yet
-      const r = await req('/contents/' + FILE, { accept: 'application/vnd.github.object+json' });
+    async function pull(file) { // { text, sha, state } or null when there is no file yet
+      const r = await req('/contents/' + (file || FILE), { accept: 'application/vnd.github.object+json' });
       if (r.status === 404) return null; if (r.status === 403) throw fail('rights'); if (!r.ok) throw fail('busy');
       const j = await r.json(); let text;
       if (j.encoding === 'base64' && j.content) text = decode(j.content);
       else { const b = await req('/git/blobs/' + j.sha, { accept: 'application/vnd.github.raw+json' }); if (!b.ok) throw fail('busy'); text = await b.text(); } // over 1 MB
       let state; try { state = JSON.parse(text); } catch (e) { throw fail('broken'); }
-      if (!state || state.v !== 2 || !state.u) throw fail('broken');
+      if (!state || (!file && (state.v !== 2 || !state.u))) throw fail('broken');
       return { text, sha: j.sha, state };
     }
-    async function push(text, sha) { // true, or false when someone else saved first
-      const r = await req('/contents/' + FILE, { method: 'PUT', body: JSON.stringify(Object.assign({ message: 'Update progress', content: encode(text) }, sha ? { sha } : {})) });
+    async function push(text, sha, file) { // true, or false when someone else saved first
+      const r = await req('/contents/' + (file || FILE), { method: 'PUT', body: JSON.stringify(Object.assign({ message: 'Update progress', content: encode(text) }, sha ? { sha } : {})) });
       if (r.status === 409 || r.status === 422) return false;
       if (r.status === 403 || r.status === 404) throw fail('rights'); if (!r.ok) throw fail('busy');
       return true;
     }
-    async function round() {
+    /* Previous papers: one file each, sent only when that paper changed. o.papers = { index, get, set, sent, keep } */
+    async function papers() {
+      const P = o.papers, idx = P.index(), sent = P.sent(), name = id => 'papers/' + id + '.json';
+      for (const id in idx) {
+        if (!/^[\w-]{1,60}$/.test(id)) continue; const mine = P.get(id), m = mine ? mine.m || 0 : 0;
+        if (!mine || m < (idx[id].m || 0)) { const f = await pull(name(id)); if (f && f.state.id === id && Array.isArray(f.state.qs) && (f.state.m || 0) > m) { P.set(id, f.state); sent[id] = f.state.m; P.keep(sent); } }
+        else if (sent[id] !== m) { const f = await pull(name(id)).catch(e => { if (e.code === 'broken') return null; throw e; }); if (await push(JSON.stringify(mine), f && f.sha, name(id))) { sent[id] = m; P.keep(sent); } }
+      }
+      for (const id in sent) if (!idx[id]) { const f = await pull(name(id)).catch(() => null); if (f) await req('/contents/' + name(id), { method: 'DELETE', body: JSON.stringify({ message: 'Remove a paper', sha: f.sha }) }); delete sent[id]; P.keep(sent); }
+    }
+    async function round() { const r = await main(); if (o.papers) await papers(); return r; }
+    async function main() {
       await check();
       for (let i = 0; i < TRIES; i++) {
         const far = await pull(); if (far) await o.apply(far.state);
