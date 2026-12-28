@@ -4,8 +4,17 @@ name: Daily news
 
 on:
   schedule:
-    - cron: "50 23 * * *" # 05:20 India time
-    - cron: "50 1 * * *" # 07:20 India time: safety run, does nothing when today's file is fine
+    # GitHub may start a schedule late or skip it, so there are several tries.
+    # The first one that runs writes the day; the others find the file and only look for missing pictures.
+    - cron: "17 21 * * *" # 02:47 India time
+    - cron: "7 22 * * *" # 03:37 India time
+    - cron: "53 22 * * *" # 04:23 India time
+    - cron: "43 23 * * *" # 05:13 India time
+    - cron: "37 0 * * *" # 06:07 India time
+    - cron: "23 1 * * *" # 06:53 India time
+    - cron: "41 2 * * *" # 08:11 India time
+    - cron: "59 4 * * *" # 10:29 India time
+    - cron: "47 7 * * *" # 13:17 India time
   workflow_dispatch:
     inputs:
       date:
