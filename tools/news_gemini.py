@@ -792,6 +792,20 @@ class Busy(Exception):
     pass
 
 
+EVENT = re.compile(r"\b(release|releasing|visit\w*|receiv\w*|presenting|inaugurat\w*|swearing|address\w*|delegation|shri|smt|dr|governor|sir|mr|mrs|with|devils?|protest|accident|fire)\b", re.I)
+
+
+def of_album(title, name):
+    """The title of an album picture must name the thing of the album, and must not be about an event or a person."""
+    t = ca.key(re.sub(r"_", " ", title))
+    if EVENT.search(t) or re.search(r"\.(png|gif)$", title.strip(), re.I) or re.search(r"\b(1[5-9]\d\d)\b", t):
+        return False
+    return bool(THING.search(t)) or any(len(w) >= 3 and w not in ("india", "indian", "the", "and", "new", "delhi", "2013") and w.rstrip("s") in t for w in ca.key(name).split())
+
+
+THING = re.compile(r"\b(building|hq|refinery|expressway|highway|road|marg|library|stepwell|step well|vav|village|kutch|dam|canal|port|station|temple|museum|fort|lake|stadium|hospital|rbi (?:patna|bhubaneswar)|farm|field)\b")
+
+
 def find_image(web, q):
     """A free Commons photo that clearly shows the thing asked for, or None."""
     return next(iter(find_images(web, q)), None)
@@ -835,6 +849,9 @@ def find_images(web, q, album=False, most=1):
             continue
         if PERSON.search(re.sub(r"[_|]", " ", f"{title} {md.get('Categories', '')}")) or re.search(r"\b(19|20)\d\d births|living people", about, re.I):
             why["person"] = why.get("person", 0) + 1
+            continue
+        if album and not of_album(title, name):
+            why["title"] = why.get("title", 0) + 1
             continue
         have = ca.key(re.sub(r"_", " ", about))
         if not album and sum(x.rstrip("s") in have for x in need) < max(1, round(len(need) * 0.75)):
