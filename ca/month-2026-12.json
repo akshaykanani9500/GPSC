@@ -1,6 +1,6 @@
 {
  "m": "2026-12",
- "n": 48,
+ "n": 47,
  "days": 4,
  "cats": [
   {
@@ -370,13 +370,6 @@
      "one": "Dweepotsav is the tourism festival of the Andaman and Nicobar Islands, held at Sri Vijaya Puram (earlier Port Blair).",
      "cat": "Culture",
      "reg": "India"
-    },
-    {
-     "id": "2026-12-28-1",
-     "d": "2026-12-28",
-     "one": "Prime Minister Narendra Modi mentioned Dholavira in the 141st episode of Mann Ki Baat.",
-     "cat": "Culture",
-     "reg": "Gujarat"
     }
    ]
   },

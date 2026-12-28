@@ -37,7 +37,7 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 UA = "GPSC-daily-news/1.0 (non-commercial study site; Python urllib)"
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
-MAX_CALLS = 12          # Gemini calls in one run. The free Flash limit seen in Dec 2026 was 20 a day, 5 a minute.
+MAX_CALLS = 15          # Gemini calls in one run. The free Flash limit seen in Dec 2026 was 20 a day, 5 a minute.
 GAP = 13                # seconds between two calls
 WANT, LEAST, MOST_CAT = 12, 10, 3
 CONTENT = Path(__file__).resolve().parent.parent / "content"
@@ -254,10 +254,10 @@ def collect(web, robots, now, hours):
 
 
 def known(d):
-    """Headlines, one-liners and links of the 7 days before d."""
+    """Headlines, one-liners and links of the 10 days before d."""
     out, d0 = [], dt.date.fromisoformat(d)
     for p in ca.day_files():
-        if 1 <= (d0 - dt.date.fromisoformat(p.stem)).days <= 7:
+        if 1 <= (d0 - dt.date.fromisoformat(p.stem)).days <= 10:
             try:
                 out += [(i["t"], i.get("one", ""), {s["u"] for s in i["src"]}) for i in json.loads(p.read_text(encoding="utf-8"))["items"]]
             except (ValueError, KeyError, TypeError):
@@ -451,6 +451,7 @@ def arr(x):
 INT, STR = {"type": "integer"}, {"type": "string"}
 PICK = obj(picks=arr(obj(inputs=arr(INT), score=INT, cat={"type": "string", "enum": ca.CATS}, reg={"type": "string", "enum": sorted(ca.REGS)})))
 CARDS = obj(cards=arr(obj(item=INT, t=STR, short=STR, one=STR, facts=arr(STR), used=arr(INT), static=INT, imgq=STR)))
+JUDGE = obj(rows=arr(obj(card=INT, verdict={"type": "string", "enum": ["new", "repeat", "update"]}, old=INT, change=STR)))
 QUIZ = obj(questions=arr(obj(item=INT, q=STR, options=arr(STR), right=STR, e=STR)))
 
 
@@ -500,6 +501,18 @@ def card_prompt(batch, notes_for, day, faults=None):
         if faults:
             out.append("Your last card for this item was refused: " + "; ".join(faults[p["id"]]) + ". Write it again.")
     return "\n".join(out)
+
+
+def judge_prompt(new, old):
+    """Is each new card really new for a student who has read all the old ones?"""
+    return ("A student has already read the OLD cards. Compare every NEW card with the OLD cards and with the NEW cards above it.\n"
+            "- repeat: the same event, speech, decision, scheme launch, report or match is already there, also when the words or the angle differ, and nothing has changed since.\n"
+            "- update: the same story, but something has changed after the old card: a new stage (planned, then approved, opened, notified), a new figure, date, winner or ruling.\n"
+            "- new: a different event. The same person, place or scheme alone does not make a repeat.\n"
+            "Give one row for every NEW card: card = its number, verdict, old = number of the card it repeats or updates (0 for new), "
+            "change = for update only: what is new, at most 16 words, only from the NEW card; otherwise an empty text.\n"
+            'Shape: {"rows":[{"card":101,"verdict":"new","old":0,"change":""}]}\n\nOLD\n'
+            + "\n".join(f"{k}. {t} - {o}" for k, (t, o) in enumerate(old, 1)) + "\n\nNEW\n" + "\n".join(f"{k}. {c['t']} - {c['one']} {' '.join(c['facts'])}" for k, c in new))
 
 
 def quiz_prompt(items, n, have):
@@ -1046,9 +1059,7 @@ def make_day(d, web, key, now, rnd):
             for p in todo:
                 c = got.get(p["id"])
                 E = check_card(c, p) if c else ["no card came"]
-                if not E and any(alike(c["t"], t) or alike(c["one"], o) or same_story(c["t"] + " " + c["one"], t + " " + o) for t, o, _ in old + [(k["t"], k["one"], 0) for k in cards]):
-                    say(f"  dropped (repeat): {c['t']}")
-                    continue
+                twin = not E and any(alike(c["t"], t) or alike(c["one"], o) or same_story(c["t"] + " " + c["one"], t + " " + o) for t, o, _ in old + [(k["t"], k["one"], 0) for k in cards])
                 if E:
                     faults[p["id"]] = E
                     again.append(p)
@@ -1063,10 +1074,39 @@ def make_day(d, web, key, now, rnd):
                 src = [{"n": x["src"], "u": x["u"]} for x in p["in"] if x["n"] in c["used"]]
                 cards.append({"id": "", "t": c["t"].strip().rstrip("."), "cat": p["cat"], "reg": p["reg"], "short": " ".join(c["short"].split()), "one": " ".join(c["one"].split()),
                               "facts": [" ".join(f.split()) for f in c["facts"]], "static": fx, "img": None,
-                              "imgq": "" if PERSON.search(str(c.get("imgq"))) else " ".join(str(c.get("imgq") or "").split())[:60], "src": src, "_p": p["id"]})
+                              "imgq": "" if PERSON.search(str(c.get("imgq"))) else " ".join(str(c.get("imgq") or "").split())[:60], "src": src, "_p": p["id"], "_twin": twin, "_seen": False})
             if not again:
                 return
             todo = again
+
+    def judge():
+        """Drops repeats of the last days and of today. A story with a real change stays and says what changed."""
+        new = [(100 + k, c) for k, c in enumerate(cards, 1)]
+        if not any(not c["_seen"] for _, c in new):
+            return
+        j = gem.ask(judge_prompt(new, [(t, o) for t, o, _ in old]), JUDGE)
+        rows = {x["card"]: x for x in (j or {}).get("rows") or [] if isinstance(x, dict) and type(x.get("card")) is int}
+        keep = []
+        for k, c in new:
+            x = rows.get(k) or {}
+            v, o = x.get("verdict"), x.get("old") if type(x.get("old")) is int else 0
+            known_old = 1 <= o <= len(old) or 101 <= o < k
+            if v == "repeat" and known_old or (v not in ("new", "update", "repeat") and c["_twin"]):
+                say(f"  dropped (repeat): {c['t']}" + (f" = {old[o - 1][0]}" if 1 <= o <= len(old) else ""))
+                continue
+            if v == "update" and 1 <= o <= len(old):
+                ch = " ".join(str(x.get("change") or "").split()).rstrip(".")
+                text = " ".join([c["t"], c["short"], c["one"], *c["facts"]])
+                if not 3 <= len(ch.split()) <= 20 or bad_numbers(ch, text):
+                    if c["_twin"]:
+                        say(f"  dropped (no clear change): {c['t']}")
+                        continue
+                else:
+                    c["upd"] = ch
+                    say(f"  update: {c['t']} | {ch}")
+            c["_seen"] = True
+            keep.append(c)
+        cards[:] = keep
 
     def gu():
         return sum(c["reg"] == "Gujarat" for c in cards)
@@ -1080,8 +1120,10 @@ def make_day(d, web, key, now, rnd):
             batch = choose(need, max(0, 5 - gu()))
             for k in range(0, len(batch), 8):
                 write(batch[k:k + 8])
+            judge()
             if gu() < 3:
                 write(choose(6, 6, only_gu=True)[:6])
+                judge()
             if gu() >= 3 and len(cards) >= (WANT if gem.calls <= MAX_CALLS - 6 else LEAST):
                 break
         if len(cards) >= LEAST and gu() >= 3:
@@ -1099,7 +1141,8 @@ def make_day(d, web, key, now, rnd):
     sel.sort(key=lambda c: c["_p"])
     for k, c in enumerate(sel, 1):
         c["id"] = f"{d}-{k}"
-        del c["_p"]
+        for x in ("_p", "_twin", "_seen"):
+            del c[x]
     qs = []
     for ask in (14, 8):
         qs += clean_quiz(gem.ask(quiz_prompt(sel, ask, qs), QUIZ, lite=True), sel, qs)

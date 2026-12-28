@@ -130,6 +130,8 @@ def check_items(d, items, E):
         facts = it.get("facts")
         if not (isinstance(facts, list) and 2 <= len(facts) <= 4 and all(text(f) for f in facts)):
             E.append(f"{w}: needs 2-4 facts")
+        if "upd" in it and not (text(it["upd"]) and words(it["upd"]) <= 22):
+            E.append(f"{w}: upd (what changed) must be 1-22 words, or left out")
         if not text(it.get("static")):
             E.append(f"{w}: no static line")
         src = it.get("src")
@@ -202,7 +204,7 @@ def check_repeats(d, items, E):
             continue
         for n, it in enumerate(items, 1):
             for o in old:
-                if same_story(str(it.get("t", "")), str(o.get("t", ""))):
+                if not it.get("upd") and same_story(str(it.get("t", "")), str(o.get("t", ""))):
                     E.append(f"item {n}: headline already used on {p.stem}: {it.get('t')}")
 
 

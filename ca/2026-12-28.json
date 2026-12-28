@@ -3,33 +3,6 @@
  "by": "gemini",
  "items": [
   {
-   "id": "2026-12-28-1",
-   "t": "Prime Minister Narendra Modi mentioned Dholavira during Mann Ki Baat broadcast",
-   "cat": "Culture",
-   "reg": "Gujarat",
-   "short": "Prime Minister Narendra Modi mentioned the historic heritage site Dholavira in Gujarat during the 141st episode of Mann Ki Baat broadcast on Sunday. He spoke about India gaining global recognition for cultural heritage. He noted the inclusion of Dholavira, Moidams of Assam, Maratha period forts, and Sarnath to the UNESCO list.",
-   "one": "Prime Minister Narendra Modi mentioned Dholavira in the 141st episode of Mann Ki Baat.",
-   "facts": [
-    "Prime Minister Narendra Modi spoke in the 141st episode of Mann Ki Baat.",
-    "Dholavira is located in Gujarat.",
-    "Sarnath was recently added to UNESCO."
-   ],
-   "static": "Dholavira became a UNESCO World Heritage Site on 27 July 2021, the fourth of Gujarat.",
-   "img": {
-    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Dholavira_gujarat.jpg/960px-Dholavira_gujarat.jpg",
-    "credit": "Himalyan",
-    "lic": "CC BY-SA 3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Dholavira_gujarat.jpg"
-   },
-   "imgq": "Dholavira",
-   "src": [
-    {
-     "n": "DeshGujarat",
-     "u": "https://deshgujarat.com/2026/12/27/pm-modi-mentions-gujarats-dholavira-in-mann-ki-baat/"
-    }
-   ]
-  },
-  {
    "id": "2026-12-28-2",
    "t": "Proposals received for three dedicated chemical parks under BHAVYA Rasayan Scheme",
    "cat": "Schemes",

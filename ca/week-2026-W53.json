@@ -2,17 +2,11 @@
  "w": "2026-W53",
  "from": "2026-12-28",
  "to": "2027-01-03",
- "n": 12,
+ "n": 11,
  "days": [
   {
    "d": "2026-12-28",
    "items": [
-    {
-     "id": "2026-12-28-1",
-     "one": "Prime Minister Narendra Modi mentioned Dholavira in the 141st episode of Mann Ki Baat.",
-     "cat": "Culture",
-     "reg": "Gujarat"
-    },
     {
      "id": "2026-12-28-2",
      "one": "Three dedicated chemical parks are planned under the BHAVYA Rasayan Scheme.",

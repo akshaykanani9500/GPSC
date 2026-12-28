@@ -101,6 +101,9 @@ class Fake:
                 return a
         return 200, json.dumps({"candidates": [{"content": {"parts": [{"text": "thinking", "thought": True}, {"text": json.dumps(self.answer(prompt))}]}}]}).encode()
 
+    def verdict(self, k, line):
+        return {"card": k, "verdict": "new", "old": 0, "change": ""}
+
     def answer(self, p):
         if "NEWS LIST" in p:
             n = int(re.search(r"Choose the (\d+)", p)[1])
@@ -109,6 +112,8 @@ class Fake:
                 s = next(s for s in STORIES if s["t"] in m[4])
                 out.append({"inputs": [int(m[1]), 9999], "cat": "Gujarat" if s["guj"] else ca.CATS[1 + s["n"] % 12], "reg": "Gujarat" if s["guj"] else "India"})
             return {"picks": out[:n]}
+        if "\n\nOLD\n" in p:
+            return {"rows": [self.verdict(int(m[1]), m[2]) for m in re.finditer(r"(?m)^(1\d\d)\. (.*)$", p.split("\nNEW\n")[1])]}
         if "=== ITEM" in p:
             out = []
             for m in re.finditer(r"=== ITEM (\d+) .*?\n\[text (\d+)\] [^:]*: (.*)", p):
@@ -267,6 +272,31 @@ class News(unittest.TestCase):
         code, out = self.go(Fake())
         self.assertEqual(code, 1)  # the five Gujarat stories were used yesterday
         self.assertRegex(out, r"1[23] candidates")  # a local story of another state may have been skipped yesterday
+
+    def test_same_news_comes_back_only_when_it_changed(self):
+        """Gemini names a repeat and an update; the repeat goes, the update says what is new."""
+        self.assertEqual(self.go(Fake(stories=STORIES[:12]), now=NOW)[0], 0)
+        x = json.loads((self.tmp / f"{D}.json").read_text().replace(D, "2027-01-04"))
+        (self.tmp / f"{D}.json").unlink()
+        first = x["items"][0]["t"]
+        x["items"] = x["items"][5:11]
+        (self.tmp / "2027-01-04.json").write_text(json.dumps(x))
+
+        class Judge(Fake):
+            def verdict(self, k, line):
+                if k == 101:
+                    return {"card": k, "verdict": "repeat", "old": 1, "change": ""}
+                if k == 102:
+                    return {"card": k, "verdict": "update", "old": 2, "change": "The mission is now open"}
+                if k == 103:
+                    return {"card": k, "verdict": "update", "old": 3, "change": "It now costs Rs 98765 crore"}
+                return super().verdict(k, line)
+        code, out = self.go(Judge())
+        self.assertEqual(code, 0, out)
+        self.assertIn("dropped (repeat)", out)
+        y = self.day()
+        self.assertEqual([i["upd"] for i in y["items"] if "upd" in i], ["The mission is now open"])  # an invented number is never shown
+        self.assertEqual(ca.validate(D, y), [])
 
     def test_dates(self):
         for d in ("2027-01-06", "2026-12-20", "x"):

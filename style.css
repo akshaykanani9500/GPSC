@@ -390,3 +390,9 @@ label.f>span.row{display:flex}
 @media(max-height:480px){#toasts,.focus #toasts{bottom:auto;top:calc(.4rem + var(--st))}}
 .quiet.wrap{gap:0 .5rem}.quiet.wrap .grow{flex:1 1 16rem}.quiet .btn.plain{padding-inline:.25rem;margin-right:.75rem}
 .file{position:absolute;width:1px;height:1px;opacity:0}
+
+/* get today's news, and what changed in a story */
+.getb h2{font-size:1.125rem;margin-bottom:.25rem}
+.getp{height:.5rem;border-radius:1rem;background:var(--line);overflow:hidden;margin-top:.8rem}.getp i{display:block;height:100%;background:var(--pri,var(--ink));border-radius:1rem;transition:width .6s}
+.olist{padding-left:1.4rem;margin:.6rem 0 1rem}.olist li{margin:.35rem 0}
+.nc .upd{margin-bottom:.4rem;padding:.4rem .6rem;border-left:3px solid var(--ok);background:var(--ok-t);border-radius:.4rem;font-size:.95em}

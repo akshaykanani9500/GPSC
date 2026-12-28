@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-28T01:00:09Z",
+ "updated": "2026-12-28T02:18:34Z",
  "days": [
   {
    "d": "2026-12-28",
-   "n": 12,
+   "n": 11,
    "heads": [
-    "Prime Minister Narendra Modi mentioned Dholavira during Mann Ki Baat broadcast",
     "Proposals received for three dedicated chemical parks under BHAVYA Rasayan Scheme",
-    "Union Home Minister Amit Shah launched development works in Sanand Assembly constituency"
+    "Union Home Minister Amit Shah launched development works in Sanand Assembly constituency",
+    "South Korea begins building nuclear-powered submarine and seeks US fuel"
    ]
   },
   {
@@ -43,7 +43,7 @@
    "w": "2026-W53",
    "from": "2026-12-28",
    "to": "2027-01-03",
-   "n": 12
+   "n": 11
   },
   {
    "w": "2026-W52",
@@ -55,7 +55,7 @@
  "months": [
   {
    "m": "2026-12",
-   "n": 48
+   "n": 47
   }
  ]
 }

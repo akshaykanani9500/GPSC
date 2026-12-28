@@ -4,14 +4,14 @@ const NEWS = { idx: null, at: 0, old: false, bad: false, days: {}, weeks: {}, mo
 const RAW = 'https://raw.githubusercontent.com/akshaykanani9500/GPSC/main/'; // the repo itself: newer than the site while GitHub Pages is still building
 async function getFrom(src, p) {
   const stop = new AbortController(), t = setTimeout(() => stop.abort(), 5000);
-  try { const r = await fetch((src === 'raw' ? RAW : '') + p, src === 'raw' ? { signal: stop.signal, cache: 'no-cache', referrerPolicy: 'no-referrer' } : { signal: stop.signal }); if (!r.ok) throw new Error('load'); const txt = await r.text(), j = JSON.parse(txt); if (src === 'raw' && window.caches) caches.open('gpsc2-news').then(c => c.put(new URL(p, location.href.split('#')[0]).href, new Response(txt, { headers: { 'Content-Type': 'application/json' } }))).catch(() => { }); return { j, old: !!r.headers.get('x-cached') }; }
+  try { const r = src === 'api' ? await gh('contents/' + p + '?ref=main', { accept: 'application/vnd.github.raw+json', cache: 'no-store' }) : await fetch((src === 'raw' ? RAW : '') + p, src === 'raw' ? { signal: stop.signal, cache: 'no-cache', referrerPolicy: 'no-referrer' } : { signal: stop.signal }); if (!r.ok) throw new Error('load'); const txt = await r.text(), j = JSON.parse(txt); if (src !== 'site' && window.caches) caches.open('gpsc2-news').then(c => c.put(new URL(p, location.href.split('#')[0]).href, new Response(txt, { headers: { 'Content-Type': 'application/json' } }))).catch(() => { }); return { j, old: !!r.headers.get('x-cached') }; }
   finally { clearTimeout(t); }
 }
 async function getIndex() { // the copy with the newest day
-  const l = (await Promise.allSettled([getFrom('site', 'ca/index.json'), getFrom('raw', 'ca/index.json')])).map((x, i) => x.status === 'fulfilled' && x.value.j && Array.isArray(x.value.j.days) ? Object.assign(x.value, { src: i ? 'raw' : 'site' }) : null).filter(Boolean);
+  const l = (await Promise.allSettled([getFrom('site', 'ca/index.json'), getFrom('raw', 'ca/index.json')].concat(NEWS.api ? [getFrom('api', 'ca/index.json')] : []))).map((x, i) => x.status === 'fulfilled' && x.value.j && Array.isArray(x.value.j.days) ? Object.assign(x.value, { src: ['site', 'raw', 'api'][i] }) : null).filter(Boolean);
   if (!l.length) throw new Error('load'); const top = x => x.j.days.reduce((m, y) => y.d > m ? y.d : m, '') + (x.j.updated || ''); l.sort((a, b) => a.old - b.old || (top(a) < top(b) ? 1 : top(a) > top(b) ? -1 : 0)); NEWS.src = l[0].src; return [l[0].j, l[0].old];
 }
-async function getJSON(p) { const o = NEWS.src === 'raw' ? ['raw', 'site'] : ['site', 'raw']; let r = null; try { r = await getFrom(o[0], p); } catch (e) { } if (!r || (r.old && navigator.onLine)) { try { r = await getFrom(o[1], p); } catch (e) { } } if (!r) throw new Error('load'); return [r.j, r.old]; }
+async function getJSON(p) { const o = NEWS.src === 'api' ? ['api', 'raw'] : NEWS.src === 'raw' ? ['raw', 'site'] : ['site', 'raw']; let r = null; try { r = await getFrom(o[0], p); } catch (e) { } if (!r || (r.old && navigator.onLine)) { try { r = await getFrom(o[1], p); } catch (e) { } } if (!r) throw new Error('load'); return [r.j, r.old]; }
 const wait_ = {}; // one request per file at a time, then draw again
 function fetchOnce(key, fn) { if (!wait_[key]) wait_[key] = fn().finally(() => { delete wait_[key]; if (route[0] === 'news' || route[0] === 'today') render(); }); return wait_[key]; }
 function loadIndex(force) { if (NEWS.at && !force && Date.now() - NEWS.at < 6e5) return; fetchOnce('i', async () => { try { const [j, old] = await getIndex(); NEWS.idx = j; NEWS.old = old; NEWS.bad = false; } catch (e) { NEWS.bad = true; } NEWS.at = Date.now() - (NEWS.bad ? 54e4 : 0); if (NEWS.bad && !NEWS.retry) { NEWS.retry = 1; setTimeout(() => { if (NEWS.bad) loadIndex(true); }, 2500); } }); } // after a failure try again in a minute
@@ -51,15 +51,70 @@ function weekRow() { // on Today: a line for the Sunday and month revision
 VIEW.news = (tab, a, b) => {
   loadIndex(); const i = NEWS.idx;
   if (!i) return head('News') + (NEWS.bad ? note('', 'No news is saved on this device yet. Connect to the internet once. <button class="btn sm" data-a="newsTry">Try again</button>') : '<div class="skel" style="height:24rem"></div>');
-  if (!i.days.length) return head('News') + '<p class="empty">The first news comes at about 7 am.</p>';
+  if (!i.days.length) return head('News') + getBox();
+  if (tab === 'get') return getPage();
   if (tab == null && sunday()) tab = 'week';
   if (tab === 'week') return weekPage(a); if (tab === 'month') return monthPage(a); if (tab === 'days') return daysPage(); if (tab === 'heads') return headsPage(); if (tab === 'revisit') return revisitPage();
   return deckPage(tab === 'd' && a ? a : newest(), b);
 };
 A.newsTry = () => { NEWS.bad = false; loadIndex(true); render(); };
-const stale = d => { const n = newest(); return d === n && n < today() ? '<p class="quiet nq">Today\'s news comes at about 7 am. These cards are from ' + day(n, 'wd') + '.</p>' : NEWS.old ? '<p class="quiet nq">Offline. Last updated: ' + day(isoOf(new Date(NEWS.idx.updated))) + '.</p>' : ''; };
+const stale = d => { const n = newest(); return d === n && n < today() ? getBox(n) : NEWS.old ? '<p class="quiet nq">Offline. Last updated: ' + day(isoOf(new Date(NEWS.idx.updated))) + '.</p>' : ''; };
 const loadNote = x => x === null ? note('', 'These news cards are not saved on this device. Connect to the internet and open them again. <button class="btn sm" data-a="newsAgain">Try again</button>') : '<div class="skel" style="height:24rem"></div>';
 A.newsAgain = () => { ['days', 'weeks', 'months'].forEach(k => { for (const x in NEWS[k]) if (NEWS[k][x] === null) delete NEWS[k][x]; }); render(); };
+
+/* "Get today's news": starts the same job by hand. With a news key it is one tap, without it GitHub opens. */
+const NK = 'gpsc_newskey', JOB = 'gpsc_newsjob', JOBPAGE = 'https://github.com/akshaykanani9500/GPSC/actions/workflows/daily-news.yml';
+const newsKey = () => { try { return localStorage.getItem(NK) || ''; } catch (e) { return ''; } }, setLS = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) { } };
+const job = () => { try { const j = JSON.parse(localStorage.getItem(JOB) || 'null'); return j && j.d === today() ? j : null; } catch (e) { return null; } }, setJob = j => setLS(JOB, j && JSON.stringify(j));
+function gh(p, o) { o = o || {}; const h = { Accept: o.accept || 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }, k = o.key || newsKey(); if (k) h.Authorization = 'Bearer ' + k; return fetch('https://api.github.com/repos/akshaykanani9500/GPSC/' + p, { method: o.body ? 'POST' : 'GET', headers: h, body: o.body ? JSON.stringify(o.body) : undefined, cache: 'no-store', referrerPolicy: 'no-referrer' }); }
+function getBox(n) {
+  const j = job(), old = n ? ' These cards are from ' + day(n, 'wd') + '.' : '';
+  if (j && j.s === 'run') { watchJob(); return '<div class="card getb" role="status"><h2>Gemini is making today\'s news</h2><p class="muted">It takes about 3 to 5 minutes. You can go on studying, the cards open here by themselves.' + old + '</p><div class="getp"><i style="width:' + Math.min(95, Math.round((Date.now() - j.t) / 2400)) + '%"></i></div>' + (j.hand ? '<button class="btn sm" data-a="jobStop" style="margin-top:.8rem">I did not start it</button>' : '') + '</div>'; }
+  return '<div class="card getb"><h2>Today\'s news is not here yet</h2><p class="muted">' + (j && j.s === 'bad' ? esc(j.m) : 'It normally comes by itself before 7 am.') + old + '</p><div class="btns" style="margin-top:.8rem"><button class="btn pri" data-a="getNews">' + I.spark + 'Get today\'s news</button><button class="btn" data-a="newsTry">Look again</button></div></div>';
+}
+A.getNews = async (d, el) => {
+  if (!navigator.onLine) { toast('Connect to the internet first.'); return; }
+  await indexNow(); if (newest() === today()) { toast('Today\'s news is here'); go('news'); return; }
+  if (!newsKey()) { byHand(); return; }
+  if (el) { el.disabled = true; el.textContent = 'Starting...'; }
+  const m = await startJob(newsKey()); if (m) { setJob({ d: today(), t: Date.now(), s: 'bad', m }); } else setJob({ d: today(), t: Date.now(), s: 'run' }); render();
+};
+async function startJob(key) { // '' = started
+  try { const r = await gh('actions/workflows/daily-news.yml/dispatches', { key, body: { ref: 'main' } }); if (r.ok) return ''; return r.status === 401 ? 'The news key is wrong or has expired. Make a new one in Menu, Daily news.' : r.status === 403 || r.status === 404 ? 'The news key may not start the job. It needs the repo GPSC and "Actions: Read and write".' : 'GitHub is busy. Try again in a minute.'; }
+  catch (e) { return 'GitHub could not be reached. Check the internet and try again.'; }
+}
+function byHand() { sheet('Get today\'s news', '<p>Start it on GitHub, where you are signed in:</p><ol class="olist"><li>Tap <b>Open GitHub</b>.</li><li>Tap <b>Run workflow</b>, then the green <b>Run workflow</b> button.</li><li>Come back here. The cards come in 3 to 5 minutes.</li></ol><button class="btn pri full" data-a="handStart">' + I.out + 'Open GitHub</button><p class="sub" style="margin:1.25rem 0 .5rem">Do you want to start it with one tap next time?</p><button class="btn full" data-a="closeGo" data-to="news/get">Set up the one-tap button</button>'); }
+A.handStart = () => { window.open(JOBPAGE, '_blank', 'noopener'); setJob({ d: today(), t: Date.now(), s: 'run', hand: 1 }); setTimeout(() => { closeSheet(); render(); }, 400); };
+A.closeGo = d => { closeSheet(); setTimeout(() => go(...d.to.split('/')), 60); };
+A.jobStop = () => { setJob(null); render(); };
+async function indexNow() { NEWS.api = 1; NEWS.at = 0; delete NEWS.days[today()]; NEWS.weeks = {}; NEWS.months = {}; loadIndex(true); if (wait_.i) await wait_.i; }
+let watch = 0;
+function watchJob() { if (watch) return; watch = setInterval(lookJob, 20000); setTimeout(lookJob, 3000); }
+async function lookJob() {
+  const j = job(), stop = () => { clearInterval(watch); watch = 0; }; if (!j || j.s !== 'run') { stop(); return; } if (document.hidden || !navigator.onLine) return;
+  try {
+    const r = await gh('actions/workflows/daily-news.yml/runs?per_page=5'), l = r.ok ? ((await r.json()).workflow_runs || []) : [], mine = l.find(x => Date.parse(x.created_at) > j.t - 6e4);
+    if (mine && mine.status === 'completed') {
+      await indexNow(); stop();
+      if (newest() === today()) { setJob(null); toast('Today\'s news is ready'); } else setJob({ d: today(), t: Date.now(), s: 'bad', m: 'Gemini could not finish the news this time. Try again in 10 minutes.' });
+      if (route[0] === 'news') render(); return;
+    }
+  } catch (e) { }
+  if (Date.now() - j.t > 15 * 6e4) { await indexNow(); stop(); setJob(newest() === today() ? null : { d: today(), t: Date.now(), s: 'bad', m: 'The news did not come. Try again.' }); }
+  if (route[0] === 'news') render();
+}
+function getPage() {
+  const k = newsKey(), n = newest(), here = n === today(), url = 'https://github.com/settings/personal-access-tokens/new?name=GPSC%20news%20button&description=Starts%20the%20daily%20news%20job&expires_in=366&actions=write';
+  return topbar('Daily news', here ? 'Today\'s news is here' : 'Last news: ' + day(n, 'wd'), 'menu') + (here ? '<div class="card"><p>Gemini writes new cards every morning. If they are missing one day, a button to get them appears on the News page.</p></div>' : getBox(n)) +
+    '<div class="card"><h2>One-tap button</h2>' + (k ? '<p class="muted" style="margin:.4rem 0 1rem">A news key is saved on this device. "Get today\'s news" starts Gemini directly.</p><button class="btn" data-a="nkOff">Remove the key from this device</button>' :
+      '<p class="muted" style="margin:.4rem 0 1rem">Without a key the button opens GitHub and you tap Run workflow there. With a news key it is one tap. Do this once on each device.</p><h3>1. Make a key</h3><p class="muted" style="margin:.3rem 0 .6rem">Under "Repository access" choose "Only select repositories" and pick <b>GPSC</b>. "Actions" must be "Read and write". Then tap Generate token and copy it.</p><a class="btn sm" href="' + url + '" target="_blank" rel="noopener">' + I.out + 'Open the token page on GitHub</a><h3 style="margin:1.25rem 0 .5rem">2. Paste it here</h3><label class="f"><span>News key</span><span class="row" style="gap:.4rem"><input type="password" id="st" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_"><button class="btn sm" data-a="stShow">Show</button></span></label><button class="btn pri" data-a="nkSave">Save the key</button><p class="sub" style="margin-top:.9rem">This key can only start jobs of the GPSC repo. It stays on this device and is never in backups or in the shared file. It is not your Gemini key and not the Sync token.</p>') + '</div>';
+}
+A.nkSave = async (d, el) => {
+  const t = $('#st').value.trim(); if (!/^(github_pat_|gh[a-z]_)\w{20,}$/.test(t)) { toast('This does not look like a GitHub token. It starts with github_pat_.', { long: 1 }); return; } el.disabled = true; el.textContent = 'Checking...';
+  let ok = 0, m = 'GitHub could not be reached. Try again.'; try { const r = await gh('actions/workflows/daily-news.yml', { key: t }); ok = r.ok; if (!ok) m = r.status === 401 ? 'GitHub did not accept this key.' : 'This key cannot see the news job. Choose the repo GPSC and "Actions: Read and write".'; } catch (e) { }
+  if (!ok) { el.disabled = false; el.textContent = 'Save the key'; toast(m, { long: 1 }); return; } setLS(NK, t); toast('Saved. The button now works with one tap.', { long: 1 }); render();
+};
+A.nkOff = () => { setLS(NK, ''); render(); toast('The key is removed from this device'); };
 
 /* the deck: the top card can be dragged; right = read, left = revisit */
 function deckPage(d, idx) {
@@ -78,7 +133,7 @@ function deck(l, prog, d, f) {
   const list = f ? '<div class="list" style="margin-top:1rem">' + f.items.map((i, k) => '<a class="li' + (i.id === c.id ? ' cur' : '') + '" href="' + to('news', 'd', d, k) + '"><span class="grow"><b style="font-weight:' + (i.id === c.id ? 600 : 400) + '">' + esc(i.t) + '</b></span>' + (stateOf(i.id) === 'r' ? '<span class="tag">Read</span>' : stateOf(i.id) === 'k' ? '<span class="tag">Revisit</span>' : '') + '</a>').join('') + '</div>' : '';
   return '<div class="np"><div class="dk"><div class="deck" id="deck">' + (u ? card(u, 'under') : '') + card(c, 'top', openCard || (innerWidth >= 700 && innerWidth < 900)) + '</div><div class="deckbar"><button class="btn" data-a="swipe" data-v="k">' + I.back + 'Revisit</button><span class="muted num" style="align-self:center;white-space:nowrap">' + prog + '</span><button class="btn pri" data-a="swipe" data-v="r">Read' + I.next + '</button></div></div><aside class="side"><div class="card" style="margin:0">' + more(c) + '</div>' + list + '</aside></div>';
 }
-const card = (i, cls, open) => '<div class="nc ' + cls + (open ? ' open' : '') + '" data-keep="' + i.id + cls + (open ? 1 : 0) + '" data-id="' + i.id + '"' + (cls === 'under' ? ' aria-hidden="true"' : '') + '><div class="pic">' + (i.img && i.img.u && !badImg[i.img.u] ? '<img src="' + link(i.img.u) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' + (i.img.credit ? '<a class="cr" href="' + link(i.img.page || i.img.u) + '" target="_blank" rel="noopener">' + esc(i.img.credit) + (i.img.lic ? ', ' + esc(i.img.lic) : '') + '</a>' : '') : art(i.cat)) + '</div><div class="txt"><div class="row wrap" style="gap:.4rem"><span class="tag">' + esc(i.cat) + '</span>' + (i.reg && i.reg !== i.cat ? '<span class="tag">' + esc(i.reg) + '</span>' : '') + '<span class="muted" style="font-size:.8125rem">' + esc((i.src && i.src[0] || {}).n || '') + '</span></div><h2>' + esc(i.t) + '</h2><p>' + esc(i.short || (i.body || [])[0] || '') + '</p>' + (open ? '<div class="narrow">' + more(i) + '</div>' : '<p class="narrow tapme">Tap for exam facts</p>') + '</div><span class="stamp y">Read</span><span class="stamp k">Revisit</span></div>';
+const card = (i, cls, open) => '<div class="nc ' + cls + (open ? ' open' : '') + '" data-keep="' + i.id + cls + (open ? 1 : 0) + '" data-id="' + i.id + '"' + (cls === 'under' ? ' aria-hidden="true"' : '') + '><div class="pic">' + (i.img && i.img.u && !badImg[i.img.u] ? '<img src="' + link(i.img.u) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' + (i.img.credit ? '<a class="cr" href="' + link(i.img.page || i.img.u) + '" target="_blank" rel="noopener">' + esc(i.img.credit) + (i.img.lic ? ', ' + esc(i.img.lic) : '') + '</a>' : '') : art(i.cat)) + '</div><div class="txt"><div class="row wrap" style="gap:.4rem"><span class="tag">' + esc(i.cat) + '</span>' + (i.reg && i.reg !== i.cat ? '<span class="tag">' + esc(i.reg) + '</span>' : '') + '<span class="muted" style="font-size:.8125rem">' + esc((i.src && i.src[0] || {}).n || '') + '</span></div><h2>' + esc(i.t) + '</h2>' + (i.upd ? '<p class="upd"><b>What changed:</b> ' + esc(i.upd) + '</p>' : '') + '<p>' + esc(i.short || (i.body || [])[0] || '') + '</p>' + (open ? '<div class="narrow">' + more(i) + '</div>' : '<p class="narrow tapme">Tap for exam facts</p>') + '</div><span class="stamp y">Read</span><span class="stamp k">Revisit</span></div>';
 const more = i => '<h3 class="wide-only">Exam facts</h3><ul class="facts">' + (i.facts || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' + (i.static ? '<h3 style="margin:1rem 0 .25rem">From the syllabus</h3><p>' + esc(i.static) + '</p>' : '') + (i.body && i.body.length && i.short ? '<details style="margin:1rem -1rem 0;border-top:1px solid var(--line)"><summary>Read more' + I.down + '</summary><div style="padding:0 1rem .5rem">' + i.body.map(p => '<p style="margin-bottom:.7rem">' + esc(p) + '</p>').join('') + '</div></details>' : '') + '<div class="btns fit" style="margin-top:1rem"><button class="btn sm" data-a="aiNews" data-id="' + i.id + '" data-w="news">' + I.spark + 'Explain</button><button class="btn sm" data-a="aiNews" data-id="' + i.id + '" data-w="link">' + I.spark + 'Link to syllabus</button></div>' + aiSaved(i.id) + '<p class="sub" style="margin-top:.9rem">Source: ' + (i.src || []).map(s => '<a href="' + link(s.u) + '" target="_blank" rel="noopener">' + esc(s.n) + '</a>').join(', ') + '</p>';
 function deckEnd(d, f) {
   if (!f) return '<p class="empty">All kept cards are done.</p>'; const kept = f.items.filter(i => stateOf(i.id) === 'k').length, q = Object.values(S.att).filter(a => a.kind === 'ca' && a.day === d).sort((a, b) => b.t - a.t)[0];
