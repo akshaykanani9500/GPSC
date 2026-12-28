@@ -1,4 +1,631 @@
 {
+ "album:BrahMos": [
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Brahmos_imds.jpg/960px-Brahmos_imds.jpg",
+   "credit": "One half 3544",
+   "lic": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Brahmos_imds.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/BrahMos.jpg/960px-BrahMos.jpg",
+   "credit": "anurag",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:BrahMos.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/BrahMos_on_frigate_maquette.jpg/960px-BrahMos_on_frigate_maquette.jpg",
+   "credit": "Allocer",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:BrahMos_on_frigate_maquette.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/BrahMos_missile_boat_maquette_MAKS2009.jpg/960px-BrahMos_missile_boat_maquette_MAKS2009.jpg",
+   "credit": "Allocer",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:BrahMos_missile_boat_maquette_MAKS2009.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/BrahMos_missie_on_Lada_class_non-nuclear_submarine_maqette.jpg/960px-BrahMos_missie_on_Lada_class_non-nuclear_submarine_maqette.jpg",
+   "credit": "Allocer",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:BrahMos_missie_on_Lada_class_non-nuclear_submarine_maqette.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/BrahMos_missile_autonomous_launcher_maquette_MAKS2009.jpg/960px-BrahMos_missile_autonomous_launcher_maquette_MAKS2009.jpg",
+   "credit": "Allocer",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:BrahMos_missile_autonomous_launcher_maquette_MAKS2009.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/BrahMos_MAKS2009_back.jpg/960px-BrahMos_MAKS2009_back.jpg",
+   "credit": "Allocer",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:BrahMos_MAKS2009_back.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Brahmos_missle.JPG/960px-Brahmos_missle.JPG",
+   "credit": "Original uploaded by Ashlyak .",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Brahmos_missle.JPG"
+  }
+ ],
+ "album:Expressways in India": [],
+ "album:Gir National Park": [
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Lioness_Gir_10_Jan_2014_AJT_Johnsingh_DSCN0010.jpg/960px-Lioness_Gir_10_Jan_2014_AJT_Johnsingh_DSCN0010.jpg",
+   "credit": "A. J. T. Johnsingh, WWF-India and NCF",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lioness_Gir_10_Jan_2014_AJT_Johnsingh_DSCN0010.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Lions_artificial_waterhole_Gir_10_Jan_2014_AJTJ_DSCN9998.jpg/960px-Lions_artificial_waterhole_Gir_10_Jan_2014_AJTJ_DSCN9998.jpg",
+   "credit": "A. J. T. Johnsingh, WWF-India and NCF",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lions_artificial_waterhole_Gir_10_Jan_2014_AJTJ_DSCN9998.jpg"
+  }
+ ],
+ "album:Headquarters of the United Nations": [
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/UN_HQ.jpg/960px-UN_HQ.jpg",
+   "credit": "w:de:User:Majonaise",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:UN_HQ.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/ISS043-E-241995_-_View_of_New_York_City_-_Midtown_Manhattan_-_United_Nations_Headquarters_-_Roosevelt_Island_-_Central_Park_%28The_MET%2C_Jacqueline_Kennedy_Onassis_Reservoir%29_-_Harlem_-_Morningside_Park_%28cropped%29.jpg/960px-thumbnail.jpg",
+   "credit": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
+   "lic": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:ISS043-E-241995_-_View_of_New_York_City_-_Midtown_Manhattan_-_United_Nations_Headquarters_-_Roosevelt_Island_-_Central_Park_(The_MET,_Jacqueline_Kennedy_Onassis_Reservoir)_-_Harlem_-_Morningside_Park_(cropped).jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/UN_Building_and_Queensboro_Bridge_01.jpg/960px-UN_Building_and_Queensboro_Bridge_01.jpg",
+   "credit": "Joe Mabel",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:UN_Building_and_Queensboro_Bridge_01.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/UN_Building_and_Queensboro_Bridge_pano_01.jpg/960px-UN_Building_and_Queensboro_Bridge_pano_01.jpg",
+   "credit": "Joe Mabel",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:UN_Building_and_Queensboro_Bridge_pano_01.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/UN_Building_and_Queensboro_Bridge_pano_02.jpg/960px-UN_Building_and_Queensboro_Bridge_pano_02.jpg",
+   "credit": "Joe Mabel",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:UN_Building_and_Queensboro_Bridge_pano_02.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/UN_Building_and_north_from_the_East_River_01.jpg/960px-UN_Building_and_north_from_the_East_River_01.jpg",
+   "credit": "Joe Mabel",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:UN_Building_and_north_from_the_East_River_01.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/UN_Building_from_East_River_near_the_11th_Street_Basin_on_the_Queens_side.jpg/960px-UN_Building_from_East_River_near_the_11th_Street_Basin_on_the_Queens_side.jpg",
+   "credit": "Joe Mabel",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:UN_Building_from_East_River_near_the_11th_Street_Basin_on_the_Queens_side.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Hibakujumoku_in_the_United_Nations_Headquarters_%28New_York%29.jpg/960px-Hibakujumoku_in_the_United_Nations_Headquarters_%28New_York%29.jpg",
+   "credit": "Lifeinthecanopy",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hibakujumoku_in_the_United_Nations_Headquarters_(New_York).jpg"
+  }
+ ],
+ "album:Jawaharlal Nehru Stadium, Delhi": [
+  {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Jawaharlal_Nehru_Stadium1.jpg",
+   "credit": "Bhaumik J",
+   "lic": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jawaharlal_Nehru_Stadium1.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/JawaharLStadium1.jpg/960px-JawaharLStadium1.jpg",
+   "credit": "Mustafa Hasan",
+   "lic": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:JawaharLStadium1.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Nehru_Stadium.jpg/960px-Nehru_Stadium.jpg",
+   "credit": "Sudipadhikari",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nehru_Stadium.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Unknown_Tomb_in_the_vicinity_of_Jawaharlal_Nehru_Stadium_2012-09-14_17-28-04.jpg/960px-Unknown_Tomb_in_the_vicinity_of_Jawaharlal_Nehru_Stadium_2012-09-14_17-28-04.jpg",
+   "credit": "vplvpl",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Unknown_Tomb_in_the_vicinity_of_Jawaharlal_Nehru_Stadium_2012-09-14_17-28-04.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Jawahar_Lal_Nehru_Stadim%2C_Delhi.jpg/960px-Jawahar_Lal_Nehru_Stadim%2C_Delhi.jpg",
+   "credit": "KD7827",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jawahar_Lal_Nehru_Stadim,_Delhi.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Jawaharlal_Nehru_Stadium_Delhi.jpg/960px-Jawaharlal_Nehru_Stadium_Delhi.jpg",
+   "credit": "Subhajit Nag",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jawaharlal_Nehru_Stadium_Delhi.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Jawaharlal_Nehru_Stadium_Delhi_outside_view%2C_July_2016.jpg/960px-Jawaharlal_Nehru_Stadium_Delhi_outside_view%2C_July_2016.jpg",
+   "credit": "Sunnya343",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jawaharlal_Nehru_Stadium_Delhi_outside_view,_July_2016.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/JLN_Stadium_-_panoramio.jpg/960px-JLN_Stadium_-_panoramio.jpg",
+   "credit": "Arastu Gupta",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:JLN_Stadium_-_panoramio.jpg"
+  }
+ ],
+ "album:Libraries in India": [
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Bhabta_Hind_Library_-_Indian_National_Highway_34_-_Bhabta_-_Murshidabad_2013-03-23_7335.JPG/960px-Bhabta_Hind_Library_-_Indian_National_Highway_34_-_Bhabta_-_Murshidabad_2013-03-23_7335.JPG",
+   "credit": "Biswarup Ganguly",
+   "lic": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bhabta_Hind_Library_-_Indian_National_Highway_34_-_Bhabta_-_Murshidabad_2013-03-23_7335.JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/SaraswatiLibrary.jpg/960px-SaraswatiLibrary.jpg",
+   "credit": "Vishal0soni at Wikipedia",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:SaraswatiLibrary.jpg"
+  },
+  {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/2/25/Library_DSK.jpg",
+   "credit": "DSKICPUNE",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Library_DSK.jpg"
+  },
+  {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/5/57/Library_SBSC2.jpg",
+   "credit": "Shaheed Bhagat Singh College.",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Library_SBSC2.jpg"
+  },
+  {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Library_SBSC1.jpg",
+   "credit": "Shaheed Bhagat Singh College.",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Library_SBSC1.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Hell_is_empty_and_the_devils_aren%27t_here_either.jpg/960px-Hell_is_empty_and_the_devils_aren%27t_here_either.jpg",
+   "credit": "GPA666",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hell_is_empty_and_the_devils_aren%27t_here_either.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Anant_radha_vachan_Mandir.jpg/960px-Anant_radha_vachan_Mandir.jpg",
+   "credit": "Pipumun",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Anant_radha_vachan_Mandir.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Ali_Khan_Mahmudabad.jpg/960px-Ali_Khan_Mahmudabad.jpg",
+   "credit": "Agarwal97",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ali_Khan_Mahmudabad.jpg"
+  }
+ ],
+ "album:Narendra Modi Stadium": [
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Sardar_Patel_Stadium.JPG/960px-Sardar_Patel_Stadium.JPG",
+   "credit": "Amidtb994",
+   "lic": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sardar_Patel_Stadium.JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/SP_Stadium.JPG/960px-SP_Stadium.JPG",
+   "credit": "Amidtb994",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:SP_Stadium.JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/SP_STADIUM1.JPG/960px-SP_STADIUM1.JPG",
+   "credit": "Amidtb994",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:SP_STADIUM1.JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Sardar_Patel_Gujarat_Stadium_Ahmedabad.jpg/960px-Sardar_Patel_Gujarat_Stadium_Ahmedabad.jpg",
+   "credit": "Hardik jadeja",
+   "lic": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sardar_Patel_Gujarat_Stadium_Ahmedabad.jpg"
+  },
+  {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Iron_Bull_Motera_Stadium.jpg",
+   "credit": "Hardik jadeja",
+   "lic": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Iron_Bull_Motera_Stadium.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/View_of_Motera.JPG/960px-View_of_Motera.JPG",
+   "credit": "Chintan Varma",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:View_of_Motera.JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Ahmedabad2007-398.JPG/960px-Ahmedabad2007-398.JPG",
+   "credit": "Helfmann",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ahmedabad2007-398.JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Narendra_Modi_Stadium_view_from_the_gallery.jpg/960px-Narendra_Modi_Stadium_view_from_the_gallery.jpg",
+   "credit": "A Cricket Premi",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Narendra_Modi_Stadium_view_from_the_gallery.jpg"
+  }
+ ],
+ "album:New Parliament House, New Delhi": [],
+ "album:Oil refineries in India": [
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/The_Essar_Oil_Refinery.jpg/960px-The_Essar_Oil_Refinery.jpg",
+   "credit": "Abhisek Sarda",
+   "lic": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Essar_Oil_Refinery.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/High_flames_in_sky.jpg/960px-High_flames_in_sky.jpg",
+   "credit": "Bachheti",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:High_flames_in_sky.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Worlds_heaviest_reactor_erection_for_RUF_unit_at_Vizag_Refinery_Modernization_Project.jpg/960px-Worlds_heaviest_reactor_erection_for_RUF_unit_at_Vizag_Refinery_Modernization_Project.jpg",
+   "credit": "Rajiv Nair EIL",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Worlds_heaviest_reactor_erection_for_RUF_unit_at_Vizag_Refinery_Modernization_Project.jpg"
+  },
+  {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/3/32/Jamnagar_Refinery.jpg",
+   "credit": "Reliance Industries",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jamnagar_Refinery.jpg"
+  },
+  {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Haldia_Refinery.jpg",
+   "credit": "Indian Oil Corporation",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Haldia_Refinery.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Mumbai-refinery.jpg/960px-Mumbai-refinery.jpg",
+   "credit": "Used Photomator AI denoise and AI superresolution",
+   "lic": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Mumbai-refinery.jpg"
+  }
+ ],
+ "album:Parliament House, New Delhi": [],
+ "album:Rani ki vav": [
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/8_Patan_Ranki_Vav_%28_Step_wall_%29.JPG/960px-8_Patan_Ranki_Vav_%28_Step_wall_%29.JPG",
+   "credit": "Dharti Patel",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:8_Patan_Ranki_Vav_(_Step_wall_).JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Front_View_Of_Stepwell.JPG/960px-Front_View_Of_Stepwell.JPG",
+   "credit": "Harsh Patel",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Front_View_Of_Stepwell.JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Full_View_of_Rani_Ki_Vav_%28Step_Well%29.JPG/960px-Full_View_of_Rani_Ki_Vav_%28Step_Well%29.JPG",
+   "credit": "Harsh Patel",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Full_View_of_Rani_Ki_Vav_(Step_Well).JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/A_view_inside_the_Patan_stepwell_Modhera_Gujarat.jpg/960px-A_view_inside_the_Patan_stepwell_Modhera_Gujarat.jpg",
+   "credit": "Nagarjun Kandukuru from Bangalore, India",
+   "lic": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:A_view_inside_the_Patan_stepwell_Modhera_Gujarat.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Gujarat345.jpg/960px-Gujarat345.jpg",
+   "credit": "Weirdlywired193",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Gujarat345.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Gujarat32.jpg/960px-Gujarat32.jpg",
+   "credit": "Weirdlywired193",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Gujarat32.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Gujarat67.jpg/960px-Gujarat67.jpg",
+   "credit": "Weirdlywired193",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Gujarat67.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/220315_suntemp_raninivav089.jpg/960px-220315_suntemp_raninivav089.jpg",
+   "credit": "Miteshnathani",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:220315_suntemp_raninivav089.jpg"
+  }
+ ],
+ "album:Rashtrapati Bhavan": [
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Canon_outside_the_entrance_to_Rashtrapati_Bhawan%2C_Delhi.jpg/960px-Canon_outside_the_entrance_to_Rashtrapati_Bhawan%2C_Delhi.jpg",
+   "credit": "orvalrochefort",
+   "lic": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Canon_outside_the_entrance_to_Rashtrapati_Bhawan,_Delhi.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/In_delhi_006.JPG/960px-In_delhi_006.JPG",
+   "credit": "Atulburnwal",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:In_delhi_006.JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Kutub_Minar08.JPG/960px-Kutub_Minar08.JPG",
+   "credit": "Him.bhushan",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kutub_Minar08.JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Anglo-Indian_%283819948065%29.jpg/960px-Anglo-Indian_%283819948065%29.jpg",
+   "credit": "Prateek Rungta from Delhi, India",
+   "lic": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Anglo-Indian_(3819948065).jpg"
+  },
+  {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Members_of_the_Interim_Government_of_India.jpg",
+   "credit": "Unknown author Unknown author",
+   "lic": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Members_of_the_Interim_Government_of_India.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Delhi%2C_January_2012_%2815619205701%29.jpg/960px-Delhi%2C_January_2012_%2815619205701%29.jpg",
+   "credit": "Leon Yaakov from Tel Aviv, ISRAEL",
+   "lic": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Delhi,_January_2012_(15619205701).jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Cannon_%286613609597%29.jpg/960px-Cannon_%286613609597%29.jpg",
+   "credit": "generalising from Cambridge, UK",
+   "lic": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cannon_(6613609597).jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Elephant_statue_%286613607745%29.jpg/960px-Elephant_statue_%286613607745%29.jpg",
+   "credit": "generalising from Cambridge, UK",
+   "lic": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Elephant_statue_(6613607745).jpg"
+  }
+ ],
+ "album:Reserve Bank of India": [
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Nagpur_Reserve_Bank.JPG/960px-Nagpur_Reserve_Bank.JPG",
+   "credit": "Gppande",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nagpur_Reserve_Bank.JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/RBI_Patna.JPG/960px-RBI_Patna.JPG",
+   "credit": "Shivamsetu",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:RBI_Patna.JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/RBI_Bhubaneswar.jpg/960px-RBI_Bhubaneswar.jpg",
+   "credit": "Subhrasingh",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:RBI_Bhubaneswar.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Reserve_Bank_of_India%2C_Bhubaneswar.jpg/960px-Reserve_Bank_of_India%2C_Bhubaneswar.jpg",
+   "credit": "Subhrasingh",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Reserve_Bank_of_India,_Bhubaneswar.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Indian_10_Rupee_1858.jpg/960px-Indian_10_Rupee_1858.jpg",
+   "credit": "Phoenix14061990",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Indian_10_Rupee_1858.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Scommfyp2.png/960px-Scommfyp2.png",
+   "credit": "en:Reserve Bank of India",
+   "lic": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Scommfyp2.png"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Rohit_Jain_RBI.png/960px-Rohit_Jain_RBI.png",
+   "credit": "Reserve Bank of India",
+   "lic": "GODL-India",
+   "page": "https://commons.wikimedia.org/wiki/File:Rohit_Jain_RBI.png"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Poonam_Gupta_RBI.png/960px-Poonam_Gupta_RBI.png",
+   "credit": "Government of India",
+   "lic": "GODL-India",
+   "page": "https://commons.wikimedia.org/wiki/File:Poonam_Gupta_RBI.png"
+  }
+ ],
+ "album:Roads in Gujarat": [
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Bhavans-Circle-Baroda.jpg/960px-Bhavans-Circle-Baroda.jpg",
+   "credit": "No machine-readable author provided. Nichalp assumed (based on copyright",
+   "lic": "CC BY 2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Bhavans-Circle-Baroda.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Ahmedabad-Vadodara_Expressway.jpg/960px-Ahmedabad-Vadodara_Expressway.jpg",
+   "credit": "No machine-readable author provided. Nichalp assumed (based on copyright",
+   "lic": "CC BY-SA 2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Ahmedabad-Vadodara_Expressway.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Mill-Gandhinagar.jpg/960px-Mill-Gandhinagar.jpg",
+   "credit": "No machine-readable author provided. Nichalp assumed (based on copyright",
+   "lic": "CC BY-SA 2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Mill-Gandhinagar.jpg"
+  },
+  {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Girnar_A.jpg",
+   "credit": "Ashok modhvadia",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Girnar_A.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Busyudhana.jpg/960px-Busyudhana.jpg",
+   "credit": "Marwada",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Busyudhana.jpg"
+  },
+  {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/f/f8/GandhinagarRoad.jpg",
+   "credit": "Gaurav Raval",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:GandhinagarRoad.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Dr._Ambedkar_Marg.jpg/960px-Dr._Ambedkar_Marg.jpg",
+   "credit": "Shankhnath",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Dr._Ambedkar_Marg.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Gaurav_path_in_surat.JPG/960px-Gaurav_path_in_surat.JPG",
+   "credit": "Mihir Nanavati at en.wikipedia",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Gaurav_path_in_surat.JPG"
+  }
+ ],
+ "album:Solar power in India": [],
+ "album:Solar power plants in India": [],
+ "album:Sun Temple, Modhera": [
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Lonely_Pillors_Modhera.JPG/960px-Lonely_Pillors_Modhera.JPG",
+   "credit": "Uday Parmar / Parmar uday at en.wikipedia",
+   "lic": "CC BY 2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Lonely_Pillors_Modhera.JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Modhera_Sun_Temple_IN_IGP5816.jpg/960px-Modhera_Sun_Temple_IN_IGP5816.jpg",
+   "credit": "Archiraul88",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Modhera_Sun_Temple_IN_IGP5816.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Modhera_Sun_Temple_Torna.JPG/960px-Modhera_Sun_Temple_Torna.JPG",
+   "credit": "Dharti Patel",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Modhera_Sun_Temple_Torna.JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Modhera_Sun_Temple_-_ongoing_excavations.jpg/960px-Modhera_Sun_Temple_-_ongoing_excavations.jpg",
+   "credit": "Vu2sga",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Modhera_Sun_Temple_-_ongoing_excavations.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Modhera_Sun_Temple_Close_up_view.JPG/960px-Modhera_Sun_Temple_Close_up_view.JPG",
+   "credit": "Vikram Ural M.R.",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Modhera_Sun_Temple_Close_up_view.JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Bats_at_the_Sun_Temple%2C_Modhera.jpg/960px-Bats_at_the_Sun_Temple%2C_Modhera.jpg",
+   "credit": "Bernard Gagnon",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bats_at_the_Sun_Temple,_Modhera.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/21Gujarat.jpg/960px-21Gujarat.jpg",
+   "credit": "Weirdlywired193",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:21Gujarat.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Gudhamandapa%2C_back%2C_Sun_temple%2C_Modhera_%2816374729586%29.jpg/960px-Gudhamandapa%2C_back%2C_Sun_temple%2C_Modhera_%2816374729586%29.jpg",
+   "credit": "Nagarjun Kandukuru from Bangalore, India",
+   "lic": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Gudhamandapa,_back,_Sun_temple,_Modhera_(16374729586).jpg"
+  }
+ ],
+ "album:Supreme Court of India": [
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Release_of_%27Statement_of_Indian_Law%27_at_Rashtrapati_Bhawan%2C_New_Delhi_on_7th_April_2016.jpg/960px-Release_of_%27Statement_of_Indian_Law%27_at_Rashtrapati_Bhawan%2C_New_Delhi_on_7th_April_2016.jpg",
+   "credit": "Ajayndelhi",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Release_of_%27Statement_of_Indian_Law%27_at_Rashtrapati_Bhawan,_New_Delhi_on_7th_April_2016.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/D_gate_Entrance_of_the_Supreme_Court%2C_New_Delhi.jpg/960px-D_gate_Entrance_of_the_Supreme_Court%2C_New_Delhi.jpg",
+   "credit": "Pinakpani",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:D_gate_Entrance_of_the_Supreme_Court,_New_Delhi.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Inside_the_Supreme_Court_of_India._15.jpg/960px-Inside_the_Supreme_Court_of_India._15.jpg",
+   "credit": "Pinakpani",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Inside_the_Supreme_Court_of_India._15.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Composition_of_Supreme_Court_of_India_at_the_day_of_retirement_of_Justice_Prafulla_Chandra_Pant%2C_29_August_2017.jpg/960px-Composition_of_Supreme_Court_of_India_at_the_day_of_retirement_of_Justice_Prafulla_Chandra_Pant%2C_29_August_2017.jpg",
+   "credit": "MildGovernor",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Composition_of_Supreme_Court_of_India_at_the_day_of_retirement_of_Justice_Prafulla_Chandra_Pant,_29_August_2017.jpg"
+  }
+ ],
+ "album:Villages in Gujarat": [
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Beauty_at_its_best.JPG/960px-Beauty_at_its_best.JPG",
+   "credit": "Saraswatinarayan",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Beauty_at_its_best.JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Sketch_from_my_Tents_at_Akala%2C_Kattywar._13th_January_1869.jpg/960px-Sketch_from_my_Tents_at_Akala%2C_Kattywar._13th_January_1869.jpg",
+   "credit": "John Frederick Lester (1825-1915)",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sketch_from_my_Tents_at_Akala,_Kattywar._13th_January_1869.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/%E0%AA%B8%E0%AB%81%E0%AA%B0%E0%AA%9C%E0%AA%A8%E0%AA%97%E0%AA%B0.png/960px-%E0%AA%B8%E0%AB%81%E0%AA%B0%E0%AA%9C%E0%AA%A8%E0%AA%97%E0%AA%B0.png",
+   "credit": "DhruvPatel Surajnagar",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E0%AA%B8%E0%AB%81%E0%AA%B0%E0%AA%9C%E0%AA%A8%E0%AA%97%E0%AA%B0.png"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Virani_moti.jpg/960px-Virani_moti.jpg",
+   "credit": "Vinod Aacharya",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Virani_moti.jpg"
+  },
+  {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Bodvank_village.jpg",
+   "credit": "Itsalldestiny",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bodvank_village.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Manjal_kutch.jpg/960px-Manjal_kutch.jpg",
+   "credit": "Alex benzema",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Manjal_kutch.jpg"
+  }
+ ],
+ "coal train india railway": {
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Transportation_of_coal_by_railway_in_India.jpg/960px-Transportation_of_coal_by_railway_in_India.jpg",
+  "credit": "Suyash.dwivedi",
+  "lic": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Transportation_of_coal_by_railway_in_India.jpg"
+ },
  "dholavira": {
   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Dholavira_gujarat.jpg/960px-Dholavira_gujarat.jpg",
   "credit": "Himalyan",
@@ -16,5 +643,11 @@
   "credit": "Pinakpani",
   "lic": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India,_inside_buildings_02.jpg"
+ },
+ "telecommunication tower india": {
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Puri_01a_%2828039069470%29.jpg/960px-Puri_01a_%2828039069470%29.jpg",
+  "credit": "juggadery",
+  "lic": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Puri_01a_(28039069470).jpg"
  }
 }

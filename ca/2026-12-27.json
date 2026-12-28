@@ -51,7 +51,12 @@
     "India's earlier Commonwealth Games: Delhi, 2010"
    ],
    "static": "The first Commonwealth Games (then British Empire Games) were held at Hamilton, Canada, in 1930, so 2030 is the centenary edition.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/JLN_Stadium_-_panoramio.jpg/960px-JLN_Stadium_-_panoramio.jpg",
+    "credit": "Arastu Gupta",
+    "lic": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:JLN_Stadium_-_panoramio.jpg"
+   },
    "imgq": "Narendra Modi Stadium Ahmedabad",
    "src": [
     {
@@ -82,7 +87,12 @@
     "Government's figure: nearly 50 crore people moved out of poverty"
    ],
    "static": "Poverty line committees in India: Lakdawala (1993), Tendulkar (2009) and Rangarajan (2014). NITI Aayog brings out the national MPI.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Nagpur_Reserve_Bank.JPG/960px-Nagpur_Reserve_Bank.JPG",
+    "credit": "Gppande",
+    "lic": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nagpur_Reserve_Bank.JPG"
+   },
    "imgq": "World Bank headquarters building",
    "src": [
     {
@@ -109,7 +119,12 @@
     "Banni grassland, Kutch: next possible cheetah site"
    ],
    "static": "The Ramsar Convention was signed in Iran in 1971; World Wetlands Day is 2 February. Nal Sarovar was Gujarat's first Ramsar site (2012).",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Lions_artificial_waterhole_Gir_10_Jan_2014_AJTJ_DSCN9998.jpg/960px-Lions_artificial_waterhole_Gir_10_Jan_2014_AJTJ_DSCN9998.jpg",
+    "credit": "A. J. T. Johnsingh, WWF-India and NCF",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lions_artificial_waterhole_Gir_10_Jan_2014_AJTJ_DSCN9998.jpg"
+   },
    "imgq": "Nal Sarovar bird sanctuary",
    "src": [
     {
@@ -136,7 +151,12 @@
     "Chess Grandmasters in India: 100"
    ],
    "static": "At Sarnath the Buddha gave his first sermon (Dharmachakra Pravartana). The Lion Capital of Ashoka found there is the State Emblem.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/UN_Building_and_Queensboro_Bridge_01.jpg/960px-UN_Building_and_Queensboro_Bridge_01.jpg",
+    "credit": "Joe Mabel",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:UN_Building_and_Queensboro_Bridge_01.jpg"
+   },
    "imgq": "Dhamek Stupa Sarnath",
    "src": [
     {
@@ -190,7 +210,12 @@
     "Dahod plant: D-9 electric locomotives with Siemens"
    ],
    "static": "The bullet train uses Japanese Shinkansen technology with a JICA loan. Gati Shakti Vishwavidyalaya, for transport studies, is at Vadodara.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Indian_10_Rupee_1858.jpg/960px-Indian_10_Rupee_1858.jpg",
+    "credit": "Phoenix14061990",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Indian_10_Rupee_1858.jpg"
+   },
    "imgq": "Shinkansen E5 series train",
    "src": [
     {
@@ -217,7 +242,12 @@
     "Organiser: Gujarat Sanskrit Sahitya Akademi"
    ],
    "static": "Rigveda: hymns; Yajurveda: sacrificial formulas; Samaveda: chants, linked with music; Atharvaveda: charms and healing.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Bats_at_the_Sun_Temple%2C_Modhera.jpg/960px-Bats_at_the_Sun_Temple%2C_Modhera.jpg",
+    "credit": "Bernard Gagnon",
+    "lic": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bats_at_the_Sun_Temple,_Modhera.jpg"
+   },
    "imgq": "Rigveda manuscript",
    "src": [
     {
@@ -248,7 +278,12 @@
     "Processing parks proposed: Gujarat, Maharashtra, Andhra Pradesh, Odisha"
    ],
    "static": "The main law is the Mines and Minerals (Development and Regulation) Act, 1957. District Mineral Foundations came with its 2015 amendment.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Rohit_Jain_RBI.png/960px-Rohit_Jain_RBI.png",
+    "credit": "Reserve Bank of India",
+    "lic": "GODL-India",
+    "page": "https://commons.wikimedia.org/wiki/File:Rohit_Jain_RBI.png"
+   },
    "imgq": "lithium ore spodumene mineral",
    "src": [
     {
@@ -275,7 +310,12 @@
     "21 islands carry the names of Param Vir Chakra winners"
    ],
    "static": "Ross, Neil and Havelock Islands are now Netaji Subhas Chandra Bose Dweep, Shaheed Dweep and Swaraj Dweep. Ten Degree Channel separates Andaman from Nicobar.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/21Gujarat.jpg/960px-21Gujarat.jpg",
+    "credit": "Weirdlywired193",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:21Gujarat.jpg"
+   },
    "imgq": "Cellular Jail Port Blair",
    "src": [
     {
@@ -333,7 +373,12 @@
     "Dark patterns: website designs that mislead users"
    ],
    "static": "The Central Consumer Protection Authority (CCPA) was set up under the 2019 Act. World Consumer Rights Day is 15 March.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Release_of_%27Statement_of_Indian_Law%27_at_Rashtrapati_Bhawan%2C_New_Delhi_on_7th_April_2016.jpg/960px-Release_of_%27Statement_of_Indian_Law%27_at_Rashtrapati_Bhawan%2C_New_Delhi_on_7th_April_2016.jpg",
+    "credit": "Ajayndelhi",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Release_of_%27Statement_of_Indian_Law%27_at_Rashtrapati_Bhawan,_New_Delhi_on_7th_April_2016.jpg"
+   },
    "imgq": "Vidhana Soudha Bengaluru",
    "src": [
     {
