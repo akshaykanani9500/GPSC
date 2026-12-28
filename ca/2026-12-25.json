@@ -19,7 +19,12 @@
     "Nuclear power target: 100 GW by 2047"
    ],
    "static": "Atomic energy is in the Union List (Entry 6). Gujarat's nuclear plant is at Kakrapar in Tapi district.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Supreme_Court_of_India%2C_inside_buildings_02.jpg/960px-Supreme_Court_of_India%2C_inside_buildings_02.jpg",
+    "credit": "Pinakpani",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India,_inside_buildings_02.jpg"
+   },
    "imgq": "nuclear power plant cooling towers",
    "src": [
     {

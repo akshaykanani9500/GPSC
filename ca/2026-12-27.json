@@ -19,7 +19,12 @@
     "'Digital arrest' has no place in Indian law"
    ],
    "static": "I4C (Indian Cyber Crime Coordination Centre) works under the Home Ministry. The IT Act dates from 2000; the Digital Personal Data Protection Act from 2023.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Supreme_Court_of_India%2C_inside_buildings_02.jpg/960px-Supreme_Court_of_India%2C_inside_buildings_02.jpg",
+    "credit": "Pinakpani",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India,_inside_buildings_02.jpg"
+   },
    "imgq": "computer keyboard security lock",
    "src": [
     {
