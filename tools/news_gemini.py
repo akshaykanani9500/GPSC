@@ -794,13 +794,21 @@ class Busy(Exception):
 
 def find_image(web, q):
     """A free Commons photo that clearly shows the thing asked for, or None."""
+    return next(iter(find_images(web, q)), None)
+
+
+def find_images(web, q, album=False, most=1):
+    """Photos for a search phrase, or, with album=True, from the Commons category of that name (this needs no search engine)."""
+    name = q
     q = re.sub(r"[^\w\s-]", " ", str(q or "")).strip()
     need = [w for w in ca.key(q).split() if len(w) > 2 and w not in ("india", "indian", "the", "and", "of")]
-    if not need or len(q) > 60 or PERSON.search(q):
-        return None
+    if not album and (not need or len(q) > 60 or PERSON.search(q)):
+        return []
     arg = {"action": "query", "format": "json", "formatversion": 2, "generator": "search", "gsrnamespace": 6, "gsrlimit": 12,
            "gsrsearch": f"{q} filetype:bitmap", "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 640,
            "iiextmetadatafilter": "LicenseShortName|Artist|Credit|ImageDescription|Categories|Restrictions|NonFree|UsageTerms", "iiextmetadatalanguage": "en"}
+    if album:
+        arg = {k: v for k, v in arg.items() if not k.startswith("gsr")} | {"generator": "categorymembers", "gcmtitle": "Category:" + name, "gcmtype": "file", "gcmlimit": 40}
     code, raw = web.get(COMMONS + "?" + urllib.parse.urlencode(arg), {"Accept": "application/json"})
     if code != 200:
         say(f"  picture '{q}': Commons HTTP {code}")
@@ -810,6 +818,7 @@ def find_image(web, q):
         say(f"  picture '{q}': Commons search is busy")
         raise Busy()
     pages = (got.get("query") or {}).get("pages") or []
+    out = []
     why = {} if pages else {"nothing came: " + json.dumps(got)[:120]: 1}
     for pg in sorted(pages, key=lambda x: x.get("index", 99)):
         im = (pg.get("imageinfo") or [{}])[0]
@@ -828,7 +837,7 @@ def find_image(web, q):
             why["person"] = why.get("person", 0) + 1
             continue
         have = ca.key(re.sub(r"_", " ", about))
-        if sum(x.rstrip("s") in have for x in need) < max(1, round(len(need) * 0.75)):
+        if not album and sum(x.rstrip("s") in have for x in need) < max(1, round(len(need) * 0.75)):
             why["not the thing"] = why.get("not the thing", 0) + 1
             continue
         u, page = im.get("thumburl") or im.get("url", ""), im.get("descriptionurl", "")
@@ -836,17 +845,33 @@ def find_image(web, q):
         E = []
         ca.check_img(img, "img", E)
         if not E:
-            return img
+            out.append(img)
+            if len(out) >= most:
+                return out
+            continue
         why[E[0]] = 1
-    say(f"  picture '{q}': none, {why}")
-    return None
+    if not out or album:
+        say(f"  {'album' if album else 'picture'} '{name}': {len(out)} found, {why}")
+    return out
 
 
-PLAIN = {"Gujarat": ["Rann of Kutch", "Sabarmati riverfront", "Gir forest", "Rani ki Vav", "Dwarka temple"], "Polity": ["Supreme Court of India building", "Parliament House New Delhi", "law books"],
-         "Schemes": ["Indian village", "wheat field India", "handloom weaving"], "Economy": ["Reserve Bank of India building", "container port", "Indian rupee coins"],
-         "Reports": ["library books", "New Delhi skyline"], "Science": ["laboratory microscope", "satellite dish", "circuit board"], "Environment": ["mangrove forest", "Bengal tiger", "wetland birds"],
-         "Defence": ["naval ship", "fighter aircraft", "submarine"], "International": ["United Nations building", "globe map"], "Awards": ["trophy", "gold medal"], "Persons": ["Rashtrapati Bhavan", "India Gate"],
-         "Culture": ["Indian temple", "Indian handicraft", "stepwell"], "Sports": ["cricket stadium", "running track", "hockey stick"]}
+# Commons categories by topic of the card (first match), then by its category. Things and places only.
+TOPIC = [(r"railway|train|vande bharat", ["Vande Bharat Express", "Railway stations in Gujarat"]), (r"submarine", ["Submarines of the Indian Navy", "Kalvari class submarine"]),
+         (r"navy|naval|warship|frigate", ["INS Vikrant (2013)", "Ships of the Indian Navy"]), (r"air force|fighter|aircraft", ["HAL Tejas", "Aircraft of the Indian Air Force"]),
+         (r"missile|army|defence|drdo", ["BrahMos", "HAL Tejas"]), (r"isro|satellite|space|rocket|gaganyaan", ["Satish Dhawan Space Centre", "Geosynchronous Satellite Launch Vehicle"]),
+         (r"solar", ["Solar power plants in India", "Solar power in India"]), (r"wind (?:power|farm|energy)|renewable", ["Wind farms in India", "Wind power in India"]), (r"nuclear", ["Nuclear power plants in India"]),
+         (r"\blion", ["Asiatic lion", "Gir National Park"]), (r"tiger", ["Panthera tigris tigris"]), (r"cheetah", ["Acinonyx jubatus"]), (r"mangrove|wetland|ramsar", ["Mangroves in India", "Nal Sarovar"]),
+         (r"port\b|shipping|maritime|export", ["Mundra Port", "Jawaharlal Nehru Port"]), (r"\brbi\b|reserve bank|bank|rupee|inflation|gdp", ["Reserve Bank of India", "Bombay Stock Exchange"]),
+         (r"supreme court|high court|judge", ["Supreme Court of India"]), (r"parliament|lok sabha|rajya sabha|bill\b|amendment", ["New Parliament House, New Delhi", "Parliament House, New Delhi"]),
+         (r"narmada|dam\b|irrigation|water", ["Sardar Sarovar Dam", "Narmada River"]), (r"farm|crop|agricultur|icar|seed|kisan", ["Agriculture in Gujarat", "Wheat fields in India", "Agriculture in India"]),
+         (r"ayush|ayurved|siddha|traditional medicine|health|hospital", ["Ayurveda", "Hospitals in Gujarat"]), (r"handloom|textile|khadi|saree|craft", ["Patola", "Handlooms in India"]),
+         (r"dholavira|harappa", ["Dholavira"]), (r"modhera|temple", ["Sun Temple, Modhera", "Somnath Temple"]), (r"gas|pipeline|petrol|refiner", ["Oil refineries in India", "Natural gas pipelines"]),
+         (r"cricket|ipl|trophy", ["Narendra Modi Stadium"]), (r"hockey|olympic|athlet|medal|games", ["Jawaharlal Nehru Stadium, Delhi", "Medals"]), (r"road|highway|expressway", ["Expressways in India", "Roads in Gujarat"]),
+         (r"tourism|tourist|hotel", ["Statue of Unity", "Rann of Kutch"]), (r"united nations|\bun\b|unesco|who\b", ["Headquarters of the United Nations", "United Nations Headquarters"])]
+ALBUM = {"Gujarat": ["Rani ki vav", "Sabarmati Riverfront", "Statue of Unity", "Rann of Kutch"], "Polity": ["Parliament House, New Delhi", "Supreme Court of India"], "Schemes": ["Villages in Gujarat", "Villages in India"],
+         "Economy": ["Reserve Bank of India", "Bombay Stock Exchange"], "Reports": ["Libraries in India", "National Library of India"], "Science": ["Indian Institute of Science", "Physical Research Laboratory"],
+         "Environment": ["Gir National Park", "Nal Sarovar"], "Defence": ["HAL Tejas", "INS Vikrant (2013)"], "International": ["Headquarters of the United Nations", "United Nations Headquarters"],
+         "Awards": ["Rashtrapati Bhavan"], "Persons": ["India Gate", "Rashtrapati Bhavan"], "Culture": ["Sun Temple, Modhera", "Rani ki vav"], "Sports": ["Narendra Modi Stadium"]}
 
 
 class Pictures:
@@ -854,7 +879,7 @@ class Pictures:
     LIMIT, PAUSE = 14, 5
 
     def __init__(self, web):
-        self.web, self.n, self.busy, self.new = web, 0, 0, False
+        self.web, self.n, self.asked, self.busy, self.new = web, 0, 0, 0, False
         try:
             self.lib = json.loads((ca.CA / "pics.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
@@ -878,32 +903,49 @@ class Pictures:
             self.lib[q], self.new = im, True
         return im
 
+    def album(self, name):
+        """Up to 8 pictures of a Commons category, asked once and then kept."""
+        k = "album:" + name
+        if k not in self.lib:
+            if self.asked >= 25:
+                return []
+            self.asked += 1
+            self.web.sleep(2)
+            try:
+                self.lib[k], self.new = find_images(self.web, name, album=True, most=8), True
+            except Busy:
+                return []
+        return self.lib[k]
+
     def save(self):
         if self.new:
             ca.write("pics.json", dict(sorted(self.lib.items())))
 
 
 def any_image(pics, i, taken):
-    """The phrase of the card, then a plain picture for the category, first one that is already in the library. Never the same picture twice in a day."""
-    plain = PLAIN.get(i["cat"], [])
-    k = sum(map(ord, i["id"])) % len(plain) if plain else 0
-    plain = plain[k:] + plain[:k]
-    first = i["imgq"]
-    if first and i["reg"] != "World" and first == first.lower():
-        first += " india"  # a road or a station in India, not just anywhere
-    for x in [first, *[q for q in plain if q.lower() in pics.lib], *[q for q in plain if q.lower() not in pics.lib][:1]]:
-        im = pics.get(x)
-        if im and im["u"] not in taken:
-            taken.add(im["u"])
-            return im
-    return None
+    """A named thing by search, then the album of the topic, then the album of the category. Never the same picture twice in a day."""
+    def first(ims):
+        ims = [im for im in ims if im]
+        k = sum(map(ord, i["id"])) % len(ims) if ims else 0
+        return next((im for im in ims[k:] + ims[:k] if im["u"] not in taken), None)
+
+    named = i["imgq"] and i["imgq"] != i["imgq"].lower()  # Dholavira, not "road"
+    im = first([pics.get(i["imgq"])]) if named else None
+    head = f"{i['t']} {i['one']} {i['imgq']}".lower()
+    for name in ([] if im else [n for rx, ns in TOPIC if re.search(rx, head) for n in ns][:4] + ALBUM.get(i["cat"], [])):
+        im = first(pics.album(name))
+        if im:
+            break
+    if im:
+        taken.add(im["u"])
+    return im
 
 
 def add_images(pics, x, d):
     """Looks for a picture for each item that has none yet. The search phrase stays, so that a later run can try again."""
     found, tried, taken = 0, 0, {i["img"]["u"] for i in x["items"] if i.get("img")}
     for i in x["items"]:
-        if i.get("img") or not i.get("imgq"):
+        if i.get("img"):
             continue
         tried += 1
         try:
