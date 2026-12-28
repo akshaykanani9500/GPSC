@@ -19,7 +19,12 @@
     "Final phase to finish by March 2031"
    ],
    "static": "The 22 languages are those of the Eighth Schedule. Good Governance Day (25 December) is the birth anniversary of Atal Bihari Vajpayee.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Coins_of_the_Indian_rupee.png/960px-Coins_of_the_Indian_rupee.png",
+    "credit": "ChiK",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Coins_of_the_Indian_rupee.png"
+   },
    "imgq": "Indian rupee coins",
    "src": [
     {
@@ -86,7 +91,12 @@
     "From Gujarat: Devanshi Manoj Rana, Surat (sports)"
    ],
    "static": "Guru Gobind Singh, the tenth Sikh Guru, founded the Khalsa in 1699 at Anandpur Sahib.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Canon_outside_the_entrance_to_Rashtrapati_Bhawan%2C_Delhi.jpg/960px-Canon_outside_the_entrance_to_Rashtrapati_Bhawan%2C_Delhi.jpg",
+    "credit": "orvalrochefort",
+    "lic": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Canon_outside_the_entrance_to_Rashtrapati_Bhawan,_Delhi.jpg"
+   },
    "imgq": "Rashtrapati Bhavan",
    "src": [
     {
@@ -253,7 +263,12 @@
     "Launch: 25 December 2026, Good Governance Day"
    ],
    "static": "BISAG-N also built the technology for the PM Gati Shakti National Master Plan. SPIPA is Gujarat's training institute for government officers.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Ahmedabad-Vadodara_Expressway.jpg/960px-Ahmedabad-Vadodara_Expressway.jpg",
+    "credit": "No machine-readable author provided. Nichalp assumed (based on copyright",
+    "lic": "CC BY-SA 2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:Ahmedabad-Vadodara_Expressway.jpg"
+   },
    "imgq": "road construction India",
    "src": [
     {
@@ -284,7 +299,12 @@
     "Adults with a financial account: 35% (2011) to 89% (2024)"
    ],
    "static": "SWAGAT stands for State Wide Attention on Grievances by Application of Technology. It won a UN Public Service Award in 2010.",
-   "img": null,
+   "img": {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/2/25/Library_DSK.jpg",
+    "credit": "DSKICPUNE",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Library_DSK.jpg"
+   },
    "imgq": "video conference room",
    "src": [
     {
@@ -343,7 +363,12 @@
     "4,509 patents filed, 169 commercialised (higher education group)"
    ],
    "static": "NITI Aayog replaced the Planning Commission on 1 January 2015. The Prime Minister is its Chairperson.",
-   "img": null,
+   "img": {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Library_SBSC1.jpg",
+    "credit": "Shaheed Bhagat Singh College.",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Library_SBSC1.jpg"
+   },
    "imgq": "laboratory glassware research",
    "src": [
     {

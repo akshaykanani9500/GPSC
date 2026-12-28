@@ -183,7 +183,12 @@
     "NavIC is accepted as a source of time"
    ],
    "static": "IST is UTC + 5:30, based on the 82.5 degree East meridian near Mirzapur. The Legal Metrology Act was passed in 2009.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/IISc_library.jpg/960px-IISc_library.jpg",
+    "credit": "Shyamal",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:IISc_library.jpg"
+   },
    "imgq": "atomic clock",
    "src": [
     {
@@ -210,7 +215,12 @@
     "Dahod plant: D-9 electric locomotives with Siemens"
    ],
    "static": "The bullet train uses Japanese Shinkansen technology with a JICA loan. Gati Shakti Vishwavidyalaya, for transport studies, is at Vadodara.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/One_of_the_Stations_on_the_way_from_Banlalore_to_Vadodara.JPG/960px-One_of_the_Stations_on_the_way_from_Banlalore_to_Vadodara.JPG",
+    "credit": "Saraswatinarayan",
+    "lic": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:One_of_the_Stations_on_the_way_from_Banlalore_to_Vadodara.JPG"
+   },
    "imgq": "Shinkansen E5 series train",
    "src": [
     {
@@ -273,7 +283,12 @@
     "Processing parks proposed: Gujarat, Maharashtra, Andhra Pradesh, Odisha"
    ],
    "static": "The main law is the Mines and Minerals (Development and Regulation) Act, 1957. District Mineral Foundations came with its 2015 amendment.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/RBI_Bhubaneswar.jpg/960px-RBI_Bhubaneswar.jpg",
+    "credit": "Subhrasingh",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:RBI_Bhubaneswar.jpg"
+   },
    "imgq": "lithium ore spodumene mineral",
    "src": [
     {
@@ -300,7 +315,12 @@
     "21 islands carry the names of Param Vir Chakra winners"
    ],
    "static": "Ross, Neil and Havelock Islands are now Netaji Subhas Chandra Bose Dweep, Shaheed Dweep and Swaraj Dweep. Ten Degree Channel separates Andaman from Nicobar.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Mundra_port.jpg/960px-Mundra_port.jpg",
+    "credit": "Vijay8808",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mundra_port.jpg"
+   },
    "imgq": "Cellular Jail Port Blair",
    "src": [
     {
@@ -327,7 +347,12 @@
     "Reported size: 20 jets, about 2.3 billion dollars (not official)"
    ],
    "static": "India and Bangladesh share a land border of about 4,096 km, India's longest with any neighbour.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/14_Tejas_flying_over_Sulur.jpg/960px-14_Tejas_flying_over_Sulur.jpg",
+    "credit": "Indian Air Force",
+    "lic": "GODL-India",
+    "page": "https://commons.wikimedia.org/wiki/File:14_Tejas_flying_over_Sulur.jpg"
+   },
    "imgq": "Chengdu J-10 fighter aircraft",
    "src": [
     {
@@ -358,7 +383,12 @@
     "Dark patterns: website designs that mislead users"
    ],
    "static": "The Central Consumer Protection Authority (CCPA) was set up under the 2019 Act. World Consumer Rights Day is 15 March.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/D_gate_Entrance_of_the_Supreme_Court%2C_New_Delhi.jpg/960px-D_gate_Entrance_of_the_Supreme_Court%2C_New_Delhi.jpg",
+    "credit": "Pinakpani",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:D_gate_Entrance_of_the_Supreme_Court,_New_Delhi.jpg"
+   },
    "imgq": "Vidhana Soudha Bengaluru",
    "src": [
     {

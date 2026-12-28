@@ -1,4 +1,38 @@
 {
+ "album:Agriculture in Gujarat": [
+  {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/d/d5/RamLRayGujaratUSAID.jpg",
+   "credit": "Ram Ray, PVAMU",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:RamLRayGujaratUSAID.jpg"
+  }
+ ],
+ "album:Ayurveda": [
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Ayurveda_Tips_05.jpg/960px-Ayurveda_Tips_05.jpg",
+   "credit": "Lifecareayurveda",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ayurveda_Tips_05.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Government_Ayurvedic_College_%26_Hospital%2CGauhati.jpg/960px-Government_Ayurvedic_College_%26_Hospital%2CGauhati.jpg",
+   "credit": "পাপৰি বৰা",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Government_Ayurvedic_College_%26_Hospital,Gauhati.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Ayurvedic_Research_Hospital.jpg/960px-Ayurvedic_Research_Hospital.jpg",
+   "credit": "Janak Bhatta",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ayurvedic_Research_Hospital.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Ayurvedic_Research_Hospital_%2897501%29.jpg/960px-Ayurvedic_Research_Hospital_%2897501%29.jpg",
+   "credit": "Janak Bhatta",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ayurvedic_Research_Hospital_(97501).jpg"
+  }
+ ],
  "album:BrahMos": [
   {
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Brahmos_imds.jpg/960px-Brahmos_imds.jpg",
@@ -64,6 +98,56 @@
    "page": "https://commons.wikimedia.org/wiki/File:Lions_artificial_waterhole_Gir_10_Jan_2014_AJTJ_DSCN9998.jpg"
   }
  ],
+ "album:HAL Tejas": [
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/File-Tejas_inverted_pass_flip.jpg/960px-File-Tejas_inverted_pass_flip.jpg",
+   "credit": "Premshree Pillai",
+   "lic": "CC BY-SA 2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:File-Tejas_inverted_pass_flip.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/AeroIndia-09_HAL_Tejas.jpg/960px-AeroIndia-09_HAL_Tejas.jpg",
+   "credit": "Subharnab",
+   "lic": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:AeroIndia-09_HAL_Tejas.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Flight_of_the_birds_-_Tejas_and_Eagle.jpg/960px-Flight_of_the_birds_-_Tejas_and_Eagle.jpg",
+   "credit": "Ashwin Kumar",
+   "lic": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Flight_of_the_birds_-_Tejas_and_Eagle.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/First_flight_of_HAL_Tejas_LSP-4.jpg/960px-First_flight_of_HAL_Tejas_LSP-4.jpg",
+   "credit": "Ministry of Defence, Government of India",
+   "lic": "GODL-India",
+   "page": "https://commons.wikimedia.org/wiki/File:First_flight_of_HAL_Tejas_LSP-4.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/A._K._Antony_handing_over_the_%E2%80%9CService_Document_of_Tejas%E2%80%9D_to_the_Chief_of_the_Air_Staff%2C_Air_Chief_Marshal_P.V._Naik_during_Initial_Operational_Clearance_function_of_Indigenous_Tejas_Light_Combat_Air_Craft%2C_at_Bangalore.jpg/960px-thumbnail.jpg",
+   "credit": "Ministry of Defence",
+   "lic": "GODL-India",
+   "page": "https://commons.wikimedia.org/wiki/File:A._K._Antony_handing_over_the_%E2%80%9CService_Document_of_Tejas%E2%80%9D_to_the_Chief_of_the_Air_Staff,_Air_Chief_Marshal_P.V._Naik_during_Initial_Operational_Clearance_function_of_Indigenous_Tejas_Light_Combat_Air_Craft,_at_Bangalore.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Glimpse_of_the_Air_Force_Day_Parade%2C_at_Air_Force_Station_Hindan%2C_in_Ghaziabad_on_October_08%2C_2018_%283%29.JPG/960px-Glimpse_of_the_Air_Force_Day_Parade%2C_at_Air_Force_Station_Hindan%2C_in_Ghaziabad_on_October_08%2C_2018_%283%29.JPG",
+   "credit": "Ministry of Defence",
+   "lic": "GODL-India",
+   "page": "https://commons.wikimedia.org/wiki/File:Glimpse_of_the_Air_Force_Day_Parade,_at_Air_Force_Station_Hindan,_in_Ghaziabad_on_October_08,_2018_(3).JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/DRDO_conducts_maiden_test_firing_of_Python-5_AAM_from_Tejas_fighter_jet.jpg/960px-DRDO_conducts_maiden_test_firing_of_Python-5_AAM_from_Tejas_fighter_jet.jpg",
+   "credit": "Ministry of Defence",
+   "lic": "GODL-India",
+   "page": "https://commons.wikimedia.org/wiki/File:DRDO_conducts_maiden_test_firing_of_Python-5_AAM_from_Tejas_fighter_jet.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/14_Tejas_flying_over_Sulur.jpg/960px-14_Tejas_flying_over_Sulur.jpg",
+   "credit": "Indian Air Force",
+   "lic": "GODL-India",
+   "page": "https://commons.wikimedia.org/wiki/File:14_Tejas_flying_over_Sulur.jpg"
+  }
+ ],
  "album:Headquarters of the United Nations": [
   {
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/UN_HQ.jpg/960px-UN_HQ.jpg",
@@ -106,6 +190,32 @@
    "credit": "Joe Mabel",
    "lic": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File:UN_Building_from_East_River_near_the_11th_Street_Basin_on_the_Queens_side.jpg"
+  }
+ ],
+ "album:Indian Institute of Science": [
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/IISc_Main_Building.jpg/960px-IISc_Main_Building.jpg",
+   "credit": "Pp391",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:IISc_Main_Building.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Corridors_of_Main_IISc_Building.jpg/960px-Corridors_of_Main_IISc_Building.jpg",
+   "credit": "Pp391",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Corridors_of_Main_IISc_Building.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Iisc_building.jpg/960px-Iisc_building.jpg",
+   "credit": "Sreenivas7286",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Iisc_building.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/IISc_library.jpg/960px-IISc_library.jpg",
+   "credit": "Shyamal",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:IISc_library.jpg"
   }
  ],
  "album:Jawaharlal Nehru Stadium, Delhi": [
@@ -152,6 +262,7 @@
    "page": "https://commons.wikimedia.org/wiki/File:JLN_Stadium_-_panoramio.jpg"
   }
  ],
+ "album:Kalvari class submarine": [],
  "album:Libraries in India": [
   {
    "u": "https://upload.wikimedia.org/wikipedia/commons/2/25/Library_DSK.jpg",
@@ -170,6 +281,26 @@
    "credit": "Shaheed Bhagat Singh College.",
    "lic": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Library_SBSC1.jpg"
+  }
+ ],
+ "album:Mundra Port": [
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/The_port_of_Mundra_in_Gujarat.jpg/960px-The_port_of_Mundra_in_Gujarat.jpg",
+   "credit": "Felix Dance",
+   "lic": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_port_of_Mundra_in_Gujarat.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Mundra_port_%2C_Gujarat.jpg/960px-Mundra_port_%2C_Gujarat.jpg",
+   "credit": "Umang roxx",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Mundra_port_,_Gujarat.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Mundra_port.jpg/960px-Mundra_port.jpg",
+   "credit": "Vijay8808",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Mundra_port.jpg"
   }
  ],
  "album:Narendra Modi Stadium": [
@@ -211,6 +342,7 @@
   }
  ],
  "album:New Parliament House, New Delhi": [],
+ "album:Nuclear power plants in India": [],
  "album:Oil refineries in India": [
   {
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/The_Essar_Oil_Refinery.jpg/960px-The_Essar_Oil_Refinery.jpg",
@@ -244,6 +376,56 @@
   }
  ],
  "album:Parliament House, New Delhi": [],
+ "album:Railway stations in Gujarat": [
+  {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/2/23/Railway_station1.JPG",
+   "credit": "અનિલ કંટારિયા",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Railway_station1.JPG"
+  },
+  {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Railway_station_two.JPG",
+   "credit": "અનિલ કંટારિયા",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Railway_station_two.JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Godhra_junction_railway_station.JPG/960px-Godhra_junction_railway_station.JPG",
+   "credit": "Arjuncm3",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Godhra_junction_railway_station.JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Godhra_jn_railway_station.JPG/960px-Godhra_jn_railway_station.JPG",
+   "credit": "Arjuncm3",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Godhra_jn_railway_station.JPG"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/One_of_the_Stations_on_the_way_from_Banlalore_to_Vadodara.JPG/960px-One_of_the_Stations_on_the_way_from_Banlalore_to_Vadodara.JPG",
+   "credit": "Saraswatinarayan",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:One_of_the_Stations_on_the_way_from_Banlalore_to_Vadodara.JPG"
+  },
+  {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Jamnagar_Railway_Station_-_panoramio.jpg",
+   "credit": "Camaal Mustafa Sikan…",
+   "lic": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jamnagar_Railway_Station_-_panoramio.jpg"
+  },
+  {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Jamnagar_Railway_Station_Platform_1_-_panoramio.jpg",
+   "credit": "Camaal Mustafa Sikan…",
+   "lic": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jamnagar_Railway_Station_Platform_1_-_panoramio.jpg"
+  },
+  {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Amrakunj_Railway_Station_01.jpg/960px-Amrakunj_Railway_Station_01.jpg",
+   "credit": "Beypeople",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Amrakunj_Railway_Station_01.jpg"
+  }
+ ],
  "album:Rani ki vav": [
   {
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/8_Patan_Ranki_Vav_%28_Step_wall_%29.JPG/960px-8_Patan_Ranki_Vav_%28_Step_wall_%29.JPG",
@@ -326,6 +508,7 @@
  ],
  "album:Solar power in India": [],
  "album:Solar power plants in India": [],
+ "album:Submarines of the Indian Navy": [],
  "album:Sun Temple, Modhera": [
   {
    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Lonely_Pillors_Modhera.JPG/960px-Lonely_Pillors_Modhera.JPG",
@@ -384,6 +567,7 @@
    "page": "https://commons.wikimedia.org/wiki/File:Inside_the_Supreme_Court_of_India._15.jpg"
   }
  ],
+ "album:Vande Bharat Express": [],
  "album:Villages in Gujarat": [
   {
    "u": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Bodvank_village.jpg",
@@ -410,6 +594,12 @@
   "lic": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Dholavira_gujarat.jpg"
  },
+ "indian rupee coins": {
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Coins_of_the_Indian_rupee.png/960px-Coins_of_the_Indian_rupee.png",
+  "credit": "ChiK",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Coins_of_the_Indian_rupee.png"
+ },
  "solar panel": {
   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Ground_mounted_solar_panels.gk.jpg/960px-Ground_mounted_solar_panels.gk.jpg",
   "credit": "Grendelkhan",
@@ -427,5 +617,11 @@
   "credit": "juggadery",
   "lic": "CC BY-SA 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Puri_01a_(28039069470).jpg"
+ },
+ "united nations headquarters new york building": {
+  "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Headquarters_of_the_United_Nations%2C_New_York_City%2C_20231001_1103_1006.jpg/960px-Headquarters_of_the_United_Nations%2C_New_York_City%2C_20231001_1103_1006.jpg",
+  "credit": "Jakub Hałun",
+  "lic": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Headquarters_of_the_United_Nations,_New_York_City,_20231001_1103_1006.jpg"
  }
 }

@@ -96,7 +96,12 @@
     "Seoul seeks enriched uranium fuel from the US."
    ],
    "static": "Syllabus link: Science and technology: defence; current events.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Flight_of_the_birds_-_Tejas_and_Eagle.jpg/960px-Flight_of_the_birds_-_Tejas_and_Eagle.jpg",
+    "credit": "Ashwin Kumar",
+    "lic": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Flight_of_the_birds_-_Tejas_and_Eagle.jpg"
+   },
    "imgq": "submarine",
    "src": [
     {
@@ -171,7 +176,12 @@
     "SEHAT Mission was launched jointly by ICAR and ICMR in May 2026."
    ],
    "static": "The World Bank found extreme poverty in India fell from 27.1 per cent (2011-12) to about 5.3 per cent (2022-23) on the 3-dollar line.",
-   "img": null,
+   "img": {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/d/d5/RamLRayGujaratUSAID.jpg",
+    "credit": "Ram Ray, PVAMU",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:RamLRayGujaratUSAID.jpg"
+   },
    "imgq": "",
    "src": [
     {
@@ -193,7 +203,12 @@
     "Ayush tableau was displayed at Kartavya Path on 26 January 2026."
    ],
    "static": "WHO Global Centre for Traditional Medicine is at Jamnagar; its foundation stone was laid in April 2022.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Ayurvedic_Research_Hospital.jpg/960px-Ayurvedic_Research_Hospital.jpg",
+    "credit": "Janak Bhatta",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ayurvedic_Research_Hospital.jpg"
+   },
    "imgq": "",
    "src": [
     {
@@ -241,7 +256,12 @@
     "Eligible senior clubs receive 2.4 lakh rupees annually."
    ],
    "static": "Syllabus link: Polity: central and state policies and programmes.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Nagpur_Reserve_Bank.JPG/960px-Nagpur_Reserve_Bank.JPG",
+    "credit": "Gppande",
+    "lic": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nagpur_Reserve_Bank.JPG"
+   },
    "imgq": "",
    "src": [
     {

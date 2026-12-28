@@ -55,7 +55,12 @@
     "Natural gas share in Gujarat's primary energy: about 25%"
    ],
    "static": "City gas networks in India are authorised by the Petroleum and Natural Gas Regulatory Board (PNGRB), set up under the PNGRB Act, 2006.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Mumbai-refinery.jpg/960px-Mumbai-refinery.jpg",
+    "credit": "Used Photomator AI denoise and AI superresolution",
+    "lic": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Mumbai-refinery.jpg"
+   },
    "imgq": "gas stove blue flame",
    "src": [
     {
@@ -86,7 +91,12 @@
     "Based on the 57th GST Council meeting, 8 October 2026"
    ],
    "static": "Money Bills: Article 110 (definition) and Article 109 (Rajya Sabha's 14 days). GST Council: Article 279A, added by the 101st Amendment Act, 2016.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/RBI_Bhubaneswar.jpg/960px-RBI_Bhubaneswar.jpg",
+    "credit": "Subhrasingh",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:RBI_Bhubaneswar.jpg"
+   },
    "imgq": "Parliament House New Delhi",
    "src": [
     {
@@ -117,7 +127,12 @@
     "First woman to lead the UN; first interim leader since 1961"
    ],
    "static": "Article 97 of the UN Charter: the General Assembly appoints the Secretary-General on the recommendation of the Security Council.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Headquarters_of_the_United_Nations%2C_New_York_City%2C_20231001_1103_1006.jpg/960px-Headquarters_of_the_United_Nations%2C_New_York_City%2C_20231001_1103_1006.jpg",
+    "credit": "Jakub Hałun",
+    "lic": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Headquarters_of_the_United_Nations,_New_York_City,_20231001_1103_1006.jpg"
+   },
    "imgq": "United Nations Headquarters New York building",
    "src": [
     {
@@ -148,7 +163,12 @@
     "PESA App tracks PESA Mobilizers and Coordinators"
    ],
    "static": "Article 243M keeps Part IX away from Scheduled Areas unless Parliament extends it; PESA is that law. Gujarat is one of the 10 PESA States.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/D_gate_Entrance_of_the_Supreme_Court%2C_New_Delhi.jpg/960px-D_gate_Entrance_of_the_Supreme_Court%2C_New_Delhi.jpg",
+    "credit": "Pinakpani",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:D_gate_Entrance_of_the_Supreme_Court,_New_Delhi.jpg"
+   },
    "imgq": "village meeting India",
    "src": [
     {
@@ -247,7 +267,12 @@
     "Raw material: processed metallurgical industrial waste"
    ],
    "static": "CSIR, founded in 1942, is headed by the Prime Minister as its President. Reuse of industrial waste is an example of the circular economy.",
-   "img": null,
+   "img": {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/f/f8/GandhinagarRoad.jpg",
+    "credit": "Gaurav Raval",
+    "lic": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:GandhinagarRoad.jpg"
+   },
    "imgq": "road pothole repair asphalt",
    "src": [
     {
@@ -306,7 +331,12 @@
     "Women's share of person-days: 61.20%"
    ],
    "static": "Article 41 (Directive Principles) speaks of the right to work. MGNREGA was passed in 2005 with a guarantee of 100 days.",
-   "img": null,
+   "img": {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Bodvank_village.jpg",
+    "credit": "Itsalldestiny",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bodvank_village.jpg"
+   },
    "imgq": "drought cracked soil India",
    "src": [
     {
@@ -333,7 +363,12 @@
     "Dry dock at Pipavav: 662 m x 65 m"
    ],
    "static": "Pipavav is on the Saurashtra coast in Amreli district. Alang in Bhavnagar district is known for ship recycling.",
-   "img": null,
+   "img": {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/RBI_Patna.JPG/960px-RBI_Patna.JPG",
+    "credit": "Shivamsetu",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:RBI_Patna.JPG"
+   },
    "imgq": "shipyard dry dock ship construction",
    "src": [
     {
