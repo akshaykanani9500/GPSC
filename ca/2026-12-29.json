@@ -174,7 +174,12 @@
     "The project spans a duration of three years."
    ],
    "static": "Syllabus link: Polity: central and state policies and programmes.",
-   "img": null,
+   "img": {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Bodvank_village.jpg",
+    "credit": "Itsalldestiny",
+    "lic": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bodvank_village.jpg"
+   },
    "imgq": "vocational training",
    "src": [
     {
