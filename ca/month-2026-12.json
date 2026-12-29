@@ -1,7 +1,7 @@
 {
  "m": "2026-12",
- "n": 47,
- "days": 4,
+ "n": 59,
+ "days": 5,
  "cats": [
   {
    "cat": "Gujarat",
@@ -87,6 +87,34 @@
      "one": "Karnataka is the first state with a Directorate of Consumer Affairs; National Consumer Day is 24 December.",
      "cat": "Polity",
      "reg": "India"
+    },
+    {
+     "id": "2026-12-29-4",
+     "d": "2026-12-29",
+     "one": "Parliament cleared three amendment bills on December 28, 2026.",
+     "cat": "Polity",
+     "reg": "India"
+    },
+    {
+     "id": "2026-12-29-5",
+     "d": "2026-12-29",
+     "one": "The Rajya Sabha passed the Railways Amendment Bill, 2026, in December 2026.",
+     "cat": "Polity",
+     "reg": "India"
+    },
+    {
+     "id": "2026-12-29-11",
+     "d": "2026-12-29",
+     "one": "The Designs (Amendment) Bill, 2026 was introduced in Parliament to amend the Designs Act, 2000.",
+     "cat": "Polity",
+     "reg": "India"
+    },
+    {
+     "id": "2026-12-29-12",
+     "d": "2026-12-29",
+     "one": "The Tobacco Board (Amendment) Bill, 2026 was introduced in Lok Sabha.",
+     "cat": "Polity",
+     "reg": "India"
     }
    ]
   },
@@ -125,6 +153,13 @@
      "id": "2026-12-28-12",
      "d": "2026-12-28",
      "one": "Gujarat tourism policy for 2026 to 2031 expects a 20-25 percent hotel subsidy.",
+     "cat": "Schemes",
+     "reg": "Gujarat"
+    },
+    {
+     "id": "2026-12-29-7",
+     "d": "2026-12-29",
+     "one": "Gujarat will upgrade 60 industrial training institutes for Rs 3,000 crore under the PM SETU scheme.",
      "cat": "Schemes",
      "reg": "Gujarat"
     }
@@ -195,6 +230,34 @@
      "one": "Total PMUY connections reached 10.57 crore across the country as of November 2026.",
      "cat": "Economy",
      "reg": "India"
+    },
+    {
+     "id": "2026-12-29-6",
+     "d": "2026-12-29",
+     "one": "Gujarat plans to expand cargo handling capacity to 300 crore tonnes with six new greenfield ports.",
+     "cat": "Economy",
+     "reg": "Gujarat"
+    },
+    {
+     "id": "2026-12-29-8",
+     "d": "2026-12-29",
+     "one": "DPA Kandla signed a 30 year pact with EMTKPL for a terminal at Tuna Tekra worth Rs 2,276.06 crore.",
+     "cat": "Economy",
+     "reg": "Gujarat"
+    },
+    {
+     "id": "2026-12-29-9",
+     "d": "2026-12-29",
+     "one": "The RBI released its Statistical Tables Relating to Banks in India for 2025 26 on December 28, 2026.",
+     "cat": "Economy",
+     "reg": "India"
+    },
+    {
+     "id": "2026-12-29-10",
+     "d": "2026-12-29",
+     "one": "The SACHET portal received 8,936 complaints against digital lending apps between April and November 2026.",
+     "cat": "Economy",
+     "reg": "India"
     }
    ]
   },
@@ -233,6 +296,13 @@
      "id": "2026-12-28-8",
      "d": "2026-12-28",
      "one": "The 9th Siddha Day was celebrated in Chennai in the presence of Vice-President C. P. Radhakrishnan.",
+     "cat": "Reports",
+     "reg": "India"
+    },
+    {
+     "id": "2026-12-29-3",
+     "d": "2026-12-29",
+     "one": "India recorded a labour force participation rate of 55.5 per cent in July-September 2026.",
      "cat": "Reports",
      "reg": "India"
     }
@@ -337,6 +407,20 @@
      "one": "Pradhan Mantri Rashtriya Bal Puraskar is given on Veer Bal Diwas, 26 December; 22 children were awarded in 2026.",
      "cat": "Awards",
      "reg": "India"
+    },
+    {
+     "id": "2026-12-29-1",
+     "d": "2026-12-29",
+     "one": "President Droupadi Murmu presented the seventh National Water Awards in New Delhi in December 2026.",
+     "cat": "Awards",
+     "reg": "India"
+    },
+    {
+     "id": "2026-12-29-2",
+     "d": "2026-12-29",
+     "one": "Captain Smit Machchhar received the Vishisht Gujarat Garima Samman in Gandhinagar in December 2026.",
+     "cat": "Awards",
+     "reg": "Gujarat"
     }
    ]
   },
