@@ -1,7 +1,7 @@
 {
  "m": "2026-12",
- "n": 59,
- "days": 5,
+ "n": 71,
+ "days": 6,
  "cats": [
   {
    "cat": "Gujarat",
@@ -52,6 +52,20 @@
      "id": "2026-12-28-11",
      "d": "2026-12-28",
      "one": "Prime Minister Narendra Modi is likely to inaugurate the WHO Global Centre for Traditional Medicine in Jamnagar on 15 January.",
+     "cat": "Gujarat",
+     "reg": "Gujarat"
+    },
+    {
+     "id": "2026-12-30-1",
+     "d": "2026-12-30",
+     "one": "The first direct sale of rough diamonds occurred at the Surat Diamond Bourse on 29 December 2026.",
+     "cat": "Gujarat",
+     "reg": "Gujarat"
+    },
+    {
+     "id": "2026-12-30-10",
+     "d": "2026-12-30",
+     "one": "The Vibrant Gujarat Global Summit in Gandhinagar will host the Grand Duke of Luxembourg and Nepal Prime Minister Balendra Shah.",
      "cat": "Gujarat",
      "reg": "Gujarat"
     }
@@ -115,6 +129,20 @@
      "one": "The Tobacco Board (Amendment) Bill, 2026 was introduced in Lok Sabha.",
      "cat": "Polity",
      "reg": "India"
+    },
+    {
+     "id": "2026-12-30-8",
+     "d": "2026-12-30",
+     "one": "The Lok Sabha passed a bill to upgrade railways for passenger safety and high-speed rail.",
+     "cat": "Polity",
+     "reg": "India"
+    },
+    {
+     "id": "2026-12-30-9",
+     "d": "2026-12-30",
+     "one": "The Rajya Sabha passed a bill to protect GI products against imitation.",
+     "cat": "Polity",
+     "reg": "India"
     }
    ]
   },
@@ -162,6 +190,13 @@
      "one": "Gujarat will upgrade 60 industrial training institutes for Rs 3,000 crore under the PM SETU scheme.",
      "cat": "Schemes",
      "reg": "Gujarat"
+    },
+    {
+     "id": "2026-12-30-4",
+     "d": "2026-12-30",
+     "one": "Atal Pension Yojana reached 10 crore total gross enrolments on 16 December 2026.",
+     "cat": "Schemes",
+     "reg": "India"
     }
    ]
   },
@@ -256,6 +291,20 @@
      "id": "2026-12-29-10",
      "d": "2026-12-29",
      "one": "The SACHET portal received 8,936 complaints against digital lending apps between April and November 2026.",
+     "cat": "Economy",
+     "reg": "India"
+    },
+    {
+     "id": "2026-12-30-2",
+     "d": "2026-12-30",
+     "one": "Gujarat is the top state in India for merchandise exports and manufacturing output per RBI data.",
+     "cat": "Economy",
+     "reg": "Gujarat"
+    },
+    {
+     "id": "2026-12-30-6",
+     "d": "2026-12-30",
+     "one": "The PLI ACC scheme awarded 40 GWh of battery manufacturing capacity to four beneficiary firms.",
      "cat": "Economy",
      "reg": "India"
     }
@@ -376,6 +425,13 @@
      "one": "South Korea began work on a nuclear-powered submarine as announced by President Lee Jae Myung in December 2026.",
      "cat": "Defence",
      "reg": "World"
+    },
+    {
+     "id": "2026-12-30-3",
+     "d": "2026-12-30",
+     "one": "The Pinaka Long Range Guided Rocket was tested at the Integrated Test Range in Chandipur on 29 December 2026.",
+     "cat": "Defence",
+     "reg": "India"
     }
    ]
   },
@@ -393,6 +449,20 @@
      "id": "2026-12-25-12",
      "d": "2026-12-25",
      "one": "An Ebola outbreak is declared over after 42 days without a new case; Kenya did so on 23 December 2026.",
+     "cat": "International",
+     "reg": "World"
+    },
+    {
+     "id": "2026-12-30-11",
+     "d": "2026-12-30",
+     "one": "India is the largest tourism market for Sri Lanka with 27.5 percent share.",
+     "cat": "International",
+     "reg": "World"
+    },
+    {
+     "id": "2026-12-30-12",
+     "d": "2026-12-30",
+     "one": "President Lula of Brazil condemned the US military action against Cuba.",
      "cat": "International",
      "reg": "World"
     }
@@ -473,6 +543,20 @@
      "one": "Ahmedabad hosts the 2029 World Police and Fire Games and 2030 Commonwealth Games; its 2036 Olympic bid is pending.",
      "cat": "Sports",
      "reg": "Gujarat"
+    },
+    {
+     "id": "2026-12-30-5",
+     "d": "2026-12-30",
+     "one": "The National Anti-Doping (Amendment) Bill, 2026, was passed by Parliament on 29 December 2026.",
+     "cat": "Sports",
+     "reg": "India"
+    },
+    {
+     "id": "2026-12-30-7",
+     "d": "2026-12-30",
+     "one": "Pranav V won the FIDE World Rapid Championship 2026 in Doha.",
+     "cat": "Sports",
+     "reg": "India"
     }
    ]
   }

@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-29T08:18:10Z",
+ "updated": "2026-12-29T20:33:09Z",
  "days": [
+  {
+   "d": "2026-12-30",
+   "n": 12,
+   "heads": [
+    "Surat Diamond Bourse hosts India's first direct sale of rough diamonds",
+    "Gujarat leads India in merchandise exports and manufacturing output per RBI data",
+    "DRDO successfully flight-tests advanced Pinaka long range guided rocket in Odisha"
+   ]
+  },
   {
    "d": "2026-12-29",
    "n": 12,
@@ -52,7 +61,7 @@
    "w": "2026-W53",
    "from": "2026-12-28",
    "to": "2027-01-03",
-   "n": 23
+   "n": 35
   },
   {
    "w": "2026-W52",
@@ -64,7 +73,7 @@
  "months": [
   {
    "m": "2026-12",
-   "n": 59
+   "n": 71
   }
  ]
 }
