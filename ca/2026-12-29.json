@@ -4,16 +4,17 @@
  "items": [
   {
    "id": "2026-12-29-1",
-   "t": "President Droupadi Murmu awards seventh National Water Awards in New Delhi",
+   "t": "7th National Water Awards: Gujarat ranks third, Uttar Pradesh first",
    "cat": "Awards",
    "reg": "India",
-   "short": "During a ceremony held on Monday in New Delhi, the head of state distributed honours for excellence in resource management. She stressed the importance of combining ancestral heritage techniques from different regions with contemporary methods and public participation. She mentioned ancient structures from states such as Kerala, Rajasthan, Gujarat and the Himalayan region. Proper planning for consumption is vital for security.",
-   "one": "President Droupadi Murmu presented the seventh National Water Awards in New Delhi in December 2026.",
+   "short": "President Droupadi Murmu presented the 7th National Water Awards, for 2025, at Vigyan Bhawan, New Delhi, on 28 December 2026. In the best State category for water resource management, Uttar Pradesh came first, Haryana second and Gujarat third. There were 69 winners in all. In the Jal Jeevan Mission category, Tamil Nadu was first, ahead of Lakshadweep and Haryana.",
+   "one": "7th National Water Awards (2025): Uttar Pradesh first, Haryana second, Gujarat third in water resource management; 69 winners in all.",
    "facts": [
-    "The event took place in New Delhi.",
-    "President Droupadi Murmu handed out the honours."
+    "Best State, water resource management: 1 Uttar Pradesh, 2 Haryana, 3 Gujarat.",
+    "Best State, Jal Jeevan Mission: 1 Tamil Nadu, 2 Lakshadweep, 3 Haryana.",
+    "The Union Jal Shakti Minister is C. R. Patil."
    ],
-   "static": "Sardar Patel led the Advisory Committee on Fundamental Rights and Minorities. Hansa Mehta of Gujarat was a woman member who presented the national flag on behalf of Indian women.",
+   "static": "Syllabus link: Current events: awards and honours.",
    "img": {
     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Sardar_Sarovar_Dam_2006%2C_India.jpg/960px-Sardar_Sarovar_Dam_2006%2C_India.jpg",
     "credit": "AceFighter19",
@@ -23,8 +24,12 @@
    "imgq": "water reservoir",
    "src": [
     {
-     "n": "DD India",
-     "u": "https://ddindia.co.in/2026/12/president-murmu-presents-seventh-national-water-awards-calls-for-water-conservation-to-become-part-of-daily-life/"
+     "n": "PIB",
+     "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349455&reg=3&lang=1"
+    },
+    {
+     "n": "GKToday",
+     "u": "https://www.gktoday.in/president-murmu-presents-7th-national-water-awards-in-delhi/"
     }
    ]
   },
@@ -33,24 +38,24 @@
    "t": "Captain Smit Machchhar receives Vishisht Gujarat Garima Samman in Gandhinagar",
    "cat": "Awards",
    "reg": "Gujarat",
-   "short": "The state administration felicitated an airline worker for stopping an attack by his colleague on a flight from Dubai to Tel Aviv. Officials hosted the pilot and his relatives at the official residence on Sunday. He received a citation, a memento and twenty-five lakh rupees in cash. He managed to secure all passengers despite suffering serious injuries during the mid-air incident in late September.",
-   "one": "Captain Smit Machchhar received the Vishisht Gujarat Garima Samman in Gandhinagar in December 2026.",
+   "short": "Gujarat honoured flydubai pilot Captain Smit Machchhar with the Vishisht Gujarat Garima Samman on 27 December 2026. On 30 September his co-pilot allegedly attacked him on a Dubai to Tel Aviv flight. Though badly injured, he kept all 172 passengers safe. Chief Minister Bhupendra Patel gave him a citation, a memento and Rs 25 lakh in Gandhinagar.",
+   "one": "Captain Smit Machchhar, a flydubai pilot, received the Vishisht Gujarat Garima Samman and Rs 25 lakh for saving 172 passengers.",
    "facts": [
-    "The award included twenty-five lakh rupees.",
-    "The ceremony was held at the official residence in Gandhinagar."
+    "Award: Vishisht Gujarat Garima Samman, with Rs 25 lakh.",
+    "The flight was from Dubai to Tel Aviv, with 172 passengers.",
+    "Chief Minister Bhupendra Patel presented it in Gandhinagar."
    ],
    "static": "Syllabus link: Current events: awards and honours.",
-   "img": {
-    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Canon_outside_the_entrance_to_Rashtrapati_Bhawan%2C_Delhi.jpg/960px-Canon_outside_the_entrance_to_Rashtrapati_Bhawan%2C_Delhi.jpg",
-    "credit": "orvalrochefort",
-    "lic": "CC BY 2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Canon_outside_the_entrance_to_Rashtrapati_Bhawan,_Delhi.jpg"
-   },
+   "img": null,
    "imgq": "airplane cockpit",
    "src": [
     {
      "n": "DD India",
      "u": "https://ddindia.co.in/2026/12/captain-smit-machchhar-honoured-with-vishisht-gujarat-garima-samman/"
+    },
+    {
+     "n": "Morung Express (IANS)",
+     "u": "https://www.morungexpress.com/cm-patel-dy-cm-sanghavi-honour-captain-smit-machchhar-with-vishisht-gujarat-garima-samman"
     }
    ]
   },
@@ -67,12 +72,7 @@
     "Female LFPR climbed to 34.7 per cent."
    ],
    "static": "Syllabus link: Economy and social development: reports and indices.",
-   "img": {
-    "u": "https://upload.wikimedia.org/wikipedia/commons/2/25/Library_DSK.jpg",
-    "credit": "DSKICPUNE",
-    "lic": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Library_DSK.jpg"
-   },
+   "img": null,
    "imgq": "office workers",
    "src": [
     {
@@ -83,27 +83,27 @@
   },
   {
    "id": "2026-12-29-4",
-   "t": "Parliament clears three amendment bills as upper house returns measures",
+   "t": "Parliament clears three GST amendment bills, 2026",
    "cat": "Polity",
    "reg": "India",
-   "short": "Federal lawmakers finished legislative action on Monday after the second chamber sent back measures following a voice vote. The lower house had already passed the proposals earlier in the week. The legislative texts aim at altering provisions related to taxation officers by removing certain detention authorities previously held by administrators.",
-   "one": "Parliament cleared three amendment bills on December 28, 2026.",
+   "short": "Parliament cleared three GST amendment bills when the Rajya Sabha returned them on 28 December 2026. The Lok Sabha had passed them on 24 December. They amend the Central, Integrated and Union Territory GST laws. The bills take away the power of GST officers to arrest, raise the money limit for prosecution and make compliance easier for businesses.",
+   "one": "Three GST (Amendment) Bills, 2026 (CGST, IGST, UTGST) cleared Parliament; they end the arrest power of GST officers.",
    "facts": [
-    "The upper house returned the bills on Monday.",
-    "The lower house passed them on December 24."
+    "The three bills amend the CGST, IGST and UTGST laws.",
+    "All three are Money Bills, so the Rajya Sabha returns them instead of passing them.",
+    "The changes were recommended by the GST Council in October 2026."
    ],
-   "static": "Parliament (Article 79) = President + Lok Sabha + Rajya Sabha.",
-   "img": {
-    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Inside_the_Supreme_Court_of_India._15.jpg/960px-Inside_the_Supreme_Court_of_India._15.jpg",
-    "credit": "Pinakpani",
-    "lic": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Inside_the_Supreme_Court_of_India._15.jpg"
-   },
+   "static": "The Rajya Sabha can keep a Money Bill for at most 14 days (Article 109).",
+   "img": null,
    "imgq": "parliament building",
    "src": [
     {
      "n": "DeshGujarat",
      "u": "https://deshgujarat.com/2026/12/28/parliament-clears-gst-bills-arrest-power-to-end/"
+    },
+    {
+     "n": "Business Standard",
+     "u": "https://www.business-standard.com/finance/news/rajya-sabha-returns-three-gst-bills-paving-way-for-presidential-assent-126122801238_1.html"
     }
    ]
   },
@@ -174,12 +174,7 @@
     "The project spans a duration of three years."
    ],
    "static": "Syllabus link: Polity: central and state policies and programmes.",
-   "img": {
-    "u": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Jamnagar_Railway_Station_Platform_1_-_panoramio.jpg",
-    "credit": "Camaal Mustafa Sikan…",
-    "lic": "CC BY 3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Jamnagar_Railway_Station_Platform_1_-_panoramio.jpg"
-   },
+   "img": null,
    "imgq": "vocational training",
    "src": [
     {
@@ -281,12 +276,7 @@
     "It facilitates India's accession to the Hague Agreement."
    ],
    "static": "Syllabus link: Indian Constitution and polity.",
-   "img": {
-    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/D_gate_Entrance_of_the_Supreme_Court%2C_New_Delhi.jpg/960px-D_gate_Entrance_of_the_Supreme_Court%2C_New_Delhi.jpg",
-    "credit": "Pinakpani",
-    "lic": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:D_gate_Entrance_of_the_Supreme_Court,_New_Delhi.jpg"
-   },
+   "img": null,
    "imgq": "industrial design",
    "src": [
     {
@@ -375,15 +365,15 @@
    "e": "The Finance Minister stated that the SACHET portal received 8,936 complaints during the specified period."
   },
   {
-   "q": "In which city did President Droupadi Murmu present the seventh National Water Awards?",
+   "q": "The three GST (Amendment) Bills cleared by Parliament in December 2026 take away which power of GST officers?",
    "o": [
-    "Mumbai",
-    "Gandhinagar",
-    "New Delhi",
-    "Hyderabad"
+    "Audit",
+    "Survey",
+    "Arrest",
+    "Seizure"
    ],
    "a": 2,
-   "e": "The event took place in New Delhi where the President distributed the honours."
+   "e": "The bills end the arrest power of GST officers and raise the money limit for prosecution."
   },
   {
    "q": "Consider the following statements regarding India's labour statistics for July-September 2026: 1. The Labour Force Participation Rate was 55.5 per cent. 2. The female LFPR was 34.7 per cent. 3. The unemployment rate increased to 5.1 per cent. Which of the statements is/are correct?",
@@ -419,15 +409,15 @@
    "e": "The Bill facilitates India's accession to the Hague Agreement to strengthen the design protection framework."
   },
   {
-   "q": "Match the following locations with the proposed greenfield port initiative in Gujarat: 1. Nana Layja 2. Vadhera. Which of the following is correct?",
+   "q": "In the 7th National Water Awards (2025), what was Gujarat's rank among States for water resource management?",
    "o": [
-    "One is in Kutch",
-    "Both are in Kutch",
-    "Neither is in Kutch",
-    "Both are in Saurashtra"
+    "First",
+    "Second",
+    "Fourth",
+    "Third"
    ],
-   "a": 0,
-   "e": "The state proposed six new greenfield ports, including locations at Nana Layja in Kutch and Vadhera."
+   "a": 3,
+   "e": "Uttar Pradesh was first, Haryana second and Gujarat third."
   }
  ]
 }

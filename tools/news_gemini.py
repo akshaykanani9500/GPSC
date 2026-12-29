@@ -481,6 +481,7 @@ def card_prompt(batch, notes_for, day, faults=None):
            "- item: the item number given.\n"
            "- t: headline that states the fact, 6 to 14 words, sentence case (capitals only for names).\n"
            "- short: 50 to 60 words (never under 45 or over 65). What happened, who, where, when, and why it matters. Give the exact figures, dates and names of the text; "
+           "always name the scheme, law, body and person as the text does, never a description instead of the name (write Rajya Sabha, not second chamber); for awards and ranks give the winners and the place of Gujarat; "
            "never write vague words in their place (significant, substantial, several, various, notable, multi-crore). Completely your own wording: "
            "never keep seven or more words in a row from the text.\n"
            "- one: one exam-ready line, at most 20 words, complete in itself, with the full name, number, place or year a question would ask.\n"
@@ -630,6 +631,10 @@ def copied(text, source, n):
     return next((" ".join(a[i:i + n]) for i in range(len(a) - n + 1) if f" {' '.join(a[i:i + n])} " in b), "")
 
 
+NAMES = "the headline of the source names "
+HIDDEN = re.compile(r"(?i)\b(head of state|second chamber|upper house|lower house|federal lawmakers|legislative texts?|state administration|airline worker|the dignitary|the leader)\b")
+
+
 def check_card(c, p):
     """Problems of one card against the texts of its own item."""
     E = []
@@ -664,6 +669,12 @@ def check_card(c, p):
     v = VAGUE.search(short)
     if v and re.search(r"\d", source):
         E.append(f'vague words "{v[0]}": give the exact figure or name, or leave the sentence out')
+    v = HIDDEN.search(whole)
+    if v:
+        E.append(f'"{v[0]}" hides a name: write the real name (Rajya Sabha, President Droupadi Murmu, the name of the scheme or law)')
+    gone = [a for a in dict.fromkeys(re.findall(r"\b[A-Z]{3,}\b", " ".join(mine[u]["t"] for u in used))) if a.lower() not in whole.lower() and a not in ("LIVE", "PIB", "ANI", "PTI", "IANS", "THE", "AND", "NEW", "INDIA")] if not all(mine[u]["t"].isupper() for u in used) else []
+    if gone:
+        E.append(NAMES + ", ".join(gone[:3]) + ": the card must name it too")
     r = copied(short, source, 10)
     if r:
         E.append(f'copied words: "{r}"')
@@ -674,6 +685,8 @@ def clean_quiz(j, items, have):
     allcards = "\n".join("\n".join([i["t"], i["short"], i["one"], *i["facts"], i["static"]]) for i in items)
     out = []
     for x in (j or {}).get("questions") or []:
+        if isinstance(x, dict) and re.match(r"(?i)match", str(x.get("q"))) and not all(re.search(r"\d", str(o)) for o in x.get("o") or [""]):
+            continue  # a matching question whose options are not pairs
         if not isinstance(x, dict):
             continue
         q, e, o, w = (str(x.get(k) or "").strip() if k != "options" else x.get(k) for k in ("q", "e", "options", "right"))
@@ -886,7 +899,7 @@ def find_images(web, q, album=False, most=1):
 
 
 # Commons categories by topic of the card (first match), then by its category. Things and places only.
-TOPIC = [(r"railway|train|vande bharat", ["Vande Bharat Express", "Railway stations in Gujarat"]), (r"submarine", ["Submarines of the Indian Navy", "Kalvari class submarine"]),
+TOPIC = [(r"railway|\btrains?\b|vande bharat", ["Vande Bharat Express", "Railway stations in Gujarat"]), (r"submarine", ["Submarines of the Indian Navy", "Kalvari class submarine"]),
          (r"navy|naval|warship|frigate", ["INS Vikrant (2013)", "Ships of the Indian Navy"]), (r"air force|fighter|aircraft", ["HAL Tejas", "Aircraft of the Indian Air Force"]),
          (r"missile|army|defence|drdo", ["BrahMos", "HAL Tejas"]), (r"isro|satellite|space|rocket|gaganyaan", ["Satish Dhawan Space Centre", "Geosynchronous Satellite Launch Vehicle"]),
          (r"solar", ["Solar power plants in India", "Solar power in India"]), (r"wind (?:power|farm|energy)|renewable", ["Wind farms in India", "Wind power in India"]), (r"nuclear", ["Nuclear power plants in India"]),
@@ -898,10 +911,10 @@ TOPIC = [(r"railway|train|vande bharat", ["Vande Bharat Express", "Railway stati
          (r"dholavira|harappa", ["Dholavira"]), (r"modhera|temple", ["Sun Temple, Modhera", "Somnath Temple"]), (r"gas|pipeline|petrol|refiner", ["Oil refineries in India", "Natural gas pipelines"]),
          (r"cricket|ipl|trophy", ["Narendra Modi Stadium"]), (r"hockey|olympic|athlet|medal|games", ["Jawaharlal Nehru Stadium, Delhi", "Medals"]), (r"road|highway|expressway", ["Expressways in India", "Roads in Gujarat"]),
          (r"tourism|tourist|hotel", ["Statue of Unity", "Rann of Kutch"]), (r"united nations|\bun\b|unesco|who\b", ["Headquarters of the United Nations", "United Nations Headquarters"])]
-ALBUM = {"Gujarat": ["Rani ki vav", "Sabarmati Riverfront", "Statue of Unity", "Rann of Kutch"], "Polity": ["Parliament House, New Delhi", "Supreme Court of India"], "Schemes": ["Villages in Gujarat", "Villages in India"],
-         "Economy": ["Reserve Bank of India", "Bombay Stock Exchange"], "Reports": ["Libraries in India", "National Library of India"], "Science": ["Indian Institute of Science", "Physical Research Laboratory"],
+ALBUM = {"Gujarat": ["Rani ki vav", "Sabarmati Riverfront", "Statue of Unity", "Rann of Kutch"], "Polity": ["Parliament House, New Delhi"], "Schemes": ["Villages in Gujarat", "Villages in India"],
+         "Economy": ["Reserve Bank of India", "Bombay Stock Exchange"], "Science": ["Indian Institute of Science", "Physical Research Laboratory"],
          "Environment": ["Gir National Park", "Nal Sarovar"], "Defence": ["HAL Tejas", "INS Vikrant (2013)"], "International": ["Headquarters of the United Nations", "United Nations Headquarters"],
-         "Awards": ["Rashtrapati Bhavan"], "Persons": ["India Gate", "Rashtrapati Bhavan"], "Culture": ["Sun Temple, Modhera", "Rani ki vav"], "Sports": ["Narendra Modi Stadium"]}
+         "Culture": ["Sun Temple, Modhera", "Rani ki vav"], "Sports": ["Narendra Modi Stadium"]}
 
 
 class Pictures:
@@ -1059,6 +1072,8 @@ def make_day(d, web, key, now, rnd):
             for p in todo:
                 c = got.get(p["id"])
                 E = check_card(c, p) if c else ["no card came"]
+                if turn:  # asked for once; a second time it is no reason to lose the card
+                    E = [e for e in E if not e.startswith(NAMES)]
                 twin = not E and any(alike(c["t"], t) or alike(c["one"], o) or same_story(c["t"] + " " + c["one"], t + " " + o) for t, o, _ in old + [(k["t"], k["one"], 0) for k in cards])
                 if E:
                     faults[p["id"]] = E
@@ -1068,7 +1083,7 @@ def make_day(d, web, key, now, rnd):
                 k = c.get("static") if type(c.get("static")) is int else 0
                 if 1 <= k <= len(notes[p["id"]]):  # the fixed fact must share a telling word with the headline or the one-liner
                     mine = ca.wordset(c["t"] + " " + c["one"])
-                    if not any(len(x) > 3 and x not in COMMON and not x.isdigit() and idf.get(x, 0) >= 3.5 for x in ca.wordset(notes[p["id"]][k - 1]) & mine):
+                    if not any(len(x) > 3 and x not in COMMON and not x.isdigit() and idf.get(x, 0) >= 4.2 for x in ca.wordset(notes[p["id"]][k - 1]) & mine):
                         k = 0
                 fx = notes[p["id"]][k - 1] if 1 <= k <= len(notes[p["id"]]) else "Syllabus link: " + SYLLABUS[p["cat"]] + "."
                 src = [{"n": x["src"], "u": x["u"]} for x in p["in"] if x["n"] in c["used"]]
