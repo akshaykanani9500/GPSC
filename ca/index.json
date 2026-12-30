@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-29T20:33:09Z",
+ "updated": "2026-12-30T23:45:28Z",
  "days": [
+  {
+   "d": "2026-12-31",
+   "n": 10,
+   "heads": [
+    "Pavan Kapoor assumes charge as Foreign Secretary, succeeding Vikram Misri",
+    "Gujarat unveils new tourism policy focusing on global meets and remote sites",
+    "NCERT releases new Class 10 Social Science book covering diverse topics"
+   ]
+  },
   {
    "d": "2026-12-30",
    "n": 12,
@@ -61,7 +70,7 @@
    "w": "2026-W53",
    "from": "2026-12-28",
    "to": "2027-01-03",
-   "n": 35
+   "n": 45
   },
   {
    "w": "2026-W52",
@@ -73,7 +82,7 @@
  "months": [
   {
    "m": "2026-12",
-   "n": 71
+   "n": 81
   }
  ]
 }

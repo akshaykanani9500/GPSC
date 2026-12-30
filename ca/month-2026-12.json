@@ -1,7 +1,7 @@
 {
  "m": "2026-12",
- "n": 71,
- "days": 6,
+ "n": 81,
+ "days": 7,
  "cats": [
   {
    "cat": "Gujarat",
@@ -66,6 +66,13 @@
      "id": "2026-12-30-10",
      "d": "2026-12-30",
      "one": "The Vibrant Gujarat Global Summit in Gandhinagar will host the Grand Duke of Luxembourg and Nepal Prime Minister Balendra Shah.",
+     "cat": "Gujarat",
+     "reg": "Gujarat"
+    },
+    {
+     "id": "2026-12-31-2",
+     "d": "2026-12-31",
+     "one": "Gujarat unveiled its fourth policy in 10 days with a new tourism policy.",
      "cat": "Gujarat",
      "reg": "Gujarat"
     }
@@ -143,6 +150,13 @@
      "one": "The Rajya Sabha passed a bill to protect GI products against imitation.",
      "cat": "Polity",
      "reg": "India"
+    },
+    {
+     "id": "2026-12-31-7",
+     "d": "2026-12-31",
+     "one": "The High Court warned police against recommending demolition of homes in Sanand, Ahmedabad district.",
+     "cat": "Polity",
+     "reg": "Gujarat"
     }
    ]
   },
@@ -197,6 +211,20 @@
      "one": "Atal Pension Yojana reached 10 crore total gross enrolments on 16 December 2026.",
      "cat": "Schemes",
      "reg": "India"
+    },
+    {
+     "id": "2026-12-31-4",
+     "d": "2026-12-31",
+     "one": "India and the Asian Development Bank signed a $139.55 million loan for Puducherry on December 28, 2026.",
+     "cat": "Schemes",
+     "reg": "India"
+    },
+    {
+     "id": "2026-12-31-6",
+     "d": "2026-12-31",
+     "one": "Namo Lakshmi and Namo Saraswati Vigyan Sadhana schemes distributed Rs 235 crore to 14 lakh students.",
+     "cat": "Schemes",
+     "reg": "Gujarat"
     }
    ]
   },
@@ -354,6 +382,13 @@
      "one": "India recorded a labour force participation rate of 55.5 per cent in July-September 2026.",
      "cat": "Reports",
      "reg": "India"
+    },
+    {
+     "id": "2026-12-31-3",
+     "d": "2026-12-31",
+     "one": "The new NCERT Class 10 Social Science book aligns with the National Curriculum Framework 2023.",
+     "cat": "Reports",
+     "reg": "India"
     }
    ]
   },
@@ -465,6 +500,13 @@
      "one": "President Lula of Brazil condemned the US military action against Cuba.",
      "cat": "International",
      "reg": "World"
+    },
+    {
+     "id": "2026-12-31-5",
+     "d": "2026-12-31",
+     "one": "Kim Jong Un criticized the US strike on Cuba while seeking better relations with Donald Trump.",
+     "cat": "International",
+     "reg": "World"
     }
    ]
   },
@@ -491,6 +533,18 @@
      "one": "Captain Smit Machchhar, a flydubai pilot, received the Vishisht Gujarat Garima Samman and Rs 25 lakh for saving 172 passengers.",
      "cat": "Awards",
      "reg": "Gujarat"
+    }
+   ]
+  },
+  {
+   "cat": "Persons",
+   "items": [
+    {
+     "id": "2026-12-31-1",
+     "d": "2026-12-31",
+     "one": "Pavan Kapoor assumed charge as Foreign Secretary succeeding Vikram Misri on December 30, 2026.",
+     "cat": "Persons",
+     "reg": "India"
     }
    ]
   },
@@ -524,6 +578,20 @@
      "one": "Dweepotsav is the tourism festival of the Andaman and Nicobar Islands, held at Sri Vijaya Puram (earlier Port Blair).",
      "cat": "Culture",
      "reg": "India"
+    },
+    {
+     "id": "2026-12-31-8",
+     "d": "2026-12-31",
+     "one": "The Ahmedabad International Flower Show 2027 is scheduled from January 1 to 17.",
+     "cat": "Culture",
+     "reg": "Gujarat"
+    },
+    {
+     "id": "2026-12-31-10",
+     "d": "2026-12-31",
+     "one": "The Rs 92.70-crore Shri Krishna museum in Dwarka suffered a roof collapse during a load test.",
+     "cat": "Culture",
+     "reg": "Gujarat"
     }
    ]
   },
@@ -557,6 +625,13 @@
      "one": "Pranav V won the FIDE World Rapid Championship 2026 in Doha.",
      "cat": "Sports",
      "reg": "India"
+    },
+    {
+     "id": "2026-12-31-9",
+     "d": "2026-12-31",
+     "one": "Gujarat advanced to the Hazare Trophy knockouts after defeating Services by 169 runs.",
+     "cat": "Sports",
+     "reg": "Gujarat"
     }
    ]
   }
