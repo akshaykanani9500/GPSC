@@ -1083,7 +1083,7 @@ def make_day(d, web, key, now, rnd):
                 k = c.get("static") if type(c.get("static")) is int else 0
                 if 1 <= k <= len(notes[p["id"]]):  # the fixed fact must share a telling word with the headline or the one-liner
                     mine = ca.wordset(c["t"] + " " + c["one"])
-                    if not any(len(x) > 3 and x not in COMMON and not x.isdigit() and idf.get(x, 0) >= 4.2 for x in ca.wordset(notes[p["id"]][k - 1]) & mine):
+                    if not any(len(x) > 3 and x not in COMMON and x not in ("rajya", "sabha", "parliament", "bill") and not x.isdigit() and idf.get(x, 0) >= 4.2 for x in ca.wordset(notes[p["id"]][k - 1]) & mine):
                         k = 0
                 fx = notes[p["id"]][k - 1] if 1 <= k <= len(notes[p["id"]]) else "Syllabus link: " + SYLLABUS[p["cat"]] + "."
                 src = [{"n": x["src"], "u": x["u"]} for x in p["in"] if x["n"] in c["used"]]
