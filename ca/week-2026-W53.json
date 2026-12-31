@@ -2,7 +2,7 @@
  "w": "2026-W53",
  "from": "2026-12-28",
  "to": "2027-01-03",
- "n": 45,
+ "n": 57,
  "days": [
   {
    "d": "2026-12-28",
@@ -290,6 +290,83 @@
      "id": "2026-12-31-10",
      "one": "The Rs 92.70-crore Shri Krishna museum in Dwarka suffered a roof collapse during a load test.",
      "cat": "Culture",
+     "reg": "Gujarat"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-01",
+   "items": [
+    {
+     "id": "2027-01-01-1",
+     "one": "What is the new Ways and Means Advances limit for states and UTs set by the Reserve Bank?",
+     "cat": "Economy",
+     "reg": "India"
+    },
+    {
+     "id": "2027-01-01-2",
+     "one": "Which trade agreement saw its third round of tariff concessions implemented on January 1, 2027?",
+     "cat": "Economy",
+     "reg": "India"
+    },
+    {
+     "id": "2027-01-01-3",
+     "one": "Who assumed office as the Chairperson of the Delimitation Commission in December 2026?",
+     "cat": "Polity",
+     "reg": "India"
+    },
+    {
+     "id": "2027-01-01-4",
+     "one": "How much total financial aid was disbursed under PMMVY as of December 15, 2026?",
+     "cat": "Schemes",
+     "reg": "India"
+    },
+    {
+     "id": "2027-01-01-5",
+     "one": "How much financial incentive is set for disbursement during the January 2 Rozgar Mela?",
+     "cat": "Schemes",
+     "reg": "India"
+    },
+    {
+     "id": "2027-01-01-6",
+     "one": "The Centre released Rs 1,52,145.06 crore in food subsidy to the FCI and states in 2026-27.",
+     "cat": "Schemes",
+     "reg": "India"
+    },
+    {
+     "id": "2027-01-01-7",
+     "one": "Nirmala Sitharaman released a special My Stamp marking 50 years of the Indian Civil Accounts Service.",
+     "cat": "Awards",
+     "reg": "India"
+    },
+    {
+     "id": "2027-01-01-8",
+     "one": "NCERT added Operation Sindoor and sovereignty to Class 10 social science textbooks for 2027-28.",
+     "cat": "Reports",
+     "reg": "India"
+    },
+    {
+     "id": "2027-01-01-9",
+     "one": "The Centre capital expenditure reached Rs 7.54 trillion in April-November, while fiscal deficit hit Rs 10.71 trillion.",
+     "cat": "Economy",
+     "reg": "India"
+    },
+    {
+     "id": "2027-01-01-10",
+     "one": "Harsh Sanghavi will visit Gir Somnath on January 1, 2027, for the Rs 137-Crore GSRTC Bus Port.",
+     "cat": "Gujarat",
+     "reg": "Gujarat"
+    },
+    {
+     "id": "2027-01-01-11",
+     "one": "Gujarat recorded a secondary-level school dropout proportion of 15.7% in 2025-26.",
+     "cat": "Gujarat",
+     "reg": "Gujarat"
+    },
+    {
+     "id": "2027-01-01-12",
+     "one": "Gujarat is the only drought-affected state not seeking financial assistance from the NDRF.",
+     "cat": "Gujarat",
      "reg": "Gujarat"
     }
    ]
