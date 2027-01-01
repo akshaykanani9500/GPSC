@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-31T20:16:50Z",
+ "updated": "2027-01-01T20:33:20Z",
  "days": [
+  {
+   "d": "2027-01-02",
+   "n": 12,
+   "heads": [
+    "President Droupadi Murmu gives assent to National Anti-Doping (Amendment) Act 2026",
+    "Union Home Minister Amit Shah launches e-Samanvay portal for monitoring state compliance",
+    "Government notifies greenhouse gas emission targets for iron and steel sector entities"
+   ]
+  },
   {
    "d": "2027-01-01",
    "n": 12,
@@ -79,7 +88,7 @@
    "w": "2026-W53",
    "from": "2026-12-28",
    "to": "2027-01-03",
-   "n": 57
+   "n": 69
   },
   {
    "w": "2026-W52",
@@ -91,7 +100,7 @@
  "months": [
   {
    "m": "2027-01",
-   "n": 12
+   "n": 24
   },
   {
    "m": "2026-12",

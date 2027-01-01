@@ -2,7 +2,7 @@
  "w": "2026-W53",
  "from": "2026-12-28",
  "to": "2027-01-03",
- "n": 57,
+ "n": 69,
  "days": [
   {
    "d": "2026-12-28",
@@ -368,6 +368,83 @@
      "one": "Gujarat is the only drought-affected state not seeking financial assistance from the NDRF.",
      "cat": "Gujarat",
      "reg": "Gujarat"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-02",
+   "items": [
+    {
+     "id": "2027-01-02-1",
+     "one": "The National Anti-Doping (Amendment) Act 2026 prescribes jail terms of five to 10 years for drug traffickers.",
+     "cat": "Polity",
+     "reg": "India"
+    },
+    {
+     "id": "2027-01-02-2",
+     "one": "The e-Samanvay portal was launched to monitor state compliance with directions from the Union Home Ministry.",
+     "cat": "Polity",
+     "reg": "India"
+    },
+    {
+     "id": "2027-01-02-3",
+     "one": "The iron and steel sector now has 255 entities under the Indian Carbon Market compliance mechanism.",
+     "cat": "Environment",
+     "reg": "India"
+    },
+    {
+     "id": "2027-01-02-4",
+     "one": "Gujarat State Electricity Corporation Limited is partnering with the Nuclear Power Corporation of India Limited for nuclear expansion.",
+     "cat": "Economy",
+     "reg": "Gujarat"
+    },
+    {
+     "id": "2027-01-02-5",
+     "one": "The Union Home Ministry notified Dholera Airport as an authorized immigration post for international passengers.",
+     "cat": "Schemes",
+     "reg": "Gujarat"
+    },
+    {
+     "id": "2027-01-02-6",
+     "one": "Justice Manash Ranjan Pathak is the newly appointed regular Chief Justice of the Gujarat High Court.",
+     "cat": "Polity",
+     "reg": "Gujarat"
+    },
+    {
+     "id": "2027-01-02-7",
+     "one": "The Ministry of Road Transport and Highways proposed a 1% insurance premium discount for vehicles with no traffic violations.",
+     "cat": "Economy",
+     "reg": "India"
+    },
+    {
+     "id": "2027-01-02-8",
+     "one": "Shri Sunil Kumar Singh took charge as the Chairman of the Central Board of Direct Taxes.",
+     "cat": "Persons",
+     "reg": "India"
+    },
+    {
+     "id": "2027-01-02-9",
+     "one": "Gross GST collection reached over Rs 2.16 lakh crore in December with Gujarat contributing Rs 11,978 crore.",
+     "cat": "Economy",
+     "reg": "India"
+    },
+    {
+     "id": "2027-01-02-10",
+     "one": "The SAJAG Dashboard was launched to monitor consumer grievances received through the National Consumer Helpline 1915.",
+     "cat": "Schemes",
+     "reg": "India"
+    },
+    {
+     "id": "2027-01-02-11",
+     "one": "Customs duty exemption on cotton imports is extended until 30 June 2027.",
+     "cat": "Economy",
+     "reg": "India"
+    },
+    {
+     "id": "2027-01-02-12",
+     "one": "The Railways Amendment Act of 2026 introduces Notified Railway for high-speed trains.",
+     "cat": "Polity",
+     "reg": "India"
     }
    ]
   }
